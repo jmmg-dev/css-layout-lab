@@ -97,6 +97,38 @@ describe('Preview', () => {
     vi.unstubAllGlobals();
   });
 
+  it('fits again when the content grows after it was measured, but not for the same height', () => {
+    const observers = new Map<Element, (entries: { contentRect: { height: number } }[]) => void>();
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(private callback: (entries: { contentRect: { height: number } }[]) => void) {}
+        observe(target: Element) {
+          observers.set(target, this.callback);
+        }
+        disconnect() {}
+      },
+    );
+    const { container } = render(<Preview html="" css="" {...props} />);
+    const iframe = frameOf(container);
+    const doc = loadFrame(iframe);
+    const onBodyResize = observers.get(doc.body)!;
+
+    measure(iframe, 150);
+    act(() => onBodyResize([{ contentRect: { height: 126.4 } }]));
+    expect(iframe.style.height).toBe('150px');
+
+    // Same rounded height: nothing to fit again.
+    measure(iframe, 400);
+    act(() => onBodyResize([{ contentRect: { height: 126.8 } }]));
+    expect(iframe.style.height).toBe('150px');
+
+    // Text enlarged by the browser, for instance: the frame follows.
+    act(() => onBodyResize([{ contentRect: { height: 160 } }]));
+    expect(iframe.style.height).toBe('400px');
+    vi.unstubAllGlobals();
+  });
+
   it('mirrors the page theme and follows every switch', async () => {
     const { container } = render(<Preview html="" css="" {...props} />);
     const doc = loadFrame(frameOf(container));

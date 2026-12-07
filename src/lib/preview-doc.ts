@@ -1,6 +1,6 @@
 // Bricks use :where() so any rule written in the playground wins over them.
 const BASE_STYLES = `
-html { color-scheme: light; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 :root[data-theme="dark"] { color-scheme: dark; }
 :root[data-theme="dark"] body { color: #e8eaef; }
 body {

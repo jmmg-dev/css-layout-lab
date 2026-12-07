@@ -33,7 +33,10 @@ export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
       iframe.style.height = '0px';
       // The frame only lays out again once the page has.
       iframe.getBoundingClientRect();
-      const content = doc.documentElement.scrollHeight;
+      // Rounded up: on screens with fractional pixels the content can be, say, 140.4px tall.
+      const content = Math.ceil(
+        Math.max(doc.documentElement.scrollHeight, doc.documentElement.getBoundingClientRect().height),
+      );
       // Content wider than the frame adds a horizontal scrollbar, which takes height
       // from the frame: measured at the fitted height and added, so no vertical scroll appears.
       iframe.style.height = `${content}px`;
@@ -45,6 +48,16 @@ export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
 
     // allow-same-origin without allow-scripts: the page can patch the document,
     // but nothing typed in the playground is able to execute.
+    // The content can still grow after it was measured (mobile browsers enlarging text, fonts,
+    // images), so its height is fitted again whenever the body changes size.
+    let lastBodyHeight = -1;
+    const growth = new ResizeObserver(([entry]) => {
+      const bodyHeight = Math.ceil(entry.contentRect.height);
+      if (bodyHeight === lastBodyHeight) return;
+      lastBodyHeight = bodyHeight;
+      fit();
+    });
+
     const patch = () => {
       const doc = iframe.contentDocument;
       const style = doc?.getElementById(USER_STYLE_ID);
@@ -52,6 +65,8 @@ export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
       style.textContent = css;
       if (doc.body.innerHTML !== html) doc.body.innerHTML = html;
       fit();
+      growth.disconnect();
+      growth.observe(doc.body);
     };
 
     patch();
@@ -67,6 +82,7 @@ export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
     return () => {
       iframe.removeEventListener('load', patch);
       resize.disconnect();
+      growth.disconnect();
     };
   }, [html, css]);
 
