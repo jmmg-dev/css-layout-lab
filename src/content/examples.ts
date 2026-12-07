@@ -309,12 +309,12 @@ export const examples: Record<string, Example> = {
   },
   'flex-shrink': {
     height: 110,
-    initialWidth: 50,
+    initialWidth: 40,
     html: container(numberedChildren(3, 'span')),
     css: flexCss(
       [],
       flexItems(
-        (n) => `${n === 1 ? 'background: #d9d2f5;\n  ' : ''}flex-basis: 12rem;\n  flex-shrink: ${n === 1 ? 0 : 1};`,
+        (n) => `${n === 1 ? 'background: #d9d2f5;\n  ' : ''}flex-basis: 8rem;\n  flex-shrink: ${n === 1 ? 0 : 1};`,
       ),
     ),
   },

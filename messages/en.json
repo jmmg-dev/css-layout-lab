@@ -231,7 +231,7 @@
       "description": "Defines how a flex <b>item</b> shrinks when the container has less space than the sum of its items.",
       "item1": "Default value: 1 (<b>does</b> shrink).",
       "item2": "If you set <b>0</b>, that item will not shrink even if space is lacking.",
-      "example": "<p>All three items start from flex-basis: 12rem. The child-1 item does not shrink because its <b>flex-shrink</b> is 0, while the others shrink since theirs is 1. Move the width control to see it.</p>",
+      "example": "<p>All three items start from flex-basis: 8rem. The child-1 item does not shrink because its <b>flex-shrink</b> is 0, while the others shrink since theirs is 1. Move the width control to see it.</p>",
       "tip": "A flex item does not shrink below its content size because its <code>min-width</code> is <code>auto</code>. If long text overflows the container, add <code>min-width: 0</code> to the item."
     },
     "basis": {

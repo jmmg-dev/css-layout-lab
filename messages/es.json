@@ -231,7 +231,7 @@
       "description": "Define cómo un <b>ítem</b> flex se encoge cuando el espacio del contenedor es menor que la suma de los ítems.",
       "item1": "Valor por defecto: 1 (<b>sí</b> se encoge).",
       "item2": "Si pones <b>0</b>, ese ítem no se encogerá aunque falte espacio.",
-      "example": "<p>Los tres items parten de flex-basis: 12rem. El item child-1 no se encoge al tener <b>flex-shrink</b> a 0, mientras que el resto se encogen al tener flex-shrink a 1. Mueve el control de ancho para verlo.</p>",
+      "example": "<p>Los tres items parten de flex-basis: 8rem. El item child-1 no se encoge al tener <b>flex-shrink</b> a 0, mientras que el resto se encogen al tener flex-shrink a 1. Mueve el control de ancho para verlo.</p>",
       "tip": "Un ítem flex no se encoge por debajo del tamaño de su contenido porque su <code>min-width</code> es <code>auto</code>. Si un texto largo desborda el contenedor, añade <code>min-width: 0</code> al ítem."
     },
     "basis": {
