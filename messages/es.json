@@ -6,7 +6,7 @@
   "result": "Resultado",
   "home": {
     "getStarted": "Introducción a los layouts en CSS",
-    "introduction": "<brick>CSS Layout Lab</brick> es un espacio interactivo para aprender y experimentar con las distintas formas de <b>construir layouts</b> en <b>CSS</b>: desde los modelos clásicos como <brick>block</brick> e <brick>inline</brick>, hasta herramientas modernas como <brick>flexbox</brick> y <brick>grid</brick>.",
+    "introduction": "<brick>CSS Layout Lab</brick> es un espacio interactivo para aprender y experimentar con las distintas formas de <b>construir layouts</b> en CSS: desde los modelos clásicos como <brick>block</brick> e <brick>inline</brick>, hasta herramientas modernas como <brick>flexbox</brick> y <brick>grid</brick>.",
     "description": "<brick>CSS Layout Lab</brick> aporta una <moss>documentación clara</moss> y <moss>ejemplos dinámicos</moss>, con los cuales, podrás modificar valores y ver en <moss>tiempo real</moss> cómo se <moss>ajusta</moss> la disposición de los <moss>elementos</moss>, entendiendo mejor las posibilidades de cada enfoque y cómo aplicarlos en tus proyectos.",
     "example": {
       "title": "Aprende de forma visual con ejemplos prácticos y dinámicos",
@@ -23,7 +23,7 @@
     },
     "aboutMe": {
       "title": "Sobre el proyecto",
-      "description": "<p>Después de muchos años trabajando en el desarrollo web, <b>CSS sigue sorprendiéndome por sus posibilidades y constantes novedades</b>. Uno de sus usos más importantes y frecuentes es la <b>gestión de layouts</b>, que permite organizar y distribuir los elementos de una página de manera flexible y precisa.</p><p>Por eso he creado esta documentación, donde intento explicar de forma sencilla la <b>creación de layouts con CSS</b> y cómo aplicar distintas técnicas según las necesidades de cada proyecto.</p><p>Este tutorial está pensado para todo tipo de desarrolladores, desde <b>juniors</b> hasta <b>expertos</b>. Algunos podrán descubrir conceptos básicos por primera vez, mientras que otros podrán observar de manera práctica cómo se comportan ciertas propiedades que a menudo se delegan en librerías como <b>Bootstrap</b> o <b>Tailwind</b>, explorando directamente <b>grid</b> y <b>flexbox</b>.</p><p>¡Espero que lo disfruten!</p>"
+      "description": "<p>Después de muchos años trabajando en el desarrollo web, <b>CSS sigue sorprendiéndome por sus posibilidades y constantes novedades</b>. Uno de sus usos más importantes y frecuentes es la gestión de layouts, que permite organizar y distribuir los elementos de una página de manera flexible y precisa.</p><p>Por eso he creado esta documentación, donde intento explicar de forma sencilla la <b>creación de layouts con CSS</b> y cómo aplicar distintas técnicas según las necesidades de cada proyecto.</p><p>Este tutorial está pensado para todo tipo de desarrolladores, desde juniors hasta expertos. Algunos podrán descubrir conceptos básicos por primera vez, mientras que otros podrán observar de manera práctica cómo se comportan ciertas propiedades que a menudo se delegan en librerías como Bootstrap o Tailwind, explorando directamente <b>grid</b> y <b>flexbox</b>.</p><p>¡Espero que lo disfruten!</p>"
     },
     "map": {
       "title": "Elige por dónde empezar a construir",
@@ -36,10 +36,10 @@
   "basicConcepts": {
     "title": "Introducción a los layouts en CSS",
     "title2": "introducción",
-    "description": "<p>En <b>CSS</b>, un <brick>layout</brick> es la forma en que se <b>organizan</b> y <b>distribuyen</b> los <b>elementos</b> dentro de una página o sección. Determina dónde se colocan los elementos, cómo se <b>alinean</b> entre sí y cómo se <b>adaptan</b> al tamaño de la pantalla.</p><p>Nuestro objetivo es mostrar, a través de <b>ejemplos simples</b> y comparativos, cómo <b>alinear</b> elementos tanto en sentido <b>horizontal</b> como <b>vertical</b>, cómo <b>organizar</b> las distintas secciones de una página y en qué situaciones conviene aplicar cada técnica.</p><p>Queremos ayudarte a <b>visualizar</b>, <b>practicar</b> y <b>comprender</b> lo esencial para <b>mejorar</b> tus <b>diseños</b> y escribir <b>CSS</b> con mayor <b>seguridad</b> y <b>claridad</b>.</p><p>Antes de adentrarnos en <brick>block</brick>, <brick>inline-block</brick>, <brick>flex</brick> o <brick>grid</brick>, es fundamental entender algunos <b>conceptos clave</b> que determinan cómo se <b>posicionan</b> y <b>comportan</b> los elementos dentro de una <b>página web</b>.</p>",
+    "description": "<p>En <b>CSS</b>, un <brick>layout</brick> es la forma en que se organizan y distribuyen los elementos dentro de una página o sección. Determina dónde se colocan los elementos, cómo se alinean entre sí y cómo se adaptan al tamaño de la pantalla.</p><p>Nuestro objetivo es mostrar, a través de <b>ejemplos simples</b> y comparativos, cómo alinear elementos tanto en sentido horizontal como vertical, cómo organizar las distintas secciones de una página y en qué situaciones conviene aplicar cada técnica.</p><p>Queremos ayudarte a <b>visualizar</b>, practicar y comprender lo esencial para mejorar tus diseños y escribir CSS con mayor seguridad y claridad.</p><p>Antes de adentrarnos en <brick>block</brick>, <brick>inline-block</brick>, <brick>flex</brick> o <brick>grid</brick>, es fundamental entender algunos <b>conceptos clave</b> que determinan cómo se posicionan y comportan los elementos dentro de una página web.</p>",
     "boxModel": {
       "title": "Modelo de caja",
-      "description": "Todo elemento en <b>HTML</b> es una <b>caja</b>. Este modelo define cómo se calcula el espacio que ocupa un elemento:",
+      "description": "Todo elemento en <b>HTML</b> es una caja. Este modelo define cómo se calcula el espacio que ocupa un elemento:",
       "item1": "<b>margin</b>: El espacio externo, entre esta caja y otras.",
       "item2": "<b>border</b>: El borde que rodea el contenido y el padding de un elemento, y se puede personalizar en grosor, estilo y color.",
       "item3": "<b>padding</b>: Espacio interno, entre el contenido y el borde.",
@@ -47,7 +47,7 @@
     },
     "display": {
       "title": "Display",
-      "description": "La propiedad <b>display</b> determina cómo se <b>comporta la caja</b>. Puede ser:",
+      "description": "La propiedad <b>display</b> determina cómo se comporta la caja. Puede ser:",
       "item1": "<b>block</b>: Ocupa todo el ancho disponible y comienza en una nueva línea.",
       "item2": "<b>inline</b>: No inicia una nueva línea y solo ocupa el espacio necesario.",
       "item3": "<b>inline-block</b>: Como inline, pero permite definir ancho, alto, etc.",
@@ -55,20 +55,20 @@
     },
     "axis": {
       "title": "Filas y columnas",
-      "description": "Cuando hablamos de <b>flex</b> o <b>grid</b>, debemos pensar en <b>filas</b> y <b>columnas</b>.",
+      "description": "Cuando hablamos de <b>flex</b> o <b>grid</b>, debemos pensar en filas y columnas.",
       "item1": "En <b>flex</b>, los elementos se organizan en una sola fila o columna, según <b>flex-direction</b>.",
-      "item2": "En <b>grid</b>, se pueden organizar en <b>filas</b> y <b>columnas</b> simultáneamente.",
-      "item3": "Entender esta estructura ayuda a controlar cómo se <b>alinean</b> y <b>distribuyen</b> los elementos <b>hijos</b>."
+      "item2": "En <b>grid</b>, se pueden organizar en filas y columnas simultáneamente.",
+      "item3": "Entender esta estructura ayuda a controlar cómo se <b>alinean</b> y distribuyen los elementos hijos."
     },
     "containers": {
       "title": "Contenedor e hijo",
       "description": "Un layout siempre tiene una jerarquía:",
-      "item1": "El <b>contenedor</b> es el elemento padre que define el <b>contexto</b> (display: flex, grid, etc).",
+      "item1": "El <b>contenedor</b> es el elemento padre que define el contexto (display: flex, grid, etc).",
       "item2": "Los elementos <b>hijos</b> se comportan según las reglas de ese contexto."
     },
     "gap": {
       "title": "Separación",
-      "description": "Las propiedades <b>gap</b>, <b>row-gap</b> y <b>column-gap</b> permiten controlar la <b>separación entre los elementos</b> de un contenedor <b>flex</b> o <b>grid</b>:",
+      "description": "Las propiedades <b>gap</b>, row-gap y <b>column-gap</b> permiten controlar la separación entre los elementos de un contenedor <b>flex</b> o <b>grid</b>:",
       "item1": "<b>gap</b>: Define un espacio uniforme entre filas y columnas.",
       "item2": "<b>row-gap</b>: Define solo la separación entre las filas.",
       "item3": "<b>column-gap</b>: Define solo la separación entre las columnas.",
@@ -76,11 +76,11 @@
     },
     "responsive": {
       "title": "Responsividad",
-      "description": "En la actualidad, los sitios web deben ser <b>adaptables</b>, capaces de ajustarse a <b>diferentes tamaños de pantalla</b>, desde móviles hasta monitores grandes. Las propiedades modernas como <b>flex</b> y <b>grid</b> permiten crear layouts que se <b>reorganizan automáticamente</b>. Esto facilita el desarrollo de diseños <b>fluidos</b>, <b>consistentes</b> y más <b>mantenibles</b>."
+      "description": "En la actualidad, los sitios web deben ser adaptables, capaces de ajustarse a diferentes tamaños de pantalla, desde móviles hasta monitores grandes. Las propiedades modernas como <b>flex</b> y <b>grid</b> permiten crear layouts que se reorganizan automáticamente. Esto facilita el desarrollo de diseños fluidos, consistentes y más mantenibles."
     },
     "units": {
       "title": "Unidades en CSS",
-      "description": "En <b>CSS</b> existen varias <b>unidades básicas</b> que se usan para definir medidas como tamaños, márgenes, paddings, fuentes, etc. Se dividen en <b>absolutas</b> y <b>relativas</b>.",
+      "description": "En <b>CSS</b> existen varias unidades básicas que se usan para definir medidas como tamaños, márgenes, paddings, fuentes, etc. Se dividen en absolutas y relativas.",
       "absolutes": {
         "title": "Unidades Absolutas",
         "description": "Estas <b>no cambian</b> según el contexto; siempre miden lo mismo.",
@@ -108,51 +108,51 @@
   },
   "blockInline": {
     "title": "block & inline",
-    "description": "<p><brick>block</brick>, <brick>inline</brick> e <brick>inline-block</brick> son <b>modelos de visualización</b> que definen cómo los <b>elementos HTML</b> se <b>organizan</b> y <b>ocupan espacio</b> en la página, controlando su <b>flujo</b>, <b>alineación</b> y <b>dimensiones</b>.</p>",
+    "description": "<p><brick>block</brick>, <brick>inline</brick> e <brick>inline-block</brick> son <b>modelos de visualización</b> que definen cómo los elementos HTML se organizan y ocupan espacio en la página, controlando su flujo, alineación y dimensiones.</p>",
     "block": {
       "title": "block",
-      "description": "Los elementos <b>block</b> se comportan como <b>bloques completos</b>:",
+      "description": "Los elementos <b>block</b> se comportan como bloques completos:",
       "item1": "Empiezan en una <b>nueva línea</b>.",
       "item2": "Ocupan, por defecto, <b>todo el ancho disponible</b>.",
-      "item3": "Permiten definir <b>width</b>, <b>height</b>, <b>margin</b>, <b>padding</b> sin problema.",
-      "item4": "Son <b>ideales</b> cuando necesitas que los elementos se <b>apilen verticalmente</b> y quieres controlar <b>tamaño</b> y <b>espaciado</b>.",
+      "item3": "Permiten definir <b>width</b>, height, margin, padding sin problema.",
+      "item4": "Son <b>ideales</b> cuando necesitas que los elementos se apilen verticalmente y quieres controlar tamaño y espaciado.",
       "defaultElements": "Elementos HTML que son <brick>block</brick> por <moss>defecto</moss>:",
-      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>block</brick>, donde cada hijo ocupa todo el ancho <b>posible</b> del <b>contenedor</b> al <b>no</b> tener un <b>ancho</b> establecido.</p><p>No sería necesario configurar la clase <b>child</b> como display <brick>block</brick> ya que por defecto, los <b>div</b> son <brick>block</brick> (se hace con fines didácticos).</p>"
+      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>block</brick>, donde cada hijo ocupa todo el ancho posible del contenedor al no tener un ancho establecido.</p><p>No sería necesario configurar la clase child como display <brick>block</brick> ya que por defecto, los <b>div</b> son <brick>block</brick> (se hace con fines didácticos).</p>"
     },
     "inline": {
       "title": "inline",
-      "description": "Los elementos <b>inline</b> fluyen <b>en la misma línea que el texto</b>:",
-      "item1": "<b>No</b> inician en una <b>nueva línea</b> y solo ocupan el <b>ancho necesario</b>.",
-      "item2": "Se pueden <b>anidar</b> dentro de elementos <b>block</b> o <b>inline</b>.",
-      "item3": "<b>No</b> permiten propiedades de caja como <b>width, height, margin-top, margin-bottom</b>. Generalmente, <b>no</b> puedes establecer <b>width</b> o <b>height</b>, <b>ni márgenes verticales</b>. <b>Sí</b> puedes aplicar <b>padding</b> y <b>margin horizontal</b>.",
-      "item4": "<b>Pueden</b> contener <b>solo</b> texto u <b>otros</b> elementos <b>inline</b>.",
-      "item5": "Son <b>ideales</b> cuando quieres que el contenido <b>fluya</b> dentro de un <b>párrafo</b>.",
+      "description": "Los elementos <b>inline</b> fluyen en la misma línea que el texto:",
+      "item1": "<b>No</b> inician en una nueva línea y solo ocupan el ancho necesario.",
+      "item2": "Se pueden anidar dentro de elementos <b>block</b> o <b>inline</b>.",
+      "item3": "<b>No</b> permiten propiedades de caja como width, height, margin-top, margin-bottom. Generalmente, no puedes establecer width o height, ni márgenes verticales. Sí puedes aplicar padding y margin horizontal.",
+      "item4": "Pueden contener solo texto u otros elementos <b>inline</b>.",
+      "item5": "Son <b>ideales</b> cuando quieres que el contenido fluya dentro de un párrafo.",
       "defaultElements": "Elementos HTML que son <brick>inline</brick> por <moss>defecto</moss>:",
-      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>inline</brick>, donde cada hijo solo ocupa el ancho <b>necesario</b> del <b>contenedor</b>. Podemos comprobar cómo el <b>padding</b> del contenedor <b>no se ajusta</b> a la altura de sus hijos, si estos elementos son <brick>inline</brick>.</p><p>No sería necesario configurar la clase <b>child</b> como display <brick>inline</brick> ya que por defecto, los <b>span</b> son <brick>inline</brick> (se hace con fines didácticos).</p>"
+      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>inline</brick>, donde cada hijo solo ocupa el ancho necesario del contenedor. Podemos comprobar cómo el padding del contenedor no se ajusta a la altura de sus hijos, si estos elementos son <brick>inline</brick>.</p><p>No sería necesario configurar la clase child como display <brick>inline</brick> ya que por defecto, los <b>span</b> son <brick>inline</brick> (se hace con fines didácticos).</p>"
     },
     "inlineBlock": {
       "title": "inline-block",
       "description": "Los elementos <b>inline-block</b> combinan características de los elementos <b>inline</b> y <b>block</b>:",
-      "item1": "Fluyen <b>en línea</b> como los elementos <b>inline</b>, pero permiten <b>dimensiones de caja</b> como los elementos <b>block</b>.",
+      "item1": "Fluyen en línea como los elementos <b>inline</b>, pero permiten dimensiones de caja como los elementos <b>block</b>.",
       "item2": "Se <b>alinean horizontalmente</b> con otros elementos inline o inline-block.",
-      "item3": "<b>Sí</b> aceptan propiedades como <b>width</b>, <b>height</b>, <b>padding</b> y <b>margin</b> (tanto verticales como horizontales).",
-      "item4": "<b>No</b> inician en una nueva línea, pero <b>respetan su propio tamaño</b> dentro del flujo inline.",
-      "item5": "Son <b>ideales</b> para <b>componentes pequeños</b> como botones, tarjetas o cajas que deben <b>alinearse horizontalmente</b> pero al mismo tiempo, tener un <b>comportamiento de bloque</b>.",
+      "item3": "<b>Sí</b> aceptan propiedades como width, height, padding y margin (tanto verticales como horizontales).",
+      "item4": "<b>No</b> inician en una nueva línea, pero respetan su propio tamaño dentro del flujo inline.",
+      "item5": "Son <b>ideales</b> para componentes pequeños como botones, tarjetas o cajas que deben alinearse horizontalmente pero al mismo tiempo, tener un comportamiento de bloque.",
       "defaultElements": "Elementos HTML que son <brick>inline-block</brick> por <moss>defecto</moss>:",
-      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>inline-block</brick>, donde cada hijo ocupa el ancho y alto establecido en su <b>configuración</b>. Podemos comprobar cómo el contenedor <b>se ajusta</b> a la altura de sus hijos a diferencia de los elementos configurados como <brick>inline</brick>.</p>"
+      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>inline-block</brick>, donde cada hijo ocupa el ancho y alto establecido en su configuración. Podemos comprobar cómo el contenedor se ajusta a la altura de sus hijos a diferencia de los elementos configurados como <brick>inline</brick>.</p>"
     }
   },
   "flex": {
     "title": "flex",
-    "description": "<p><brick>flex</brick> (<b>flexbox</b>) es un modelo de diseño <b>unidimensional</b> que distribuye los elementos en <b>fila</b> o <b>columna</b>, con control de separación y alineación en el eje principal y en el cruzado, logrando diseños <b>flexibles</b> y <b>responsivos</b>. <brick>flex</brick> es <b>ideal</b> cuando necesitas <b>alinear</b> elementos en un solo eje (horizontal o vertical) de forma <b>flexible</b>, <b>adaptando</b> su tamaño y posición según el <b>espacio disponible</b>.</p>",
+    "description": "<p><brick>flex</brick> (<b>flexbox</b>) es un modelo de diseño unidimensional que distribuye los elementos en fila o columna, con control de separación y alineación en el eje principal y en el cruzado, logrando diseños flexibles y responsivos. <brick>flex</brick> es ideal cuando necesitas alinear elementos en un solo eje (horizontal o vertical) de forma flexible, adaptando su tamaño y posición según el espacio disponible.</p>",
     "direction": {
       "title": "flex-direction",
-      "description": "Controla cómo se <b>disponen</b> los elementos <b>hijos</b> en el eje <b>principal</b>:",
+      "description": "Controla cómo se <b>disponen</b> los elementos hijos en el eje principal:",
       "item1": "<b>row</b> (predeterminado): Dispone los elementos de izquierda a derecha.",
       "item2": "<b>row-reverse</b>: Dispone los elementos de derecha a izquierda.",
       "item3": "<b>column</b>: Dispone los elementos de arriba hacia abajo.",
       "item4": "<b>column-reverse</b>: Dispone los elementos de abajo hacia arriba.",
-      "example": "<p>Con este ejemplo dinámico puedes ver las distintas <b>disposiciones</b> de los elementos <b>hijos</b> al modificar la propiedad <b>flex-direction</b> en el <b>selector</b>.</p>",
+      "example": "<p>Con este ejemplo dinámico puedes ver las distintas disposiciones de los elementos hijos al modificar la propiedad <b>flex-direction</b> en el selector.</p>",
       "select": "Selecciona <b>flex-direction</b>:",
       "metaDescription": "Controla con flex-direction la dirección del eje principal en flexbox: row, row-reverse, column y column-reverse, con ejemplos interactivos."
     },
@@ -161,17 +161,17 @@
       "description": "Determina si los ítems deben mantenerse en una sola línea o envolverse.",
       "item1": "<b>nowrap</b> (predeterminado): Todo en una línea, aunque se desborde.",
       "item2": "<b>wrap</b>: Los ítems pasan a una nueva línea si no caben.",
-      "item3": "<b>wrap-reverse</b>: igual que <b>wrap</b>, pero envuelven en sentido inverso.",
-      "example": "<p>Con este ejemplo dinámico puedes ver las distintas <b>disposiciones</b> de los elementos <b>hijos</b> al modificar la propiedad <b>flex-wrap</b> en el <b>selector</b>.</p>",
+      "item3": "<b>wrap-reverse</b>: igual que wrap, pero envuelven en sentido inverso.",
+      "example": "<p>Con este ejemplo dinámico puedes ver las distintas disposiciones de los elementos hijos al modificar la propiedad <b>flex-wrap</b> en el selector.</p>",
       "select": "Selecciona <b>flex-wrap</b>:",
       "tip": "Combina <code>flex-wrap: wrap</code> con <code>gap</code> para que la separación se mantenga también entre las líneas envueltas.",
       "metaDescription": "Decide con flex-wrap si los ítems de flexbox se quedan en una sola línea o saltan a varias: nowrap, wrap y wrap-reverse, con ejemplos interactivos."
     },
     "justifyAlignRow": {
-      "example": "<p>Con este ejemplo dinámico puedes ver las distintas <b>disposiciones</b> de los elementos <b>hijos</b> al modificar las propiedades <b>justify-content</b> y <b>align-items</b> en los <b>selectores</b>.</p>",
+      "example": "<p>Con este ejemplo dinámico puedes ver las distintas disposiciones de los elementos hijos al modificar las propiedades <b>justify-content</b> y <b>align-items</b> en los selectores.</p>",
       "justify": {
         "title": "justify-content <moss>(row)</moss>",
-        "description": "<b>justify-content</b> en un contenedor con <b>flex-direction: row</b>, <b>alinea</b> los elementos hijos <b>horizontalmente</b> dentro del contenedor <b>flex</b>.",
+        "description": "<b>justify-content</b> en un contenedor con flex-direction: row, alinea los elementos hijos horizontalmente dentro del contenedor <b>flex</b>.",
         "item1": "<b>flex-start</b> (predeterminado): Alinea los elementos al inicio (izquierda).",
         "item2": "<b>center</b>: Centra los elementos horizontalmente.",
         "item3": "<b>flex-end</b>: Alinea los elementos al final (derecha).",
@@ -182,7 +182,7 @@
       },
       "align": {
         "title": "align-items <moss>(row)</moss>",
-        "description": "<b>align-items</b> en un contenedor con <b>flex-direction: row</b>, <b>alinea</b> los elementos hijos <b>verticalmente</b>. <b>align-content</b> hace lo mismo que align-items pero cuando hay varias filas (flex-wrap:wrap) y estas se han envuelto.",
+        "description": "<b>align-items</b> en un contenedor con flex-direction: row, alinea los elementos hijos verticalmente. <b>align-content</b> hace lo mismo que align-items pero cuando hay varias filas (flex-wrap:wrap) y estas se han envuelto.",
         "item1": "<b>stretch</b> (predeterminado): Estira los elementos para que llenen el alto del contenedor.",
         "item2": "<b>flex-start</b>: Alinea todos los elementos en la parte superior.",
         "item3": "<b>center</b>: Centra los elementos verticalmente.",
@@ -194,10 +194,10 @@
       "metaDescription": "Combina justify-content y align-items en un contenedor flex en fila (row) y mira cómo se reparten y alinean los ítems, con un ejemplo interactivo."
     },
     "justifyAlignColumn": {
-      "example": "<p>Con este ejemplo dinámico puedes ver las distintas <b>disposiciones</b> de los elementos <b>hijos</b> al modificar las propiedades <b>justify-content</b> y <b>align-items</b> en los <b>selectores</b>.</p>",
+      "example": "<p>Con este ejemplo dinámico puedes ver las distintas disposiciones de los elementos hijos al modificar las propiedades <b>justify-content</b> y <b>align-items</b> en los selectores.</p>",
       "justify": {
         "title": "justify-content <moss>(column)</moss>",
-        "description": "<b>justify-content</b> en un contenedor con <b>flex-direction: column</b>, <b>alinea</b> los elementos hijos <b>verticalmente</b> dentro del contenedor <b>flex</b>.",
+        "description": "<b>justify-content</b> en un contenedor con flex-direction: column, alinea los elementos hijos verticalmente dentro del contenedor <b>flex</b>.",
         "item1": "<b>flex-start</b> (predeterminado): Alinea todos los elementos arriba del contenedor.",
         "item2": "<b>center</b>: Centra los elementos verticalmente.",
         "item3": "<b>flex-end</b>: Alinea todos los elementos abajo del contenedor.",
@@ -208,8 +208,8 @@
       },
       "align": {
         "title": "align-items <moss>(column)</moss>",
-        "description": "<b>align-items</b> en un contenedor con <b>flex-direction: column</b>, <b>alinea</b> los elementos hijos <b>horizontalmente</b>.",
-        "item1": "<b>stretch</b> (predeterminado): Los elementos se <b>estiran horizontalmente</b> al ancho del contenedor (si no tienen width fijo).",
+        "description": "<b>align-items</b> en un contenedor con flex-direction: column, alinea los elementos hijos horizontalmente.",
+        "item1": "<b>stretch</b> (predeterminado): Los elementos se estiran horizontalmente al ancho del contenedor (si no tienen width fijo).",
         "item2": "<b>flex-start</b>: Alinea todos los elementos a la izquierda.",
         "item3": "<b>center</b>: Centra los elementos horizontalmente.",
         "item4": "<b>flex-end</b>: Alinea todos los elementos a la derecha.",
@@ -220,35 +220,35 @@
     },
     "grow": {
       "title": "flex-grow",
-      "description": "Define cómo un <b>ítem</b> flex <b>crece</b> para llenar el espacio extra disponible en el <b>contenedor</b>.",
+      "description": "Define cómo un <b>ítem</b> flex crece para llenar el espacio extra disponible en el contenedor.",
       "item1": "Valor por defecto: 0 (<b>no</b> crece).",
-      "item2": "Si pones un número <b>mayor</b> que 0, el ítem <b>crecerá proporcionalmente</b> según ese <b>valor</b>.",
-      "example": "<p>El <b>item</b> <b>child-1</b> mantiene su tamaño al tener <b>flex-grow</b> a <b>0</b>, y los demás <b>crecen</b> en <b>proporción</b> a su valor. Cambia el <b>flex-grow</b> de <b>child-3</b> y compara cuánto espacio libre se lleva frente a <b>child-2</b>.</p>",
-      "select": "Selecciona <b>flex-grow</b> de <b>child-3</b>:"
+      "item2": "Si pones un número <b>mayor</b> que 0, el ítem crecerá proporcionalmente según ese valor.",
+      "example": "<p>El item child-1 mantiene su tamaño al tener <b>flex-grow</b> a 0, y los demás crecen en proporción a su valor. Cambia el flex-grow de child-3 y compara cuánto espacio libre se lleva frente a child-2.</p>",
+      "select": "Selecciona <b>flex-grow</b> de child-3:"
     },
     "shrink": {
       "title": "flex-shrink",
-      "description": "Define cómo un <b>ítem</b> flex se <b>encoge</b> cuando el espacio del <b>contenedor</b> es menor que la <b>suma</b> de los <b>ítems</b>.",
+      "description": "Define cómo un <b>ítem</b> flex se encoge cuando el espacio del contenedor es menor que la suma de los ítems.",
       "item1": "Valor por defecto: 1 (<b>sí</b> se encoge).",
-      "item2": "Si pones <b>0</b>, ese ítem <b>no</b> se <b>encogerá</b> aunque falte espacio.",
-      "example": "<p>Los tres <b>items</b> parten de <b>flex-basis: 12rem</b>. El <b>item</b> <b>child-1</b> <b>no</b> se encoge al tener <b>flex-shrink</b> a <b>0</b>, mientras que el resto se <b>encogen</b> al tener <b>flex-shrink</b> a <b>1</b>. Mueve el control de ancho para verlo.</p>",
+      "item2": "Si pones <b>0</b>, ese ítem no se encogerá aunque falte espacio.",
+      "example": "<p>Los tres items parten de flex-basis: 12rem. El item child-1 no se encoge al tener <b>flex-shrink</b> a 0, mientras que el resto se encogen al tener flex-shrink a 1. Mueve el control de ancho para verlo.</p>",
       "tip": "Un ítem flex no se encoge por debajo del tamaño de su contenido porque su <code>min-width</code> es <code>auto</code>. Si un texto largo desborda el contenedor, añade <code>min-width: 0</code> al ítem."
     },
     "basis": {
       "title": "flex-basis",
-      "description": "Es el tamaño <b>base</b> del ítem <b>antes</b> de que se apliquen <b>crecimientos</b> o <b>encogimientos</b>.",
+      "description": "Es el tamaño <b>base</b> del ítem antes de que se apliquen crecimientos o encogimientos.",
       "item1": "Por defecto es <b>auto</b>, que toma el tamaño natural del contenido o el definido con ancho / alto.",
       "item2": "Puede ser un valor en px, %, auto, rem, em, etc.",
-      "example": "<p>En este ejemplo, podemos comprobar cómo cada <b>item</b> coge el <b>ancho</b> en función del valor que se le atribuye mediante la propiedad <b>flex-basis</b>.</p>",
-      "tip": "En un contenedor en fila, <b>flex-basis</b> tiene prioridad sobre <b>width</b>. En una columna actúa sobre la altura, porque siempre sigue el eje principal.",
+      "example": "<p>En este ejemplo, podemos comprobar cómo cada item coge el ancho en función del valor que se le atribuye mediante la propiedad <b>flex-basis</b>.</p>",
+      "tip": "En un contenedor en fila, <b>flex-basis</b> tiene prioridad sobre width. En una columna actúa sobre la altura, porque siempre sigue el eje principal.",
       "metaDescription": "flex-basis fija el tamaño inicial de un ítem de flexbox antes de que crezca o se encoja. Prueba auto, px, % y rem con ejemplos interactivos."
     },
     "order": {
       "title": "order",
-      "description": "Controla el <b>orden</b> de los <b>ítems</b> flex. Por defecto, todos tienen <b>order: 0</b>. Los ítems con un valor <b>menor</b> aparecerán <b>antes</b>.",
-      "item1": "Un ítem con <b>order: -1</b> aparecerá antes que uno con <b>order: 0</b>.",
-      "item2": "Un ítem con <b>order: 1</b> aparecerá después de los que tienen <b>order: 0</b>.",
-      "example": "<p>Los <b>items</b> se colocan de <b>menor a mayor</b> valor de <b>order</b> y, con el mismo valor, respetan el orden del HTML. Cambia el <b>order</b> del hijo con la clase <b>item</b> para llevarlo delante o detrás de sus hermanos.</p>",
+      "description": "Controla el <b>orden</b> de los ítems flex. Por defecto, todos tienen order: 0. Los ítems con un valor menor aparecerán antes.",
+      "item1": "Un ítem con <b>order: -1</b> aparecerá antes que uno con order: 0.",
+      "item2": "Un ítem con <b>order: 1</b> aparecerá después de los que tienen order: 0.",
+      "example": "<p>Los items se colocan de menor a mayor valor de <b>order</b> y, con el mismo valor, respetan el orden del HTML. Cambia el order del hijo con la clase item para llevarlo delante o detrás de sus hermanos.</p>",
       "tip": "<b>order</b> solo cambia el orden visual. El teclado y los lectores de pantalla siguen el orden del HTML, así que no lo uses para reordenar contenido con significado.",
       "select": "Selecciona <b>order</b>:"
     },
@@ -260,26 +260,26 @@
       "item3": "<b>flex: 1</b>: equivale a 1 1 0%. Ignora el contenido para que los ítems midan lo mismo.",
       "item4": "<b>flex: none</b>: equivale a 0 0 auto. Mantiene su tamaño y no crece ni se encoge.",
       "item5": "<b>flex-flow: row wrap</b>: define en una sola línea la dirección y el envoltorio.",
-      "example": "<p>Los hermanos tienen <b>flex: 1</b> y el hijo con la clase <b>item</b> tiene más texto. Con <b>auto</b> parte del tamaño de su contenido y con <b>1</b> mide lo mismo que sus hermanos. Reduce el ancho del contenedor para ver la diferencia entre <b>initial</b>, que se encoge, y <b>none</b>, que no.</p>",
+      "example": "<p>Los hermanos tienen <b>flex: 1</b> y el hijo con la clase item tiene más texto. Con auto parte del tamaño de su contenido y con 1 mide lo mismo que sus hermanos. Reduce el ancho del contenedor para ver la diferencia entre initial, que se encoge, y none, que no.</p>",
       "select": "Selecciona <b>flex</b>:",
       "tip": "Usa el atajo <code>flex</code> en lugar de las tres propiedades por separado: es más corto y evita valores heredados inesperados."
     },
     "alignSelf": {
       "title": "align-self",
-      "description": "Sobrescribe el valor de <b>align-items</b> para un <b>único</b> ítem, alineándolo en el eje <b>cruzado</b> sin afectar a sus hermanos.",
+      "description": "Sobrescribe el valor de <b>align-items</b> para un único ítem, alineándolo en el eje cruzado sin afectar a sus hermanos.",
       "item1": "<b>auto</b> (predeterminado): hereda el valor de align-items del contenedor.",
       "item2": "<b>flex-start</b>: coloca el ítem al inicio del eje cruzado.",
       "item3": "<b>center</b>: centra el ítem en el eje cruzado.",
       "item4": "<b>flex-end</b>: coloca el ítem al final del eje cruzado.",
       "item5": "<b>stretch</b>: estira el ítem para ocupar todo el eje cruzado si no tiene un tamaño fijo.",
       "item6": "<b>baseline</b>: alinea el ítem según la línea base de su texto.",
-      "example": "<p>El contenedor centra sus hijos con <b>align-items: center</b>, así que <b>auto</b> también los deja centrados. El hijo con la clase <b>item</b> puede escapar de esa regla con <b>align-self</b>.</p>",
+      "example": "<p>El contenedor centra sus hijos con align-items: center, así que auto también los deja centrados. El hijo con la clase item puede escapar de esa regla con <b>align-self</b>.</p>",
       "select": "Selecciona <b>align-self</b>:",
       "tip": "No existe justify-self en flexbox. Para separar un ítem en el eje principal usa <code>margin-left: auto</code>, un patrón muy útil para empujar un botón al final de una barra."
     },
     "alignContent": {
       "title": "align-content",
-      "description": "Reparte el espacio <b>entre las líneas</b> de un contenedor flex en el eje cruzado. Solo tiene efecto cuando hay <b>varias líneas</b>, es decir, con <b>flex-wrap: wrap</b>.",
+      "description": "Reparte el espacio <b>entre las líneas</b> de un contenedor flex en el eje cruzado. Solo tiene efecto cuando hay varias líneas, es decir, con flex-wrap: wrap.",
       "item1": "<b>stretch</b> (predeterminado): las líneas se estiran para ocupar el espacio disponible.",
       "item2": "<b>flex-start</b>: agrupa las líneas al inicio.",
       "item3": "<b>center</b>: agrupa las líneas en el centro.",
@@ -293,39 +293,39 @@
   },
   "grid": {
     "title": "grid",
-    "description": "<p><b>CSS</b> <brick>grid</brick> es un sistema de diseño <b>bidimensional</b> que permite organizar elementos en <b>filas</b> y <b>columnas</b> de forma precisa, con control de separación para filas y columnas. A <b>diferencia</b> de <brick>flexbox</brick>, que se centra en la distribución en <b>una</b> sola <b>dirección</b> (fila o columna), <brick>grid</brick> facilita el control completo del layout en <b>dos ejes</b>. Su gran <b>ventaja</b> es que puedes definir <b>estructuras complejas</b> de forma <b>sencilla</b> y <b>adaptable</b>, con control sobre <b>cantidad</b> y <b>tamaño</b> de filas y columnas, <b>espaciado</b> y <b>alineación</b> de los elementos, <b>reorganización</b> del <b>diseño</b> en función de pantallas o dispositivos (<b>responsive</b>).</p>",
+    "description": "<p><b>CSS</b> <brick>grid</brick> es un sistema de diseño bidimensional que permite organizar elementos en filas y columnas de forma precisa, con control de separación para filas y columnas. A diferencia de <brick>flexbox</brick>, que se centra en la distribución en una sola dirección (fila o columna), <brick>grid</brick> facilita el control completo del layout en dos ejes. Su gran ventaja es que puedes definir estructuras complejas de forma sencilla y adaptable, con control sobre cantidad y tamaño de filas y columnas, espaciado y alineación de los elementos, reorganización del diseño en función de pantallas o dispositivos (responsive).</p>",
     "basics": {
       "title": "grid & inline-grid",
-      "description": "El <b>contenedor</b> se define con <b>display: grid</b> o <b>display: inline-grid</b>, y sus <b>hijos</b> directos se convierten en <b>grid items</b> que se distribuyen en la cuadrícula.",
+      "description": "El <b>contenedor</b> se define con display: grid o display: inline-grid, y sus hijos directos se convierten en grid items que se distribuyen en la cuadrícula.",
       "select": "Selecciona <b>display</b>:",
-      "item1": "<b>grid</b>: El contenedor se comporta como un bloque que ocupa <b>todo</b> el ancho disponible.",
-      "item2": "<b>inline-grid</b>: El contenedor se comporta como un elemento en línea, ocupando solo el espacio <b>necesario</b>.",
+      "item1": "<b>grid</b>: El contenedor se comporta como un bloque que ocupa todo el ancho disponible.",
+      "item2": "<b>inline-grid</b>: El contenedor se comporta como un elemento en línea, ocupando solo el espacio necesario.",
       "example": "<p>En este ejemplo dinámico, podremos comprobar cómo se ajustan los elementos hijos, en función del valor de <b>display</b>.</p>"
     },
     "explicit": {
       "title": "Explicit grid",
-      "description": "Es un sistema de diseño en el que la cuadrícula <b>se define explícitamente</b> mediante <b>grid-template-rows</b> y <b>grid-template-columns</b>.",
-      "item1": "Las <b>filas</b> y <b>columnas</b> son <b>declaradas</b> directamente en la cuadrícula.",
+      "description": "Es un sistema de diseño en el que la cuadrícula se define explícitamente mediante <b>grid-template-rows</b> y <b>grid-template-columns</b>.",
+      "item1": "Las <b>filas</b> y columnas son declaradas directamente en la cuadrícula.",
       "item2": "No se crean filas o columnas adicionales a menos que los <b>items</b> las fuercen (en cuyo caso entra en juego la cuadrícula implícita).",
       "item3": "Ideal para <b>diseños predecibles</b>, donde conocemos de antemano el número exacto de filas y columnas.",
       "select": "Selecciona <b>ejemplo</b>:",
-      "example": "<p>En este ejemplo dinámico, al <b>no</b> tratar <b>implícitamente</b> los tamaños de las <b>filas</b> y <b>columnas</b> que se crean <b>adicionalmente</b>, estas <b>cogen</b> el <b>alto</b> y <b>ancho</b> del hijo. </p>"
+      "example": "<p>En este ejemplo dinámico, al <b>no</b> tratar implícitamente los tamaños de las filas y columnas que se crean adicionalmente, estas cogen el alto y ancho del hijo. </p>"
     },
     "implicit": {
       "title": "Implicit grid",
       "description": "Es un sistema de diseño en el que la cuadrícula <b>se expande automáticamente</b> para alojar elementos que no caben en la cuadrícula explícita definida.",
-      "item1": "Las <b>filas</b> o <b>columnas</b> que no están declaradas en la cuadrícula explícita <b>se generan de forma automática</b>.",
+      "item1": "Las <b>filas</b> o columnas que no están declaradas en la cuadrícula explícita se generan de forma automática.",
       "item2": "Podemos usar <b>grid-auto-rows</b> o <b>grid-auto-columns</b> para definir el tamaño de las filas/columnas implícitas que se vayan creando.",
-      "item3": "Ideal cuando el número de <b>elementos</b> es <b>dinámico</b> o desconocido de antemano.",
+      "item3": "Ideal cuando el número de <b>elementos</b> es dinámico o desconocido de antemano.",
       "select": "Selecciona <b>grid-auto</b>:",
-      "example": "<p>En este ejemplo dinámico, podemos ver cómo sería la creación de una <b>fila implícita</b>, la cual coge el alto de <b>grid-auto-rows</b> y la creación de una <b>columna implícita</b> donde su ancho corresponde con la propiedad <b>grid-auto-columns</b>.</p>"
+      "example": "<p>En este ejemplo dinámico, podemos ver cómo sería la creación de una fila implícita, la cual coge el alto de <b>grid-auto-rows</b> y la creación de una columna implícita donde su ancho corresponde con la propiedad <b>grid-auto-columns</b>.</p>"
     },
     "autoFlow": {
       "title": "grid-auto-flow",
       "description": "Es la propiedad que controla cómo se colocan automáticamente los <b>items</b> en la cuadrícula cuando no se especifican sus posicionamientos.",
-      "item1": "<b>row</b>: (Valor por defecto), los elementos se colocan en <b>filas</b>.",
-      "item2": "<b>column</b>: Los elementos se posicionan en <b>columnas</b>.",
-      "item3": "<b>dense</b>: intentará <b>rellenar huecos</b> reordenando elementos posteriores.",
+      "item1": "<b>row</b>: (Valor por defecto), los elementos se colocan en filas.",
+      "item2": "<b>column</b>: Los elementos se posicionan en columnas.",
+      "item3": "<b>dense</b>: intentará rellenar huecos reordenando elementos posteriores.",
       "select": "Selecciona <b>grid-auto-flow</b>:",
       "example": "<p>En este ejemplo dinámico, podremos ver cómo se ordenan los elementos según el valor de <b>grid-auto-flow</b>.</p>"
     },
@@ -335,25 +335,25 @@
       "item1": "<b>grid-column</b> y <b>grid-row</b>: permiten definir en qué fila / columna comienza y termina un item.",
       "item2": "<b>grid-area</b>: combina en una sola propiedad la fila y columna de inicio / fin.",
       "select": "Selecciona <b>positioning</b>:",
-      "example": "<p>En este ejemplo dinámico, podemos comprobar cómo con <b>grid-column / grid-row</b> le decimos al elemento con la clase <b>positioning</b> que ocupe las <b>columnas</b> 1 y 2, y las <b>filas</b> 1 y 2. Con <b>grid-area</b> le decimos al elemento con la clase <b>positioning</b> que coja la <b>fila</b> 1 y 2, y la <b>columna</b> 3.</p>"
+      "example": "<p>En este ejemplo dinámico, podemos comprobar cómo con grid-column / grid-row le decimos al elemento con la clase positioning que ocupe las columnas 1 y 2, y las filas 1 y 2. Con <b>grid-area</b> le decimos al elemento con la clase positioning que coja la fila 1 y 2, y la columna 3.</p>"
     },
     "areas": {
       "title": "grid-template-areas",
       "description": "Permite definir layouts mediante <b>nombres semánticos</b> para distintas zonas de la cuadrícula.",
       "item1": "En el contenedor se usa <b>grid-template-areas</b>.",
       "item2": "Cada item se asigna con <b>grid-area: nombre</b>.",
-      "example": "<p>Con <b>grid-template-areas</b> definimos un layout de 3 filas y 3 columnas donde cada <b>celda</b> tiene un <b>nombre</b> semántico, y cada item se coloca con <b>grid-area</b>. Cambia la distribución: el HTML no cambia, solo la plantilla.</p>",
+      "example": "<p>Con <b>grid-template-areas</b> definimos un layout de 3 filas y 3 columnas donde cada celda tiene un nombre semántico, y cada item se coloca con <b>grid-area</b>. Cambia la distribución: el HTML no cambia, solo la plantilla.</p>",
       "tip": "Escribe un punto en lugar de un nombre para dejar una celda vacía. Cada área debe formar un rectángulo: no puede tener forma de L.",
       "select": "Selecciona <b>distribución</b>:"
     },
     "functions": {
       "title": "Funciones útiles",
       "description": "Funciones que facilitan la creación de cuadrículas dinámicas y responsivas.",
-      "item1": "<b>repeat</b>(n, value): evita escribir manualmente <b>n</b> veces el mismo <b>valor</b>.",
-      "item2": "<b>minmax</b>(min, max): <b>define</b> valores <b>mínimo</b> y <b>máximo</b>.",
-      "item3": "<b>auto-fit</b>: intenta <b>ajustar</b> las columnas al <b>ancho</b> del contenedor; si sobra espacio, colapsa huecos.",
-      "item4": "<b>auto-fill</b>: similar a <b>auto-fit</b>, pero deja huecos <b>vacíos</b> si no hay suficientes ítems.",
-      "example": "En este ejemplo, con <b>grid-template-columns: repeat(auto-fit, minmax(70px, 1fr))</b> creamos tantas columnas como quepan (auto-fit), cada columna tendrá al menos 70px y, si sobra espacio, se reparte proporcionalmente (1fr). Con <b>grid-auto-rows: minmax(50px, auto)</b>, cada fila mide mínimo 50px de alto.",
+      "item1": "<b>repeat</b>(n, value): evita escribir manualmente n veces el mismo valor.",
+      "item2": "<b>minmax</b>(min, max): define valores mínimo y máximo.",
+      "item3": "<b>auto-fit</b>: intenta ajustar las columnas al ancho del contenedor; si sobra espacio, colapsa huecos.",
+      "item4": "<b>auto-fill</b>: similar a auto-fit, pero deja huecos vacíos si no hay suficientes ítems.",
+      "example": "En este ejemplo, con <b>grid-template-columns: repeat(auto-fit, minmax(70px, 1fr))</b> creamos tantas columnas como quepan (auto-fit), cada columna tendrá al menos 70px y, si sobra espacio, se reparte proporcionalmente (1fr). Con grid-auto-rows: minmax(50px, auto), cada fila mide mínimo 50px de alto.",
       "tip": "La diferencia entre auto-fit y auto-fill solo se ve cuando sobra espacio. Sustituye auto-fit por auto-fill en el editor con pocos elementos y compara el resultado.",
       "metaDescription": "repeat(), minmax(), auto-fit y auto-fill en CSS grid: crea cuadrículas dinámicas y responsivas sin media queries, con ejemplos interactivos.",
       "metaTitle": "Funciones de grid"
@@ -361,14 +361,14 @@
     "alignment-container": {
       "title": "Alineación de contenedor",
       "description": "Propiedades que controlan cómo se alinean los items dentro de cada celda del grid.",
-      "item1": "<b>justify-items</b>: alinea <b>horizontalmente</b> los items dentro de cada celda.",
-      "item2": "<b>align-items</b>: alinea <b>verticalmente</b> los items dentro de cada celda.",
+      "item1": "<b>justify-items</b>: alinea horizontalmente los items dentro de cada celda.",
+      "item2": "<b>align-items</b>: alinea verticalmente los items dentro de cada celda.",
       "item3": "<b>place-items</b>: atajo para combinar <b>justify-items</b> y <b>align-items</b>.",
       "item4": "<h>Posibles valores:</h>",
-      "item5": "<b>stretch</b>: <b>Estira</b> el item para llenar toda la celda (predeterminado).",
-      "item6": "<b>start</b>: Alinea al <b>inicio</b> de la celda (izquierda para horizontal, arriba para vertical).",
-      "item7": "<b>center</b>: <b>Centra</b> el item dentro de la celda.",
-      "item8": "<b>end</b>: Alinea al <b>final</b> de la celda (derecha para horizontal, abajo para vertical).",
+      "item5": "<b>stretch</b>: Estira el item para llenar toda la celda (predeterminado).",
+      "item6": "<b>start</b>: Alinea al inicio de la celda (izquierda para horizontal, arriba para vertical).",
+      "item7": "<b>center</b>: Centra el item dentro de la celda.",
+      "item8": "<b>end</b>: Alinea al final de la celda (derecha para horizontal, abajo para vertical).",
       "selectJustify": "Selecciona <b>justify-items</b>:",
       "selectAlign": "Selecciona <b>align-items</b>:",
       "example": "<p>En este ejemplo dinámico, podemos comprobar las diferentes alineaciones de las celdas con las distintas propiedades de <b>justify-items</b> y <b>align-items</b>.</p>",
@@ -377,17 +377,17 @@
     "alignment-content": {
       "title": "Alineación del contenido",
       "description": "Propiedades que controlan cómo se distribuyen las filas y columnas del grid dentro del contenedor.",
-      "item1": "<b>justify-content</b>: distribuye <b>horizontalmente</b> las columnas dentro del grid.",
-      "item2": "<b>align-content</b>: distribuye <b>verticalmente</b> las filas dentro del grid.",
+      "item1": "<b>justify-content</b>: distribuye horizontalmente las columnas dentro del grid.",
+      "item2": "<b>align-content</b>: distribuye verticalmente las filas dentro del grid.",
       "item3": "<b>place-content</b>: atajo para combinar <b>justify-content</b> y <b>align-content</b>.",
       "item4": "<h>Posibles valores:</h>",
-      "item5": "<b>stretch</b>: <b>Estira</b> filas/columnas para ocupar todo el espacio disponible (predeterminado).",
-      "item6": "<b>start</b>: Alinea todo el grid al <b>inicio</b> del eje (arriba o izquierda).",
-      "item7": "<b>center</b>: <b>Centra</b> el grid en el eje.",
-      "item8": "<b>end</b>: Sitúa todas las filas/columnas al <b>final</b> del eje (abajo o derecha).",
-      "item9": "<b>space-around</b>: Reparte el espacio dejando <b>márgenes iguales alrededor de cada grupo de filas o columnas</b> (los bordes tienen la mitad de espacio que el interior).",
-      "item10": "<b>space-between</b>: Distribuye filas o columnas de modo que la <b>primera y la última</b> queden pegadas a los bordes, y el espacio se reparta solo entre las del medio.",
-      "item11": "<b>space-evenly</b>: Coloca <b>espacios totalmente iguales</b> entre todas las filas o columnas y también en los bordes.",
+      "item5": "<b>stretch</b>: Estira filas/columnas para ocupar todo el espacio disponible (predeterminado).",
+      "item6": "<b>start</b>: Alinea todo el grid al inicio del eje (arriba o izquierda).",
+      "item7": "<b>center</b>: Centra el grid en el eje.",
+      "item8": "<b>end</b>: Sitúa todas las filas/columnas al final del eje (abajo o derecha).",
+      "item9": "<b>space-around</b>: Reparte el espacio dejando márgenes iguales alrededor de cada grupo de filas o columnas (los bordes tienen la mitad de espacio que el interior).",
+      "item10": "<b>space-between</b>: Distribuye filas o columnas de modo que la primera y la última queden pegadas a los bordes, y el espacio se reparta solo entre las del medio.",
+      "item11": "<b>space-evenly</b>: Coloca espacios totalmente iguales entre todas las filas o columnas y también en los bordes.",
       "selectJustify": "Selecciona <b>justify-content</b>:",
       "selectAlign": "Selecciona <b>align-content</b>:",
       "example": "<p>En este ejemplo dinámico, podemos comprobar las diferentes alineaciones de filas y columnas con las distintas propiedades de <b>justify-content</b> y <b>align-content</b>.</p>"
@@ -395,14 +395,14 @@
     "alignment-item": {
       "title": "Alineación de item",
       "description": "Propiedades para alinear <b>individualmente</b> un item dentro de su propia celda.",
-      "item1": "<b>justify-self</b>: alinea <b>horizontalmente</b> un item en su celda.",
-      "item2": "<b>align-self</b>: alinea <b>verticalmente</b> un item en su celda.",
+      "item1": "<b>justify-self</b>: alinea horizontalmente un item en su celda.",
+      "item2": "<b>align-self</b>: alinea verticalmente un item en su celda.",
       "item3": "<b>place-self</b>: atajo para combinar <b>justify-self</b> y <b>align-self</b>.",
       "item4": "<h>Posibles valores:</h>",
-      "item5": "<b>stretch</b>: El ítem se <b>estira</b> para ocupar toda la celda en ese eje (predeterminado).",
-      "item6": "<b>start</b>: Alinea al <b>inicio</b> del eje (izquierda en horizontal, arriba en vertical).",
-      "item7": "<b>center</b>: <b>Centra</b> en el eje correspondiente.",
-      "item8": "<b>end</b>: Alinea al <b>final</b> del eje (derecha en horizontal, abajo en vertical).",
+      "item5": "<b>stretch</b>: El ítem se estira para ocupar toda la celda en ese eje (predeterminado).",
+      "item6": "<b>start</b>: Alinea al inicio del eje (izquierda en horizontal, arriba en vertical).",
+      "item7": "<b>center</b>: Centra en el eje correspondiente.",
+      "item8": "<b>end</b>: Alinea al final del eje (derecha en horizontal, abajo en vertical).",
       "selectJustify": "Selecciona <b>justify-self</b>:",
       "selectAlign": "Selecciona <b>align-self</b>:",
       "example": "<p>En este ejemplo dinámico, podemos comprobar las diferentes alineaciones de un item dentro de su propia celda mediante <b>justify-self</b> y <b>align-self</b>.</p>",
@@ -411,21 +411,21 @@
     "fixed": {
       "title": "Fixed grid",
       "description": "Es un sistema de diseño en el que la página o interfaz se organiza usando una cuadrícula con columnas y anchos <b>predefinidos</b>, que no se adaptan al tamaño de la pantalla.",
-      "item1": "<b>Filas</b> y <b>columnas</b> con tamaños <b>fijos</b> (em, px, rem ...).",
-      "item2": "Ideal para <b>diseños</b> muy <b>controlados</b> donde el contenido y el tamaño son <b>predecibles</b>.",
-      "example": "<p>En este ejemplo contamos con <b>2 filas</b> y un máximo de <b>3 columnas</b>. Al colocar un <b>cuarto elemento</b>, este pasa automáticamente a la siguiente fila. Con la propiedad <b>grid-template-rows</b> definimos el <b>número</b> de filas y su <b>altura</b>, mientras que con <b>grid-template-columns</b> definimos el <b>número</b> de columnas y su <b>ancho</b>.</p><p>Además, mediante <b>row-gap</b> controlamos la separación entre filas y con <b>column-gap</b> la separación entre columnas.</p>"
+      "item1": "<b>Filas</b> y columnas con tamaños fijos (em, px, rem ...).",
+      "item2": "Ideal para <b>diseños</b> muy controlados donde el contenido y el tamaño son predecibles.",
+      "example": "<p>En este ejemplo contamos con 2 filas y un máximo de 3 columnas. Al colocar un cuarto elemento, este pasa automáticamente a la siguiente fila. Con la propiedad <b>grid-template-rows</b> definimos el número de filas y su altura, mientras que con <b>grid-template-columns</b> definimos el número de columnas y su ancho.</p><p>Además, mediante row-gap controlamos la separación entre filas y con <b>column-gap</b> la separación entre columnas.</p>"
     },
     "fluid": {
       "title": "Fluid grid",
-      "description": "Es un sistema de diseño en el que la página o interfaz se organiza usando una cuadrícula con columnas y anchos <b>flexibles</b>, que <b>se adaptan</b> dinámicamente al tamaño de la pantalla.",
-      "item1": "<b>Filas</b> y <b>columnas</b> con tamaños <b>relativos</b> (%, fr, auto ...).",
-      "item2": "Ideal para <b>diseños</b> que requieren <b>adaptabilidad</b> en distintos <b>dispositivos</b> y resoluciones.",
-      "example": "<p>En este ejemplo, usamos <b>grid-template-columns</b> para definir el <b>número</b> de columnas y sus respectivos <b>anchos</b>, pero esta vez se trata de <b>anchos proporcionales</b> en función del <b>ancho</b> del <b>contenedor</b>. De esta forma, la primera columna ocupa el <b>50%</b> del contenedor y las otras dos se <b>reparten el ancho restante</b>, en función de su <b>fr</b>.</p><p>Con <b>gap</b>, establecemos la <b>separación</b> de filas y columnas al <b>mismo tiempo</b>.</p>"
+      "description": "Es un sistema de diseño en el que la página o interfaz se organiza usando una cuadrícula con columnas y anchos <b>flexibles</b>, que se adaptan dinámicamente al tamaño de la pantalla.",
+      "item1": "<b>Filas</b> y columnas con tamaños relativos (%, fr, auto ...).",
+      "item2": "Ideal para <b>diseños</b> que requieren adaptabilidad en distintos dispositivos y resoluciones.",
+      "example": "<p>En este ejemplo, usamos <b>grid-template-columns</b> para definir el número de columnas y sus respectivos anchos, pero esta vez se trata de anchos proporcionales en función del ancho del contenedor. De esta forma, la primera columna ocupa el 50% del contenedor y las otras dos se reparten el ancho restante, en función de su fr.</p><p>Con <b>gap</b>, establecemos la separación de filas y columnas al mismo tiempo.</p>"
     },
     "subgrid": {
       "title": "Subgrid",
       "description": "Es una característica de <b>CSS grid nivel 2</b> que permite a un grid hijo heredar la definición de filas o columnas del grid padre.",
-      "item1": "Se usa en <b>grid-template-rows</b> o <b>grid-template-columns</b> con el valor <b>subgrid</b>.",
+      "item1": "Se usa en <b>grid-template-rows</b> o <b>grid-template-columns</b> con el valor subgrid.",
       "item2": "El subgrid debe ocupar un rango de columnas o filas del padre.",
       "example": "<p>En este ejemplo, podemos ver cómo la clase content hereda la definición de las columnas del contenedor padre, para ello usamos <b>grid-column: 1 / -1</b>, con el cual, vamos a ocupar todas las columnas disponibles, desde la primera hasta la última.</p>",
       "tip": "Subgrid es ideal para alinear títulos, textos y botones de varias tarjetas, aunque el contenido de cada una tenga una longitud distinta."
@@ -437,7 +437,7 @@
       "item2": "<b>%</b>: relativo al contenedor.",
       "item3": "<b>auto</b>: tamaño según contenido.",
       "item4": "<b>min-content</b> / <b>max-content</b>: ajusta al contenido mínimo o máximo.",
-      "item5": "<b>span</b>: permite a un elemento ocupar varias <b>filas</b> o <b>columnas</b> según el número indicado.",
+      "item5": "<b>span</b>: permite a un elemento ocupar varias filas o columnas según el número indicado.",
       "example": "<p>En este ejemplo, mostramos una serie de columnas con cada una de estas unidades, donde podemos visualizar el comportamiento de cada una de ellas.</p>",
       "tip": "Prefiere <code>fr</code> antes que porcentajes cuando haya <code>gap</code>: fr reparte el espacio que queda después de restar la separación, mientras que los porcentajes pueden desbordar el contenedor."
     },
@@ -445,12 +445,12 @@
       "title": "Responsive con grid",
       "description": "Estrategias para lograr layouts que se adapten automáticamente a distintos tamaños de pantalla.",
       "item1": "<b>Media queries</b>: permiten aplicar estilos CSS condicionales según el ancho de la pantalla.",
-      "item2": "<b>@media (max-width: ...)</b>: se aplica cuando el ancho de la pantalla es <b>menor o igual</b> al valor indicado. Se suele usar para ajustar el diseño en pantallas pequeñas (ej: móviles).",
-      "item3": "<b>@media (min-width: ...)</b>: se aplica cuando el ancho de la pantalla es <b>mayor o igual</b> al valor indicado. Se usa en enfoques <b>mobile-first</b>, donde se define primero el diseño para móvil y luego se añaden reglas para pantallas más grandes.",
-      "item4": "Uso de <b>auto-fit</b> y <b>minmax()</b> para crear cuadrículas fluidas que se adaptan sin necesidad de media queries, generando tantas columnas como quepan en el contenedor.",
-      "item5": "Uso de <b>auto-fill</b>: similar a <b>auto-fit</b>, pero mantiene huecos reservados para las columnas que no alcanzan a llenarse.",
+      "item2": "<b>@media (max-width: ...)</b>: se aplica cuando el ancho de la pantalla es menor o igual al valor indicado. Se suele usar para ajustar el diseño en pantallas pequeñas (ej: móviles).",
+      "item3": "<b>@media (min-width: ...)</b>: se aplica cuando el ancho de la pantalla es mayor o igual al valor indicado. Se usa en enfoques mobile-first, donde se define primero el diseño para móvil y luego se añaden reglas para pantallas más grandes.",
+      "item4": "Uso de <b>auto-fit</b> y minmax() para crear cuadrículas fluidas que se adaptan sin necesidad de media queries, generando tantas columnas como quepan en el contenedor.",
+      "item5": "Uso de <b>auto-fill</b>: similar a auto-fit, pero mantiene huecos reservados para las columnas que no alcanzan a llenarse.",
       "item6": "Combinación con <b>grid-template-areas</b>: permite reorganizar fácilmente el layout en función de breakpoints, cambiando la disposición de bloques enteros.",
-      "item7": "Unidades relativas (<b>fr</b>, <b>%</b>, <b>auto</b>, <b>min-content</b>, <b>max-content</b>) favorecen el comportamiento flexible en pantallas pequeñas.",
+      "item7": "Unidades relativas (fr, %, auto, <b>min-content</b>, <b>max-content</b>) favorecen el comportamiento flexible en pantallas pequeñas.",
       "item8": "Propiedades modernas como <b>clamp()</b> ayudan a fijar un ancho mínimo, ideal y máximo sin necesidad de múltiples media queries.",
       "example": "<p>Mueve el control de ancho del contenedor y cambia de técnica con el selector. <b>auto-fit</b> no necesita media queries, mientras que las otras dos opciones cambian la estructura en un punto de ruptura.</p>",
       "select": "Selecciona <b>técnica</b>:",
@@ -461,18 +461,18 @@
       "description": "Las líneas de la cuadrícula se pueden <b>nombrar</b> para que el posicionamiento sea más legible que con números y no dependa del número de columnas.",
       "item1": "Los nombres se escriben entre corchetes dentro de <b>grid-template-columns</b> o <b>grid-template-rows</b>.",
       "item2": "Una misma línea puede tener <b>varios nombres</b>, separados por espacios.",
-      "item3": "Si usas los sufijos <b>-start</b> y <b>-end</b>, el navegador crea un <b>área implícita</b> con ese nombre, utilizable en grid-area.",
-      "example": "<p>La cuadrícula define las líneas <b>sidebar</b>, <b>main</b> y <b>full</b>. Selecciona un valor de <b>grid-column</b> para colocar el elemento con la clase <b>item</b> usando esos nombres.</p>",
+      "item3": "Si usas los sufijos <b>-start</b> y -end, el navegador crea un área implícita con ese nombre, utilizable en grid-area.",
+      "example": "<p>La cuadrícula define las líneas sidebar, main y full. Selecciona un valor de <b>grid-column</b> para colocar el elemento con la clase item usando esos nombres.</p>",
       "select": "Selecciona <b>grid-column</b>:"
     },
     "overlap": {
       "title": "Superposición de items",
-      "description": "A diferencia de flexbox, en <b>grid</b> varios items pueden <b>ocupar las mismas celdas</b>. Esto permite crear superposiciones sin usar position: absolute.",
+      "description": "A diferencia de flexbox, en <b>grid</b> varios items pueden ocupar las mismas celdas. Esto permite crear superposiciones sin usar position: absolute.",
       "item1": "Asigna a los items las <b>mismas líneas</b> de fila y columna, por completo o en parte.",
       "item2": "Por defecto, se pinta encima el último item del <b>HTML</b>.",
       "item3": "Con <b>z-index</b> controlas el orden de apilamiento sin necesidad de usar position.",
       "item4": "Asignar <b>grid-area: 1 / 1</b> a varios hijos es un patrón sencillo para apilar imagen y texto.",
-      "example": "<p>Los dos items comparten celdas de la cuadrícula. Cambia el valor de <b>z-index</b> en la clase <b>item</b> para decidir cuál queda delante.</p>",
+      "example": "<p>Los dos items comparten celdas de la cuadrícula. Cambia el valor de <b>z-index</b> en la clase item para decidir cuál queda delante.</p>",
       "select": "Selecciona <b>z-index</b>:"
     }
   },
@@ -537,73 +537,73 @@
   "fundamentals": {
     "boxSizing": {
       "title": "box-sizing",
-      "description": "Define qué incluye el <b>width</b> y el <b>height</b> de un elemento. Es la propiedad que decide si el <b>padding</b> y el <b>border</b> suman al tamaño que has declarado o forman parte de él.",
+      "description": "Define qué incluye el <b>width</b> y el height de un elemento. Es la propiedad que decide si el padding y el border suman al tamaño que has declarado o forman parte de él.",
       "item1": "<b>content-box</b> (predeterminado): width y height solo miden el contenido; el padding y el border se suman por fuera.",
       "item2": "<b>border-box</b>: width y height incluyen el contenido, el padding y el border, así que el tamaño final es exactamente el declarado.",
-      "example": "<p>Los dos hijos tienen el mismo <b>width</b>, <b>padding</b> y <b>border</b>. Cambia <b>box-sizing</b> en la clase <b>item</b> y compara su tamaño final con el del hijo de referencia.</p>",
+      "example": "<p>Los dos hijos tienen el mismo width, padding y border. Cambia <b>box-sizing</b> en la clase item y compara su tamaño final con el del hijo de referencia.</p>",
       "select": "Selecciona <b>box-sizing</b>:",
       "tip": "La mayoría de proyectos aplican <code>box-sizing: border-box</code> a todos los elementos con el selector universal. Así los anchos en porcentaje no se desbordan al añadir padding."
     },
     "position": {
       "title": "position",
-      "description": "Controla cómo se coloca un elemento respecto al <b>flujo normal</b> de la página. Junto a <b>top</b>, <b>right</b>, <b>bottom</b>, <b>left</b> y <b>z-index</b> permite superponer elementos o fijarlos en pantalla.",
+      "description": "Controla cómo se coloca un elemento respecto al <b>flujo normal</b> de la página. Junto a top, right, bottom, left y z-index permite superponer elementos o fijarlos en pantalla.",
       "item1": "<b>static</b> (predeterminado): el elemento sigue el flujo normal e ignora top, right, bottom, left y z-index.",
       "item2": "<b>relative</b>: conserva su hueco en el flujo y se desplaza respecto a su posición original.",
       "item3": "<b>absolute</b>: sale del flujo y se coloca respecto al ancestro posicionado más cercano.",
       "item4": "<b>fixed</b>: sale del flujo y se coloca respecto a la ventana gráfica; no se mueve al hacer scroll.",
       "item5": "<b>sticky</b>: se comporta como relative hasta alcanzar el umbral indicado y entonces se queda pegado dentro de su contenedor.",
       "item6": "<b>inset</b>: atajo para escribir top, right, bottom y left en una sola propiedad.",
-      "example": "<p>El hijo 2 tiene la clase <b>item</b>. Cambia <b>position</b> y haz scroll dentro del contenedor para ver cómo reacciona cada valor. Fíjate en que los demás hijos ocupan su hueco cuando sale del flujo.</p>",
+      "example": "<p>El hijo 2 tiene la clase item. Cambia <b>position</b> y haz scroll dentro del contenedor para ver cómo reacciona cada valor. Fíjate en que los demás hijos ocupan su hueco cuando sale del flujo.</p>",
       "select": "Selecciona <b>position</b>:",
       "tip": "Un elemento con <code>position: absolute</code> necesita un ancestro posicionado como referencia. Lo habitual es poner <code>position: relative</code> en el contenedor. Si sticky no funciona, revisa si algún ancestro tiene overflow distinto de visible."
     },
     "intrinsicSizing": {
       "title": "Tamaños intrínsecos",
-      "description": "El tamaño <b>intrínseco</b> es el que pide el propio <b>contenido</b>, frente al <b>extrínseco</b>, que impone el contenedor. Estos valores deciden cuánto ocupa cada caja dentro de cualquier layout.",
+      "description": "El tamaño <b>intrínseco</b> es el que pide el propio contenido, frente al extrínseco, que impone el contenedor. Estos valores deciden cuánto ocupa cada caja dentro de cualquier layout.",
       "item1": "<b>min-content</b>: el ancho más estrecho posible sin desbordar, partiendo el texto en cada oportunidad.",
       "item2": "<b>max-content</b>: el ancho que necesita el contenido sin partirse en líneas, aunque desborde.",
       "item3": "<b>fit-content</b>: usa max-content mientras quepa y se ajusta al espacio disponible cuando no.",
-      "item4": "<b>min-width</b> y <b>max-width</b>: fijan límites al tamaño. En flex y grid, el mínimo automático de los ítems es min-content, por eso a veces no se encogen.",
+      "item4": "<b>min-width</b> y max-width: fijan límites al tamaño. En flex y grid, el mínimo automático de los ítems es min-content, por eso a veces no se encogen.",
       "item5": "<b>aspect-ratio</b>: mantiene la proporción de una caja, por ejemplo 16 / 9, aunque cambie su ancho.",
-      "example": "<p>Cambia el <b>width</b> del hijo con la clase <b>item</b> y reduce el ancho del contenedor: <b>max-content</b> desborda, <b>min-content</b> parte el texto todo lo posible y <b>fit-content</b> se adapta entre ambos.</p>",
+      "example": "<p>Cambia el width del hijo con la clase item y reduce el ancho del contenedor: <b>max-content</b> desborda, <b>min-content</b> parte el texto todo lo posible y <b>fit-content</b> se adapta entre ambos.</p>",
       "select": "Selecciona <b>width</b>:",
       "tip": "Si un ítem flex con texto largo desborda, añade <code>min-width: 0</code>: anula el mínimo automático de min-content y deja que se encoja."
     },
     "marginCollapse": {
       "title": "Colapso de márgenes",
-      "description": "En el flujo normal, los márgenes <b>verticales</b> de bloques contiguos no se suman: se <b>fusionan</b> y queda solo el mayor. Es uno de los comportamientos que más sorprende al maquetar.",
+      "description": "En el flujo normal, los márgenes <b>verticales</b> de bloques contiguos no se suman: se fusionan y queda solo el mayor. Es uno de los comportamientos que más sorprende al maquetar.",
       "item1": "Entre hermanos: un margin-bottom de 2rem seguido de un margin-top de 1rem deja 2rem, no 3rem.",
       "item2": "Entre padre e hijo: el margin-top del primer hijo puede salir por fuera del padre si este no tiene borde, padding ni contenido antes.",
       "item3": "Solo ocurre con márgenes verticales y en el flujo de bloque: en <b>flex</b> y <b>grid</b> los márgenes nunca colapsan.",
       "item4": "<b>display: flow-root</b> crea un nuevo contexto de formato de bloque y evita que los márgenes de los hijos salgan del padre.",
-      "example": "<p>Los dos hijos tienen <b>margin: 1.5rem 0</b>. Con <b>block</b> los márgenes se fusionan y la separación entre ellos es de 1.5rem; con <b>flex</b> o <b>grid</b> se suman y la separación se duplica.</p>",
+      "example": "<p>Los dos hijos tienen margin: 1.5rem 0. Con <b>block</b> los márgenes se fusionan y la separación entre ellos es de 1.5rem; con <b>flex</b> o <b>grid</b> se suman y la separación se duplica.</p>",
       "select": "Selecciona <b>display</b>:",
       "tip": "Usar <code>gap</code> en flex o grid en lugar de márgenes evita el colapso y hace la separación más predecible."
     },
     "float": {
       "title": "float y clear",
-      "description": "<b>float</b> saca un elemento del flujo normal y lo coloca a un lado, de forma que el texto lo <b>rodea</b>. Antes se usaba para maquetar columnas; hoy su uso natural es que el texto envuelva una imagen.",
-      "item1": "<b>float: left</b> o <b>right</b>: el elemento se desplaza a ese lado y el contenido en línea fluye a su alrededor.",
+      "description": "<b>float</b> saca un elemento del flujo normal y lo coloca a un lado, de forma que el texto lo rodea. Antes se usaba para maquetar columnas; hoy su uso natural es que el texto envuelva una imagen.",
+      "item1": "<b>float: left</b> o right: el elemento se desplaza a ese lado y el contenido en línea fluye a su alrededor.",
       "item2": "<b>clear</b>: impide que un elemento se coloque junto a un float y lo baja por debajo de él.",
       "item3": "Un contenedor no crece para contener sus floats; <b>display: flow-root</b> soluciona ese problema.",
       "item4": "Para colocar columnas o tarjetas usa <b>flex</b> o <b>grid</b>: float no está pensado para eso.",
-      "example": "<p>Cambia <b>float</b> en la clase <b>item</b> y observa cómo el texto pasa a rodearla por un lado u otro.</p>",
+      "example": "<p>Cambia <b>float</b> en la clase item y observa cómo el texto pasa a rodearla por un lado u otro.</p>",
       "select": "Selecciona <b>float</b>:",
       "tip": "Con <code>shape-outside</code> el texto puede rodear un float siguiendo una forma, por ejemplo un círculo, en lugar de su caja rectangular."
     },
     "displayContents": {
       "title": "display: contents",
-      "description": "<b>display: contents</b> hace que un elemento <b>no genere caja</b>: desaparece del layout y sus hijos pasan a comportarse como hijos directos de su padre.",
+      "description": "<b>display: contents</b> hace que un elemento no genere caja: desaparece del layout y sus hijos pasan a comportarse como hijos directos de su padre.",
       "item1": "Es útil cuando un envoltorio del HTML impide que sus hijos participen en el <b>flex</b> o <b>grid</b> del contenedor.",
       "item2": "El elemento pierde su fondo, borde, padding y tamaño, porque ya no tiene caja propia.",
       "item3": "Úsalo con cuidado en botones, enlaces o listas: algunos navegadores han llegado a perder su significado para los lectores de pantalla.",
-      "example": "<p>El contenedor es un grid de 3 columnas y los hijos 2 y 3 están dentro de un envoltorio con la clase <b>content</b>. Con <b>block</b> el envoltorio ocupa una sola celda; con <b>contents</b> desaparece y sus hijos ocupan sus propias celdas.</p>",
+      "example": "<p>El contenedor es un grid de 3 columnas y los hijos 2 y 3 están dentro de un envoltorio con la clase content. Con <b>block</b> el envoltorio ocupa una sola celda; con contents desaparece y sus hijos ocupan sus propias celdas.</p>",
       "select": "Selecciona <b>display</b>:",
       "tip": "Si quieres que los hijos sigan las columnas del padre pero conservando el envoltorio, usa <b>subgrid</b>."
     },
     "flowAlignment": {
       "title": "Alineación en flujo normal",
-      "description": "<b>align-content</b> ya funciona también en contenedores de <b>bloque</b>, sin flex ni grid. Permite centrar verticalmente el contenido de una caja con una sola declaración.",
+      "description": "<b>align-content</b> ya funciona también en contenedores de bloque, sin flex ni grid. Permite centrar verticalmente el contenido de una caja con una sola declaración.",
       "item1": "<b>normal</b> (predeterminado): el contenido empieza arriba, como siempre.",
       "item2": "<b>center</b>: centra verticalmente todo el contenido dentro del bloque.",
       "item3": "<b>end</b>: coloca el contenido al final del bloque.",
@@ -616,7 +616,7 @@
   "beyond": {
     "containerQueries": {
       "title": "Container queries",
-      "description": "Las <b>container queries</b> aplican estilos según el tamaño del <b>contenedor</b> y no el de la pantalla. Un componente se adapta igual en una barra lateral estrecha que en una columna ancha.",
+      "description": "Las <b>container queries</b> aplican estilos según el tamaño del contenedor y no el de la pantalla. Un componente se adapta igual en una barra lateral estrecha que en una columna ancha.",
       "item1": "<b>container-type: inline-size</b>: convierte un ancestro en contenedor consultable por su ancho.",
       "item2": "<b>container-name</b>: asigna un nombre para consultar un contenedor concreto.",
       "item3": "<b>@container (min-width: ...)</b>: aplica las reglas cuando el contenedor alcanza ese tamaño.",
@@ -626,20 +626,20 @@
     },
     "logical": {
       "title": "Propiedades lógicas",
-      "description": "Las <b>propiedades lógicas</b> describen el layout según la <b>dirección de escritura</b> y no según izquierda o derecha. Tu diseño se adapta solo a idiomas como el árabe o el japonés.",
+      "description": "Las <b>propiedades lógicas</b> describen el layout según la dirección de escritura y no según izquierda o derecha. Tu diseño se adapta solo a idiomas como el árabe o el japonés.",
       "item1": "<b>inline</b>: eje en el que fluye el texto. En español es el horizontal.",
       "item2": "<b>block</b>: eje en el que se apilan los bloques. En español es el vertical.",
       "item3": "<b>margin-inline, padding-block</b>: sustituyen a los márgenes y rellenos físicos de cada eje.",
       "item4": "<b>inline-size, block-size</b>: equivalen a width y height en la escritura horizontal.",
       "item5": "<b>inset-inline-start</b>: es el equivalente lógico de left en idiomas que se escriben de izquierda a derecha.",
-      "example": "<p>Cambia <b>direction</b> y <b>writing-mode</b>. Como la clase <b>item</b> usa propiedades lógicas, su separación sigue el sentido de la escritura en todos los casos.</p>",
+      "example": "<p>Cambia <b>direction</b> y writing-mode. Como la clase item usa propiedades lógicas, su separación sigue el sentido de la escritura en todos los casos.</p>",
       "selectDirection": "Selecciona <b>direction</b>:",
       "selectWriting": "Selecciona <b>writing-mode</b>:",
       "tip": "Flexbox y grid ya son lógicos: flex-start y start siguen la dirección de escritura. Por eso una fila se invierte automáticamente con direction: rtl."
     },
     "flexVsGrid": {
       "title": "Flexbox vs grid",
-      "description": "<b>Flexbox</b> y <b>grid</b> no compiten: se complementan. La pregunta útil no es cuál es mejor, sino quién manda en cada caso, el <b>contenido</b> o la <b>estructura</b>.",
+      "description": "<b>Flexbox</b> y <b>grid</b> no compiten: se complementan. La pregunta útil no es cuál es mejor, sino quién manda en cada caso, el contenido o la estructura.",
       "feature": "Característica",
       "row1": {
         "label": "Dimensiones",
@@ -683,24 +683,24 @@
     },
     "multicolumn": {
       "title": "Multicolumna",
-      "description": "El layout <b>multicolumna</b> reparte el contenido en <b>columnas</b>, como en un periódico. Es el tercer sistema de layout de CSS junto a flex y grid.",
+      "description": "El layout <b>multicolumna</b> reparte el contenido en columnas, como en un periódico. Es el tercer sistema de layout de CSS junto a flex y grid.",
       "item1": "<b>columns</b>: atajo de column-count y column-width. Con un ancho, crea tantas columnas como quepan.",
       "item2": "<b>column-gap</b>: separación entre columnas.",
       "item3": "<b>column-rule</b>: línea divisoria entre columnas, con la misma sintaxis que border.",
       "item4": "<b>column-span: all</b>: hace que un elemento, como un título, ocupe todas las columnas.",
       "item5": "<b>break-inside: avoid</b>: evita que un elemento quede partido entre dos columnas.",
-      "example": "<p>Cambia <b>columns</b> en el contenedor. Con un número fijas cuántas columnas hay; con un ancho como <b>10rem</b>, el navegador crea las que quepan. Prueba esta última opción moviendo el control de ancho.</p>",
+      "example": "<p>Cambia <b>columns</b> en el contenedor. Con un número fijas cuántas columnas hay; con un ancho como 10rem, el navegador crea las que quepan. Prueba esta última opción moviendo el control de ancho.</p>",
       "select": "Selecciona <b>columns</b>:",
       "tip": "El contenido llena cada columna de arriba abajo antes de pasar a la siguiente. Si quieres tarjetas ordenadas por filas, usa grid; el masonry nativo de grid todavía está en desarrollo."
     },
     "anchorPositioning": {
       "title": "Anchor positioning",
-      "description": "El <b>anchor positioning</b> coloca un elemento respecto a otro, su <b>ancla</b>, sin JavaScript. Es la base de tooltips, menús desplegables y popovers.",
+      "description": "El <b>anchor positioning</b> coloca un elemento respecto a otro, su ancla, sin JavaScript. Es la base de tooltips, menús desplegables y popovers.",
       "item1": "<b>anchor-name</b>: da un nombre, que empieza por dos guiones, al elemento que hace de ancla.",
       "item2": "<b>position-anchor</b>: indica qué ancla usa un elemento con position: absolute o fixed.",
       "item3": "<b>position-area</b>: coloca el elemento en una zona alrededor del ancla, como top, bottom o right.",
       "item4": "<b>position-try-fallbacks</b>: define posiciones alternativas para cuando el elemento no cabe.",
-      "example": "<p>El elemento con la clase <b>tooltip</b> está anclado al elemento con la clase <b>anchor</b>. Cambia <b>position-area</b> para moverlo a su alrededor.</p>",
+      "example": "<p>El elemento con la clase tooltip está anclado al elemento con la clase anchor. Cambia <b>position-area</b> para moverlo a su alrededor.</p>",
       "select": "Selecciona <b>position-area</b>:",
       "tip": "Ya lo soportan Chrome y Edge, y está llegando al resto de navegadores. Donde no funciona, el tooltip se queda en su posición normal, así que conviene usarlo como mejora progresiva."
     }

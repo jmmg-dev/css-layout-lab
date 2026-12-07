@@ -130,7 +130,8 @@
   text-align: center;
 }
 
-@media (max-width: 960px) {
+/* Below this width the header links, locales and actions no longer leave room for the label. */
+@media (max-width: 1080px) {
   .triggerLabel,
   .trigger .shortcut {
     display: none;

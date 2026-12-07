@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -19,39 +19,43 @@ function Icon({ children }: { children: ReactNode }) {
 }
 
 /** Inline so the text can use the site's heading font, which an <img> SVG cannot reach. */
-export const LogoMark = ({ size = 44 }: { size?: number }) => (
-  <svg
-    aria-hidden="true"
-    width={size}
-    height={size}
-    viewBox="0 0 64 64"
-    style={{ flex: 'none', fontFamily: 'var(--font-heading)' }}
-  >
-    <defs>
-      <linearGradient id="logo-gradient" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#f08f63" />
-        <stop offset="0.55" stopColor="#d274b4" />
-        <stop offset="1" stopColor="#4f94e8" />
-      </linearGradient>
-    </defs>
-    <rect x="1" y="1" width="62" height="62" rx="14" fill="var(--card)" stroke="var(--rule)" strokeWidth="2" />
-    <text
-      x="31"
-      y="35"
-      textAnchor="middle"
-      fontSize="34"
-      fontWeight="700"
-      letterSpacing="-2"
-      fill="url(#logo-gradient)"
+export function LogoMark({ size = 44 }: { size?: number }) {
+  // Several marks share a page: each needs its own gradient id, or a hidden one breaks the others.
+  const gradient = `logo-gradient-${useId().replace(/:/g, '')}`;
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      style={{ flex: 'none', fontFamily: 'var(--font-heading)' }}
     >
-      CL
-    </text>
-    {/* Not drawn (SVG only paints text inside <text>), but it makes the logo read "CL Lab". */}{' '}
-    <text x="32" y="54" textAnchor="middle" fontSize="18" fontWeight="600" letterSpacing="-0.5" fill="var(--fg)">
-      Lab
-    </text>
-  </svg>
-);
+      <defs>
+        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f08f63" />
+          <stop offset="0.55" stopColor="#d274b4" />
+          <stop offset="1" stopColor="#4f94e8" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="62" height="62" rx="14" fill="var(--card)" stroke="var(--rule)" strokeWidth="2" />
+      <text
+        x="31"
+        y="35"
+        textAnchor="middle"
+        fontSize="34"
+        fontWeight="700"
+        letterSpacing="-2"
+        fill={`url(#${gradient})`}
+      >
+        CL
+      </text>
+      {/* Not drawn (SVG only paints text inside <text>), but it makes the logo read "CL Lab". */}{' '}
+      <text x="32" y="54" textAnchor="middle" fontSize="18" fontWeight="600" letterSpacing="-0.5" fill="var(--fg)">
+        Lab
+      </text>
+    </svg>
+  );
+}
 
 export const CopyIcon = () => (
   <Icon>
