@@ -45,7 +45,7 @@ export async function AboutMe({ locale }: { locale: string }) {
           </div>
         </div>
         <p className={styles.name}>{AUTHOR}</p>
-        <p className={styles.role}>Front End Architect</p>
+        <p className={styles.role}>Solution Architect</p>
         <div className={styles.socials}>
           <a aria-label={t('ui.linkedin')} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             <LinkedInIcon />
