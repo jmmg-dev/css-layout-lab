@@ -38,6 +38,8 @@ type Props = {
   controlLabels: ReactNode[];
   initialDoc: string;
   labels: PlaygroundLabels;
+  /** Called with the code whenever it changes, typed or picked with a selector. */
+  onCodeChange?: (code: { html: string; css: string }) => void;
 };
 
 function currentValue(control: Control, html: string, css: string) {
@@ -45,12 +47,16 @@ function currentValue(control: Control, html: string, css: string) {
   return control.options.find((option) => option.html === html && option.css === css)?.value ?? null;
 }
 
-export function Playground({ example, controlLabels, initialDoc, labels }: Props) {
+export function Playground({ example, controlLabels, initialDoc, labels, onCodeChange }: Props) {
   const id = useId();
   const [html, setHtml] = useState(example.html);
   const [css, setCss] = useState(example.css);
   const initialWidth = example.initialWidth ?? 100;
   const [width, setWidth] = useState(initialWidth);
+
+  useEffect(() => {
+    onCodeChange?.({ html, css });
+  }, [html, css, onCodeChange]);
 
   const pick = (control: Control, value: string) => {
     if (control.kind === 'property') {

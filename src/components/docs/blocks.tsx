@@ -1,5 +1,5 @@
 import type { getTranslations } from 'next-intl/server';
-import { Playground } from '@/components/playground/Playground';
+import { Playground, type PlaygroundLabels } from '@/components/playground/Playground';
 import { examples } from '@/content/examples';
 import { pages } from '@/content/pages';
 import { buildPreviewDoc } from '@/lib/preview-doc';
@@ -32,6 +32,28 @@ export function Tip({ t, ns }: { t: Translator; ns: string }) {
   );
 }
 
+/** The texts of a playground, in the page language. */
+export function playgroundLabels(t: Translator, sectionTitle: string, sectionGroup?: string): PlaygroundLabels {
+  return {
+    result: t('result'),
+    live: t('ui.live'),
+    hint: t('ui.editHint'),
+    reset: t('ui.reset'),
+    copy: t('ui.copy'),
+    copied: t('ui.copied'),
+    custom: t('ui.custom'),
+    previewWidth: t('ui.previewWidth'),
+    previewTitle: t('ui.previewTitle'),
+    htmlEditor: t('ui.editorLabel', { language: 'HTML' }),
+    cssEditor: t('ui.editorLabel', { language: 'CSS' }),
+    fullscreen: t('ui.fullscreen'),
+    exitFullscreen: t('ui.exitFullscreen'),
+    fullscreenTitle: t('ui.fullscreenTitle'),
+    sectionGroup,
+    sectionTitle,
+  };
+}
+
 type ExampleBlockProps = {
   t: Translator;
   id: string;
@@ -55,24 +77,7 @@ export function ExampleBlock({ t, id, ns, heading = true }: ExampleBlockProps) {
         example={example}
         initialDoc={buildPreviewDoc(example.html, example.css)}
         controlLabels={example.controls?.map((control) => t.rich(control.labelKey, richTags)) ?? []}
-        labels={{
-          result: t('result'),
-          live: t('ui.live'),
-          hint: t('ui.editHint'),
-          reset: t('ui.reset'),
-          copy: t('ui.copy'),
-          copied: t('ui.copied'),
-          custom: t('ui.custom'),
-          previewWidth: t('ui.previewWidth'),
-          previewTitle: t('ui.previewTitle'),
-          htmlEditor: t('ui.editorLabel', { language: 'HTML' }),
-          cssEditor: t('ui.editorLabel', { language: 'CSS' }),
-          fullscreen: t('ui.fullscreen'),
-          exitFullscreen: t('ui.exitFullscreen'),
-          fullscreenTitle: t('ui.fullscreenTitle'),
-          sectionGroup,
-          sectionTitle,
-        }}
+        labels={playgroundLabels(t, sectionTitle, sectionGroup)}
       />
     </section>
   );

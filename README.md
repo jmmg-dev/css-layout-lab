@@ -9,6 +9,7 @@ Interactive documentation to learn CSS layouts: block, inline, flexbox, grid and
 - TypeScript and CSS Modules
 - Vitest, Testing Library and jsdom (unit tests)
 - Playwright and axe (end-to-end and accessibility tests)
+- Model Context Protocol SDK and zod (the MCP server)
 - ESLint and Prettier (lint and formatting)
 - GitHub Actions (lint, format, unit and end-to-end tests on `main` and `master`), required by Vercel before production
 
@@ -75,6 +76,29 @@ Tests use accessible locators (`getByRole`, `getByLabel`) and texts read from `m
 2. **`e2e`**, only if `checks` passes: installs Chromium and runs `npm run test:e2e`, keeping the Playwright report as an artifact.
 
 Vercel waits for both checks (Deployment Checks) before promoting a deployment to production, so code that fails either of them never goes live.
+
+## MCP server
+
+The site is also a remote MCP server at `https://css-layout-lab.com/mcp` (Streamable HTTP, stateless, JSON responses, open CORS), so AI assistants such as Claude, Cursor or VS Code can use it. The `/en/mcp` and `/es/mcp` pages explain how to install it in each client.
+
+| Tool              | What it does                                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| `find_layout`     | Ready-made HTML and CSS for a layout described in English or Spanish, with its pages and a playground link |
+| `analyze_css`     | Reviews CSS for layout problems (floats, transform centering, 100vh, fixed widths…) with fixes and pages   |
+| `get_docs`        | The pages of the site about a property or concept                                                          |
+| `playground_link` | A link that opens HTML and CSS in the playground                                                           |
+
+It also has two prompts, `review` and `layout`. Its instructions ask the assistant to offer the playground link before creating or changing files in the user's project.
+
+- Playground links carry the code compressed after the `#` (`/{lang}/playground#code=…`), which browsers never send to the server. The playground page is not indexed and reviews the CSS live with the same analyzer.
+- Every link from the server has `?ref=mcp`. A browser opening `/mcp` is redirected to the MCP page in its language.
+- Code: `src/mcp/` (server, analyzer, recipes and search), `src/app/mcp/route.ts` (endpoint) and `src/lib/share.ts` (link encoding).
+
+Try it locally:
+
+```bash
+claude mcp add --transport http css-layout-lab-dev http://localhost:3000/mcp
+```
 
 ## Configuration
 

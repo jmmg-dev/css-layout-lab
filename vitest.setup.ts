@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
+import { CompressionStream, DecompressionStream } from 'node:stream/web';
 import { afterEach, vi } from 'vitest';
 
 afterEach(() => {
@@ -23,6 +24,10 @@ if (!window.matchMedia) {
     dispatchEvent: vi.fn(),
   })) as unknown as typeof window.matchMedia;
 }
+
+// Playground links are compressed (lib/share.ts); Node's streams are the same API.
+globalThis.CompressionStream ??= CompressionStream as unknown as typeof globalThis.CompressionStream;
+globalThis.DecompressionStream ??= DecompressionStream as unknown as typeof globalThis.DecompressionStream;
 
 class NoopObserver {
   observe() {}

@@ -31,6 +31,13 @@
       "flex": "Distribuye elementos en un solo eje y deja que se adapten al espacio disponible.",
       "grid": "Controla filas y columnas a la vez para definir estructuras completas.",
       "beyond": "Container queries, propiedades lógicas, multicolumna, anchor positioning y recetas listas para tus proyectos."
+    },
+    "mcp": {
+      "eyebrow": "Servidor MCP",
+      "title": "CSS Layout Lab en tu asistente de IA",
+      "text": "Conecta Claude, Cursor o VS Code a CSS Layout Lab. Tu asistente revisará tu CSS, te dirá cómo construir cada layout y te abrirá el resultado aquí, en el playground, antes de crearlo en tu proyecto.",
+      "cta": "Cómo instalarlo",
+      "secondary": "Abrir el playground"
     }
   },
   "basicConcepts": {
@@ -521,13 +528,14 @@
     "fundamentals": "Fundamentos",
     "flex": "Flexbox",
     "grid": "Grid",
-    "beyond": "Más allá"
+    "beyond": "Más allá",
+    "tools": "Herramientas"
   },
   "meta": {
     "title": "CSS Layout Lab: aprende flexbox, grid y layouts en CSS",
-    "description": "Aprende a crear layouts en CSS con block, inline, flexbox y grid. Guía práctica con ejemplos interactivos que puedes editar y ver en tiempo real.",
+    "description": "Aprende layouts en CSS con block, inline, flexbox y grid: ejemplos interactivos que editas en vivo y un servidor MCP para tu asistente de IA.",
     "pageTitle": "{title} en CSS: guía y ejemplos",
-    "keywords": "layout CSS, diseño web con CSS, CSS block, CSS inline, CSS inline-block, CSS flexbox, CSS grid, creación de layouts, tutorial de CSS, posicionamiento CSS",
+    "keywords": "layout CSS, diseño web con CSS, CSS block, CSS inline, CSS inline-block, CSS flexbox, CSS grid, creación de layouts, tutorial de CSS, posicionamiento CSS, servidor MCP de CSS, playground CSS, CSS con IA",
     "pageTitleShort": "{title} en CSS",
     "pageTitleLong": "{title} en CSS: guía completa con ejemplos",
     "imageAlt": "CSS Layout Lab: aprende layouts en CSS con ejemplos interactivos",
@@ -704,5 +712,99 @@
       "select": "Selecciona <b>position-area</b>:",
       "tip": "Ya lo soportan Chrome y Edge, y está llegando al resto de navegadores. Donde no funciona, el tooltip se queda en su posición normal, así que conviene usarlo como mejora progresiva."
     }
+  },
+  "tools": {
+    "playground": "Playground",
+    "mcp": "Servidor MCP"
+  },
+  "playgroundPage": {
+    "metaTitle": "Playground de CSS: prueba HTML y CSS en vivo | CSS Layout Lab",
+    "metaDescription": "Escribe o abre desde un enlace HTML y CSS, mira el resultado en vivo a cualquier ancho y recibe consejos para mejorar tu layout.",
+    "eyebrow": "Herramientas",
+    "title": "Playground",
+    "lead": "Escribe o pega HTML y CSS y mira el resultado al instante, a cualquier ancho. Los enlaces del servidor MCP abren aquí el código que te propone tu asistente.",
+    "sectionTitle": "Tu código",
+    "fromLink": "Este código viene de un enlace. Puedes editarlo y compartirlo con otro enlace.",
+    "invalidLink": "El enlace no contiene código válido, así que se muestra el ejemplo por defecto.",
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "analysisTitle": "Revisión de tu CSS",
+    "analysisHint": "Se actualiza mientras editas: problemas de layout y formas más modernas o robustas de escribirlo.",
+    "analysisEmpty": "No hay problemas de layout en este CSS.",
+    "line": "Línea",
+    "warning": "Revisar",
+    "suggestion": "Sugerencia",
+    "mcpTitle": "Úsalo desde tu asistente de IA",
+    "mcpText": "Con el servidor MCP de CSS Layout Lab, Claude, Cursor o VS Code abren aquí el layout que te proponen, listo para probar antes de crearlo en tu proyecto.",
+    "mcpCta": "Ver el servidor MCP"
+  },
+  "mcpPage": {
+    "metaTitle": "Servidor MCP de CSS para Claude, Cursor y VS Code | CSS Layout Lab",
+    "metaDescription": "Servidor MCP gratuito para CSS: tu asistente de IA revisa tu CSS, te dice cómo construir cada layout y abre el resultado en el playground antes de crearlo en tu proyecto.",
+    "eyebrow": "Servidor MCP",
+    "title": "CSS Layout Lab en tu asistente de IA",
+    "lead": "Conecta Claude, Cursor, VS Code o cualquier cliente MCP a CSS Layout Lab. Tu asistente revisará el CSS de tu proyecto, resolverá tus dudas al construir un layout y te enseñará el resultado en el playground, con la opción de crearlo directamente en tu proyecto.",
+    "endpoint": "URL del servidor",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "featuresTitle": "Qué hace",
+    "features": {
+      "layout": {
+        "title": "Resuelve tus layouts",
+        "text": "Pregunta cómo construir un layout, en español o en inglés: centrar un elemento, una barra lateral, una rejilla de tarjetas, un pie abajo… Recibes el HTML y el CSS, la explicación y las páginas de la web que lo cuentan."
+      },
+      "review": {
+        "title": "Revisa tu CSS",
+        "text": "Detecta floats o tablas usados para maquetar, centrados con transform, 100vh en móvil, columnas en porcentaje con gap, anchos fijos que desbordan, prefijos antiguos, z-index enormes o media queries donde encajan las container queries. Cada hallazgo, con su corrección."
+      },
+      "playground": {
+        "title": "Te lo enseña antes de tocar tu código",
+        "text": "Cada solución llega con un enlace que la abre en el playground, donde puedes editarla y cambiar el ancho. Antes de tocar tus archivos, el asistente te pregunta si quieres verla primero en la web o crearla directamente en tu proyecto."
+      }
+    },
+    "installTitle": "Instalación",
+    "installText": "Es un servidor remoto: no hay nada que descargar y no necesitas cuenta ni clave. Añade la URL a tu cliente:",
+    "clients": {
+      "claudeCode": {
+        "title": "Claude Code",
+        "text": "Ejecuta esto en tu terminal:"
+      },
+      "claude": {
+        "title": "Claude (escritorio y web)",
+        "text": "Configuración → Conectores → Añadir conector personalizado, con el nombre CSS Layout Lab y esta URL:"
+      },
+      "cursor": {
+        "title": "Cursor",
+        "text": "Añádelo a ~/.cursor/mcp.json (o a .cursor/mcp.json en tu proyecto):"
+      },
+      "vscode": {
+        "title": "VS Code (GitHub Copilot)",
+        "text": "Añádelo a .vscode/mcp.json en tu proyecto:"
+      },
+      "other": {
+        "title": "Otros clientes",
+        "text": "Cualquier cliente compatible con servidores MCP remotos (Streamable HTTP) funciona con la URL del servidor."
+      }
+    },
+    "usageTitle": "Cómo se usa",
+    "usageText": "No tienes que llamar a las herramientas: pregúntale a tu asistente como siempre y él las usará cuando la pregunta sea de CSS. Prueba a pedirle:",
+    "examples": {
+      "0": "¿Cómo hago una rejilla de tarjetas que se adapte al ancho de la pantalla sin media queries?",
+      "1": "Revisa el CSS de src/styles/layout.css: ¿qué mejorarías?",
+      "2": "Necesito una barra lateral fija y el contenido al lado. Enséñamelo en el playground y luego créalo en mi proyecto."
+    },
+    "flow": "El asistente responde con el HTML y el CSS, los enlaces a las páginas que lo explican y un enlace al playground con el código, y te pregunta si quieres verlo antes en la web o crearlo directamente en tu proyecto, adaptado a tus archivos y a tu forma de escribir estilos.",
+    "toolsTitle": "Herramientas",
+    "toolsText": "Estas son las herramientas que el servidor ofrece a tu asistente:",
+    "tools": {
+      "find_layout": "Cómo construir un layout descrito con palabras: HTML y CSS listos, su explicación, las páginas que lo cuentan y un enlace al playground.",
+      "analyze_css": "Revisa CSS y encuentra problemas de layout y formas mejores de escribirlo, cada uno con su corrección y su página.",
+      "get_docs": "Documentación de una propiedad o concepto de layout, con el enlace a su página y sus ejemplos interactivos.",
+      "playground_link": "Crea un enlace que abre HTML y CSS en el playground para verlo y editarlo en vivo."
+    },
+    "promptsText": "También trae dos prompts, review y layout, que en algunos clientes aparecen como comandos.",
+    "privacyTitle": "Privacidad",
+    "privacyText": "El código que envías se analiza en memoria y se descarta: no se guarda en ningún sitio. Los enlaces al playground llevan el código en la parte de la URL que va tras el #, que los navegadores nunca envían al servidor.",
+    "ctaPlayground": "Abrir el playground"
   }
 }

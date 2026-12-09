@@ -95,6 +95,22 @@ describe('Playground selectors', () => {
     expect((screen.getByRole('textbox', { name: 'HTML editor' }) as HTMLTextAreaElement).value).toBe('<p></p>');
   });
 
+  it('tells the page about every change of the code', async () => {
+    const onCodeChange = vi.fn();
+    render(
+      <Playground
+        example={example}
+        initialDoc={buildPreviewDoc(html, css)}
+        controlLabels={['Select flex-direction', 'Select layout']}
+        labels={labels}
+        onCodeChange={onCodeChange}
+      />,
+    );
+    expect(onCodeChange).toHaveBeenLastCalledWith({ html, css });
+    await userEvent.click(screen.getByRole('radio', { name: 'two' }));
+    expect(onCodeChange).toHaveBeenLastCalledWith({ html: '<p></p>', css: 'p { order: 2; }' });
+  });
+
   it('ignores a preset value that does not exist', () => {
     renderPlayground();
     const radio = screen.getByRole('radio', { name: 'two' });

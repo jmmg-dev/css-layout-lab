@@ -23,6 +23,17 @@ export async function SiteMenu({ locale, compact = false }: Props) {
     })),
   }));
 
+  // Tools are not documentation pages: their own group, after the topics.
+  navGroups.push({
+    id: 'tools',
+    label: t('nav.tools'),
+    links: (['playground', 'mcp'] as const).map((path, index) => ({
+      href: localePath(locale, path),
+      number: String(index + 1).padStart(2, '0'),
+      label: t(`tools.${path}`),
+    })),
+  });
+
   return (
     <SideNav
       groups={navGroups}

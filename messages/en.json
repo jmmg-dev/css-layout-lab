@@ -31,6 +31,13 @@
       "flex": "Distribute elements along one axis and let them adapt to the available space.",
       "grid": "Control rows and columns at once to define complete structures.",
       "beyond": "Container queries, logical properties, multi-column, anchor positioning and recipes ready for your projects."
+    },
+    "mcp": {
+      "eyebrow": "MCP server",
+      "title": "CSS Layout Lab in your AI assistant",
+      "text": "Connect Claude, Cursor or VS Code to CSS Layout Lab. Your assistant will review your CSS, tell you how to build each layout and open the result here, in the playground, before creating it in your project.",
+      "cta": "How to install it",
+      "secondary": "Open the playground"
     }
   },
   "basicConcepts": {
@@ -521,13 +528,14 @@
     "fundamentals": "Fundamentals",
     "flex": "Flexbox",
     "grid": "Grid",
-    "beyond": "Beyond"
+    "beyond": "Beyond",
+    "tools": "Tools"
   },
   "meta": {
     "title": "CSS Layout Lab: learn flexbox, grid and CSS layouts",
-    "description": "Learn to build CSS layouts with block, inline, flexbox and grid. A practical guide with interactive examples you can edit and see in real time.",
+    "description": "Learn CSS layouts with block, inline, flexbox and grid: interactive examples you edit live, and an MCP server for your AI assistant.",
     "pageTitle": "{title} in CSS: guide and examples",
-    "keywords": "CSS layout, web design with CSS, CSS block, CSS inline, CSS inline-block, CSS flexbox, CSS grid, layout creation, CSS tutorial, CSS positioning",
+    "keywords": "CSS layout, web design with CSS, CSS block, CSS inline, CSS inline-block, CSS flexbox, CSS grid, layout creation, CSS tutorial, CSS positioning, CSS MCP server, CSS playground, CSS with AI",
     "pageTitleShort": "{title} in CSS",
     "pageTitleLong": "{title} in CSS: complete guide with examples",
     "imageAlt": "CSS Layout Lab: learn CSS layouts with interactive examples",
@@ -704,5 +712,99 @@
       "select": "Select <b>position-area</b>:",
       "tip": "Chrome and Edge already support it, and it is reaching the other browsers. Where it does not work, the tooltip stays in its normal position, so treat it as a progressive enhancement."
     }
+  },
+  "tools": {
+    "playground": "Playground",
+    "mcp": "MCP server"
+  },
+  "playgroundPage": {
+    "metaTitle": "CSS playground: try HTML and CSS live | CSS Layout Lab",
+    "metaDescription": "Write HTML and CSS or open them from a link, see the result live at any width and get tips to improve your layout.",
+    "eyebrow": "Tools",
+    "title": "Playground",
+    "lead": "Write or paste HTML and CSS and see the result instantly, at any width. Links from the MCP server open here the code your assistant suggests.",
+    "sectionTitle": "Your code",
+    "fromLink": "This code comes from a link. You can edit it and share it with a new link.",
+    "invalidLink": "The link does not hold valid code, so the default example is shown.",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "analysisTitle": "Review of your CSS",
+    "analysisHint": "It updates as you edit: layout problems and more modern or robust ways to write it.",
+    "analysisEmpty": "No layout problems in this CSS.",
+    "line": "Line",
+    "warning": "Check",
+    "suggestion": "Suggestion",
+    "mcpTitle": "Use it from your AI assistant",
+    "mcpText": "With the CSS Layout Lab MCP server, Claude, Cursor or VS Code open here the layout they suggest, ready to try before creating it in your project.",
+    "mcpCta": "See the MCP server"
+  },
+  "mcpPage": {
+    "metaTitle": "CSS MCP server for Claude, Cursor and VS Code | CSS Layout Lab",
+    "metaDescription": "Free CSS MCP server: your AI assistant reviews your CSS, tells you how to build each layout and opens the result in the playground before creating it in your project.",
+    "eyebrow": "MCP server",
+    "title": "CSS Layout Lab in your AI assistant",
+    "lead": "Connect Claude, Cursor, VS Code or any MCP client to CSS Layout Lab. Your assistant will review the CSS of your project, answer your questions while you build a layout and show you the result in the playground, with the option to create it directly in your project.",
+    "endpoint": "Server URL",
+    "copy": "Copy",
+    "copied": "Copied",
+    "featuresTitle": "What it does",
+    "features": {
+      "layout": {
+        "title": "Solves your layouts",
+        "text": "Ask how to build a layout, in English or Spanish: center an element, a sidebar, a card grid, a footer at the bottom… You get the HTML and CSS, the explanation and the pages of the site that cover it."
+      },
+      "review": {
+        "title": "Reviews your CSS",
+        "text": "Finds floats or tables used for layout, centering with transforms, 100vh on mobile, percentage columns with gap, fixed widths that overflow, old prefixes, huge z-index values or media queries where container queries fit. Each finding comes with its fix."
+      },
+      "playground": {
+        "title": "Shows you before touching your code",
+        "text": "Every solution comes with a link that opens it in the playground, where you can edit it and change the width. Before touching your files, the assistant asks whether you want to see it on the site first or create it directly in your project."
+      }
+    },
+    "installTitle": "Installation",
+    "installText": "It is a remote server: nothing to download, and no account or key needed. Add the URL to your client:",
+    "clients": {
+      "claudeCode": {
+        "title": "Claude Code",
+        "text": "Run this in your terminal:"
+      },
+      "claude": {
+        "title": "Claude (desktop and web)",
+        "text": "Settings → Connectors → Add custom connector, named CSS Layout Lab, with this URL:"
+      },
+      "cursor": {
+        "title": "Cursor",
+        "text": "Add it to ~/.cursor/mcp.json (or .cursor/mcp.json in your project):"
+      },
+      "vscode": {
+        "title": "VS Code (GitHub Copilot)",
+        "text": "Add it to .vscode/mcp.json in your project:"
+      },
+      "other": {
+        "title": "Other clients",
+        "text": "Any client that supports remote MCP servers (Streamable HTTP) works with the server URL."
+      }
+    },
+    "usageTitle": "How to use it",
+    "usageText": "You do not call the tools yourself: ask your assistant as usual and it uses them when the question is about CSS. Try asking:",
+    "examples": {
+      "0": "How do I build a card grid that adapts to the screen width without media queries?",
+      "1": "Review the CSS in src/styles/layout.css: what would you improve?",
+      "2": "I need a fixed sidebar with the content next to it. Show it to me in the playground and then create it in my project."
+    },
+    "flow": "The assistant answers with the HTML and CSS, links to the pages that explain it and a playground link with the code, and asks whether you want to see it on the site first or create it directly in your project, adapted to your files and to the way you write styles.",
+    "toolsTitle": "Tools",
+    "toolsText": "These are the tools the server offers your assistant:",
+    "tools": {
+      "find_layout": "How to build a layout described in words: ready HTML and CSS, its explanation, the pages that cover it and a playground link.",
+      "analyze_css": "Reviews CSS for layout problems and better ways to write it, each with its fix and its page.",
+      "get_docs": "Documentation of a layout property or concept, with the link to its page and its interactive examples.",
+      "playground_link": "Creates a link that opens HTML and CSS in the playground, to see and edit them live."
+    },
+    "promptsText": "It also brings two prompts, review and layout, which some clients show as commands.",
+    "privacyTitle": "Privacy",
+    "privacyText": "The code you send is analyzed in memory and discarded: it is not stored anywhere. Playground links carry the code in the part of the URL after the #, which browsers never send to the server.",
+    "ctaPlayground": "Open the playground"
   }
 }

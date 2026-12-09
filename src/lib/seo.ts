@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { routing, type Locale } from '@/i18n/routing';
 
 /** Canonical domain. www.css-layout-lab.com redirects here, configured in Vercel. */
-const PRODUCTION_URL = 'https://css-layout-lab.com';
+export const PRODUCTION_URL = 'https://css-layout-lab.com';
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??

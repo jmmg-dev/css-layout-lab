@@ -28,6 +28,7 @@ export default defineConfig({
         'src/components/home/HomePage.tsx',
         'src/components/home/AboutMe.tsx',
         'src/components/home/SupportSection.tsx',
+        'src/components/home/McpPanel.tsx',
         'src/components/layout/SiteHeader.tsx',
         'src/components/layout/SiteFooter.tsx',
         'src/components/layout/SiteMenu.tsx',

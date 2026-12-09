@@ -7,7 +7,8 @@ import { absoluteUrl } from '@/lib/seo';
 const lastModified = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['', ...pages.map((page) => page.path)].flatMap((path) => {
+  // The playground is left out: its content comes from each link, and it is not indexed.
+  return ['', ...pages.map((page) => page.path), 'mcp'].flatMap((path) => {
     const languages: Record<string, string> = Object.fromEntries(
       routing.locales.map((alternate) => [alternate, absoluteUrl(alternate, path)]),
     );

@@ -15,6 +15,7 @@ import {
 } from '@/lib/seo';
 import { ArrowRightIcon, LogoMark } from '../icons';
 import { AboutMe } from './AboutMe';
+import { McpPanel } from './McpPanel';
 import { SupportSection } from './SupportSection';
 import styles from './HomePage.module.css';
 import { PauseOffscreen } from './PauseOffscreen';
@@ -40,6 +41,18 @@ export async function HomePage({ locale }: { locale: string }) {
         name: SITE_NAME,
         codeRepository: GITHUB_URL,
         url: absoluteUrl(locale),
+        author,
+      },
+      // The MCP server, so search engines tie the site to the page that presents it.
+      {
+        '@type': 'SoftwareApplication',
+        name: `${SITE_NAME} MCP server`,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Any',
+        url: absoluteUrl(locale, 'mcp'),
+        description: t('mcpPage.metaDescription'),
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
         author,
       },
     ],
@@ -115,6 +128,7 @@ export async function HomePage({ locale }: { locale: string }) {
         <ExampleBlock t={t} id="brick" heading={false} />
       </section>
 
+      <McpPanel locale={locale} />
       <AboutMe locale={locale} />
       <SupportSection locale={locale} />
     </main>

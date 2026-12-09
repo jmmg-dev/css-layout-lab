@@ -4,10 +4,12 @@ import { expect, messages, test } from './fixtures';
 
 const locales = ['es', 'en'] as const;
 
-// Same source as the sitemap: the page registry in every language, plus each home page.
-const routes = locales.flatMap((locale) =>
-  ['', ...pages.map((page) => page.path)].map((path) => `/${locale}${path ? `/${path}` : ''}`),
+// Same source as the sitemap: the page registry in every language, plus each home and MCP page.
+const indexed = locales.flatMap((locale) =>
+  ['', ...pages.map((page) => page.path), 'mcp'].map((path) => `/${locale}${path ? `/${path}` : ''}`),
 );
+// The playground is not indexed (its content comes from each link), but it must load too.
+const routes = [...indexed, ...locales.map((locale) => `/${locale}/playground`)];
 
 test.describe('every route', () => {
   for (const route of routes) {
@@ -37,7 +39,7 @@ test.describe('every route', () => {
   test('the sitemap lists exactly these routes', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-    expect(listed.sort()).toEqual([...routes].sort());
+    expect(listed.sort()).toEqual([...indexed].sort());
   });
 });
 
