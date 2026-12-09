@@ -15,16 +15,15 @@
   width: auto;
 }
 
-/* Full screen: the whole window, edge to edge.
-   Rows keep their content size: in a fixed-height grid the stage (overflow: hidden)
-   would otherwise shrink to nothing when the editors are long; extra content scrolls. */
+/* Full screen: the whole window, edge to edge, with no page scroll.
+   The title bar, toolbar and footer keep their size; the result and the editors
+   take the rest of the height and scroll inside. */
 .playground:modal {
-  align-content: start;
-  grid-auto-rows: max-content;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   background: var(--paper);
   height: 100%;
   inset: 0;
-  overflow: auto;
+  overflow: hidden;
   padding: 1.25rem 2rem 2rem;
   position: fixed;
   width: 100%;
@@ -34,12 +33,47 @@
   background: rgb(18 20 26 / 45%);
 }
 
-.playground:modal .editorBody {
-  max-height: 60vh;
+/* Three columns in full screen: the live result, HTML and CSS side by side.
+   Everything else (title bar, selectors, footer) spans the full width. */
+.playground:modal {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Two rows in full screen, as in the page: the live result across the whole width,
-   then the HTML and CSS editors side by side. */
+.playground:modal > * {
+  grid-column: 1 / -1;
+}
+
+.playground:modal > .stage {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1;
+  grid-row: 3;
+  min-height: 0;
+}
+
+.playground:modal .canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.playground:modal > .editors {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  min-height: 0;
+}
+
+.playground:modal .editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.playground:modal .editorBody {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
 
 .modalBar {
   align-items: center;

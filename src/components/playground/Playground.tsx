@@ -40,6 +40,8 @@ type Props = {
   labels: PlaygroundLabels;
   /** Called with the code whenever it changes, typed or picked with a selector. */
   onCodeChange?: (code: { html: string; css: string }) => void;
+  /** Lowest height of the result, for code that is not written for it (100dvh layouts). */
+  minPreviewHeight?: number;
 };
 
 function currentValue(control: Control, html: string, css: string) {
@@ -47,7 +49,7 @@ function currentValue(control: Control, html: string, css: string) {
   return control.options.find((option) => option.html === html && option.css === css)?.value ?? null;
 }
 
-export function Playground({ example, controlLabels, initialDoc, labels, onCodeChange }: Props) {
+export function Playground({ example, controlLabels, initialDoc, labels, onCodeChange, minPreviewHeight }: Props) {
   const id = useId();
   const [html, setHtml] = useState(example.html);
   const [css, setCss] = useState(example.css);
@@ -245,6 +247,7 @@ export function Playground({ example, controlLabels, initialDoc, labels, onCodeC
               css={css}
               initialDoc={initialDoc}
               minHeight={example.height}
+              floor={minPreviewHeight}
               title={labels.previewTitle}
             />
           </div>

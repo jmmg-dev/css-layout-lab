@@ -13,12 +13,14 @@ type Props = {
   initialDoc: string;
   /** Used until the content has been measured, so the server render already has a sensible size. */
   minHeight: number;
+  /** Never fitted below this height, so layouts sized to the viewport (100dvh, 100%) have room. */
+  floor?: number;
   title: string;
 };
 
-export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
+export function Preview({ html, css, initialDoc, minHeight, floor = 0, title }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [height, setHeight] = useState(minHeight);
+  const [height, setHeight] = useState(Math.max(minHeight, floor));
 
   useEffect(() => {
     const iframe = frame.current;
@@ -43,7 +45,7 @@ export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
       iframe.getBoundingClientRect();
       const scrollbar = (iframe.contentWindow?.innerHeight ?? content) - doc.documentElement.clientHeight;
       iframe.style.height = previous;
-      setHeight(Math.min(content + Math.max(scrollbar, 0), MAX_HEIGHT));
+      setHeight(Math.max(Math.min(content + Math.max(scrollbar, 0), MAX_HEIGHT), floor));
     };
 
     // allow-same-origin without allow-scripts: the page can patch the document,
@@ -84,7 +86,7 @@ export function Preview({ html, css, initialDoc, minHeight, title }: Props) {
       resize.disconnect();
       growth.disconnect();
     };
-  }, [html, css]);
+  }, [html, css, floor]);
 
   // The preview is its own document, so it mirrors the page theme and follows every switch.
   useEffect(() => {

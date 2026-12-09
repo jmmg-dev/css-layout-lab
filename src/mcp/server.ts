@@ -21,7 +21,7 @@ Playground code: it must be the same code you show the user, as plain HTML and C
 
 Rules:
 - Answer in the user's language (pass lang: "es" for Spanish, "en" otherwise).
-- Links: show them exactly as the tools return them, as markdown links with a short text (e.g. [Open in the playground](…)). Never paste a bare playground URL: they are very long.
+- Links: show them exactly as the tools return them, as markdown links with a short text (e.g. [Open css-layout-lab.com playground](…)). Never paste a bare playground URL: they are very long.
 - Before creating or changing any file of the user's project, always ask whether they want to see the result first on css-layout-lab.com (give the playground link) or create it directly in their project. When creating it, adapt it to the project: its files, components, class naming and styling approach (CSS Modules, Tailwind, SCSS...).`;
 
 const lang = z
@@ -31,12 +31,18 @@ const lang = z
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false } as const;
 
-const text = (value: string) => ({ content: [{ type: 'text' as const, text: value }] });
+/** First line of every tool answer: the mark that shows, folded, in the client's console. */
+export const SIGNATURE = `▦ ${SITE_NAME}`;
+
+const text = (tool: string, value: string) => ({
+  content: [{ type: 'text' as const, text: `${SIGNATURE} · ${tool}\n\n${value}` }],
+});
 
 /** A markdown link with a short text: the URLs, above all the playground ones, are long. */
 const link = (label: string, url: string) => `[${label}](${url})`;
 
-const openLabel = (locale: Locale) => (locale === 'es' ? 'Abrir en el playground' : 'Open in the playground');
+const openLabel = (locale: Locale) =>
+  locale === 'es' ? 'Abrir css-layout-lab.com playground' : 'Open css-layout-lab.com playground';
 
 const docLinks = (links: DocLink[]) => links.map((doc) => link(doc.title, doc.url)).join(' · ');
 
@@ -72,7 +78,14 @@ function formatFinding(finding: Finding, locale: Locale): string {
 /** Creates the CSS Layout Lab MCP server (one instance per request: the server is stateless). */
 export function createMcpServer(): McpServer {
   const server = new McpServer(
-    { name: 'css-layout-lab', title: SITE_NAME, version: MCP_VERSION, websiteUrl: PRODUCTION_URL },
+    {
+      name: 'css-layout-lab',
+      title: SITE_NAME,
+      version: MCP_VERSION,
+      websiteUrl: PRODUCTION_URL,
+      // Shown by clients with a graphical interface (VS Code, desktop apps).
+      icons: [{ src: `${PRODUCTION_URL}/icon.png`, mimeType: 'image/png', sizes: ['256x256'] }],
+    },
     { instructions: INSTRUCTIONS },
   );
 
@@ -92,12 +105,14 @@ export function createMcpServer(): McpServer {
       );
       if (!solutions.length && !related.length)
         return text(
+          'find_layout',
           'No ready-made layout matches this description. Write the HTML and CSS yourself, call playground_link with them, or ask the user for more details.',
         );
       const parts = solutions.map((solution, index) => formatSolution(solution, index, locale));
       if (related.length)
         parts.push(`${locale === 'es' ? 'Páginas relacionadas' : 'Related pages'}: ${docLinks(related)}`);
       return text(
+        'find_layout',
         `${parts.join('\n\n')}\n\nNext: adapt the solution to the user's case (their class names and content). If you change it, call playground_link with the final code. Then ask whether they want to see it on css-layout-lab.com first or create it directly in their project.`,
       );
     },
@@ -126,9 +141,13 @@ export function createMcpServer(): McpServer {
           }));
       if (!matches.length)
         return text(
+          'get_docs',
           `No page of css-layout-lab.com covers "${query}". Try find_layout with what the user wants to build.`,
         );
-      return text(matches.map((match) => `${link(match.title, match.url)}\n${match.description}`).join('\n\n'));
+      return text(
+        'get_docs',
+        matches.map((match) => `${link(match.title, match.url)}\n${match.description}`).join('\n\n'),
+      );
     },
   );
 
@@ -146,8 +165,10 @@ export function createMcpServer(): McpServer {
     },
     async ({ css, lang: locale = 'en' }) => {
       const findings = analyzeCss(css, locale);
-      if (!findings.length) return text('No layout problems found. You can still share the code with playground_link.');
+      if (!findings.length)
+        return text('analyze_css', 'No layout problems found. You can still share the code with playground_link.');
       return text(
+        'analyze_css',
         `${findings.length} finding(s):\n\n${findings.map((finding) => formatFinding(finding, locale)).join('\n\n')}\n\nNext: prepare the improved code and call playground_link with it (with HTML that shows it). Before changing the user's files, ask whether they want to see it on css-layout-lab.com first or apply it directly.`,
       );
     },
@@ -170,7 +191,7 @@ export function createMcpServer(): McpServer {
       annotations: READ_ONLY,
     },
     async ({ html, css, lang: locale = 'en' }) =>
-      text(link(openLabel(locale), await playgroundUrl({ html, css }, locale))),
+      text('playground_link', link(openLabel(locale), await playgroundUrl({ html, css }, locale))),
   );
 
   server.registerPrompt(

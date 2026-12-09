@@ -2,7 +2,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { codeFromFragment } from '@/lib/share';
-import { createMcpServer, INSTRUCTIONS, MCP_VERSION } from './server';
+import { createMcpServer, INSTRUCTIONS, MCP_VERSION, SIGNATURE } from './server';
 
 let client: Client;
 
@@ -16,12 +16,20 @@ afterEach(() => client.close());
 
 async function call(name: string, args: Record<string, unknown>) {
   const result = await client.callTool({ name, arguments: args });
-  return (result.content as { type: string; text: string }[])[0].text;
+  const text = (result.content as { type: string; text: string }[])[0].text;
+  // Every answer opens with the site's mark and the tool, so its use shows in the console.
+  const mark = `${SIGNATURE} · ${name}\n\n`;
+  expect(text.startsWith(mark)).toBe(true);
+  return text.slice(mark.length);
 }
 
 describe('MCP server', () => {
   it('introduces itself with its instructions and read-only tools', async () => {
-    expect(client.getServerVersion()).toMatchObject({ name: 'css-layout-lab', version: MCP_VERSION });
+    expect(client.getServerVersion()).toMatchObject({
+      name: 'css-layout-lab',
+      version: MCP_VERSION,
+      icons: [{ src: 'https://css-layout-lab.com/icon.png', mimeType: 'image/png', sizes: ['256x256'] }],
+    });
     expect(client.getInstructions()).toBe(INSTRUCTIONS);
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name)).toEqual(['find_layout', 'get_docs', 'analyze_css', 'playground_link']);
@@ -33,7 +41,7 @@ describe('MCP server', () => {
     expect(text).toMatch(/^1\. Centrar un elemento/);
     expect(text).toContain('```css');
     expect(text).toMatch(/Explicado en: \[/);
-    expect(text).toMatch(/\[Abrir en el playground\]\(\S+\/es\/playground\?ref=mcp#code=/);
+    expect(text).toMatch(/\[Abrir css-layout-lab\.com playground\]\(\S+\/es\/playground\?ref=mcp#code=/);
     expect(text).toMatch(/create it directly in their project/);
   });
 
@@ -61,7 +69,7 @@ describe('MCP server', () => {
 
   it('playground_link returns a markdown link that holds the code', async () => {
     const text = await call('playground_link', { html: '<p>a</p>', css: 'p { color: red; }', lang: 'en' });
-    const url = /^\[Open in the playground\]\((\S+)\)$/.exec(text)![1];
+    const url = /^\[Open css-layout-lab\.com playground\]\((\S+)\)$/.exec(text)![1];
     await expect(codeFromFragment(new URL(url).hash)).resolves.toEqual({ html: '<p>a</p>', css: 'p { color: red; }' });
   });
 

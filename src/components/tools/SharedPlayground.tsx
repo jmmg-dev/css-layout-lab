@@ -79,6 +79,7 @@ export function SharedPlayground({ locale, defaultCode, labels, texts, pages }: 
         initialDoc={buildPreviewDoc(loaded.code.html, loaded.code.css)}
         labels={labels}
         onCodeChange={onCodeChange}
+        minPreviewHeight={480}
       />
 
       <div className={styles.share}>
