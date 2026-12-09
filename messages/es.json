@@ -723,7 +723,6 @@
     "eyebrow": "Herramientas",
     "title": "Playground",
     "lead": "Escribe o pega HTML y CSS y mira el resultado al instante, a cualquier ancho. Los enlaces del servidor MCP abren aquí el código que te propone tu asistente.",
-    "sectionTitle": "Tu código",
     "fromLink": "Este código viene de un enlace. Puedes editarlo y compartirlo con otro enlace.",
     "invalidLink": "El enlace no contiene código válido, así que se muestra el ejemplo por defecto.",
     "copyLink": "Copiar enlace",

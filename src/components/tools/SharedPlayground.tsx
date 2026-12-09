@@ -6,7 +6,8 @@ import type { Locale } from '@/i18n/routing';
 import { buildPreviewDoc } from '@/lib/preview-doc';
 import { codeFragment, codeFromFragment, type SharedCode } from '@/lib/share';
 import { analyzeCss } from '@/mcp/analyze';
-import { CheckIcon, CopyIcon } from '../icons';
+import playgroundStyles from '@/components/playground/Playground.module.css';
+import { CheckIcon, LinkIcon } from '../icons';
 import styles from './tools.module.css';
 
 export type SharedPlaygroundTexts = {
@@ -80,17 +81,18 @@ export function SharedPlayground({ locale, defaultCode, labels, texts, pages }: 
         labels={labels}
         onCodeChange={onCodeChange}
         minPreviewHeight={480}
+        actions={
+          <>
+            <button type="button" className={playgroundStyles.iconButton} onClick={copyLink}>
+              {copied ? <CheckIcon /> : <LinkIcon />}
+              {copied ? texts.linkCopied : texts.copyLink}
+            </button>
+            <span className="visually-hidden" aria-live="polite">
+              {copied ? texts.linkCopied : ''}
+            </span>
+          </>
+        }
       />
-
-      <div className={styles.share}>
-        <button type="button" className="button" onClick={copyLink}>
-          {copied ? <CheckIcon /> : <CopyIcon />}
-          {copied ? texts.linkCopied : texts.copyLink}
-        </button>
-        <span className="visually-hidden" aria-live="polite">
-          {copied ? texts.linkCopied : ''}
-        </span>
-      </div>
 
       <section className={styles.analysis} aria-labelledby="analysis-title">
         <h2 id="analysis-title">{texts.analysisTitle}</h2>

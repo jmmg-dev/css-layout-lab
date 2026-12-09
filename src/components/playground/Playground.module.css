@@ -52,9 +52,20 @@
 }
 
 .playground:modal .canvas {
+  display: flex;
   flex: 1;
   min-height: 0;
   overflow: auto;
+}
+
+/* The result fills the whole block; taller content scrolls inside the frame.
+   !important beats the height the preview fits to its content in the page. */
+.playground:modal .canvasInner {
+  display: flex;
+}
+
+.playground:modal .frame {
+  height: auto !important;
 }
 
 .playground:modal > .editors {

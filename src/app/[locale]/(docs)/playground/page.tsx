@@ -86,7 +86,7 @@ export default async function PlaygroundPage({ params }: Props) {
       <SharedPlayground
         locale={locale}
         defaultCode={DEFAULT_CODE}
-        labels={playgroundLabels(t, t('playgroundPage.sectionTitle'), t('nav.tools'))}
+        labels={playgroundLabels(t, t('tools.playground'))}
         texts={{
           fromLink: t('playgroundPage.fromLink'),
           invalidLink: t('playgroundPage.invalidLink'),

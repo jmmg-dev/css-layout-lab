@@ -79,12 +79,6 @@
   background: var(--peach-pale);
 }
 
-.share {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 1.25rem;
-}
-
 .analysis {
   margin-top: 3rem;
 }

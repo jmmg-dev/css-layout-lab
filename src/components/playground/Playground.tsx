@@ -42,6 +42,8 @@ type Props = {
   onCodeChange?: (code: { html: string; css: string }) => void;
   /** Lowest height of the result, for code that is not written for it (100dvh layouts). */
   minPreviewHeight?: number;
+  /** Extra buttons next to reset, in the page and in full screen. */
+  actions?: ReactNode;
 };
 
 function currentValue(control: Control, html: string, css: string) {
@@ -49,7 +51,15 @@ function currentValue(control: Control, html: string, css: string) {
   return control.options.find((option) => option.html === html && option.css === css)?.value ?? null;
 }
 
-export function Playground({ example, controlLabels, initialDoc, labels, onCodeChange, minPreviewHeight }: Props) {
+export function Playground({
+  example,
+  controlLabels,
+  initialDoc,
+  labels,
+  onCodeChange,
+  minPreviewHeight,
+  actions,
+}: Props) {
   const id = useId();
   const [html, setHtml] = useState(example.html);
   const [css, setCss] = useState(example.css);
@@ -211,6 +221,7 @@ export function Playground({ example, controlLabels, initialDoc, labels, onCodeC
               {labels.fullscreen}
             </button>
           )}
+          {actions}
           <button type="button" className={styles.iconButton} onClick={reset}>
             <ResetIcon />
             {labels.reset}

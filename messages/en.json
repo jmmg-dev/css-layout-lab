@@ -723,7 +723,6 @@
     "eyebrow": "Tools",
     "title": "Playground",
     "lead": "Write or paste HTML and CSS and see the result instantly, at any width. Links from the MCP server open here the code your assistant suggests.",
-    "sectionTitle": "Your code",
     "fromLink": "This code comes from a link. You can edit it and share it with a new link.",
     "invalidLink": "The link does not hold valid code, so the default example is shown.",
     "copyLink": "Copy link",
