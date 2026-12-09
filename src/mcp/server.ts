@@ -21,7 +21,7 @@ Playground code: it must be the same code you show the user, as plain HTML and C
 
 Rules:
 - Answer in the user's language (pass lang: "es" for Spanish, "en" otherwise).
-- Links: show them exactly as the tools return them, as markdown links with a short text (e.g. [Open css-layout-lab.com playground](…)). Never paste a bare playground URL: they are very long.
+- Links: copy the markdown links exactly as the tools return them, text included: never rename, shorten or translate the link text (a playground link always reads "Open css-layout-lab.com playground" or "Abrir css-layout-lab.com playground"). Never paste a bare playground URL: they are very long.
 - Before creating or changing any file of the user's project, always ask whether they want to see the result first on css-layout-lab.com (give the playground link) or create it directly in their project. When creating it, adapt it to the project: its files, components, class naming and styling approach (CSS Modules, Tailwind, SCSS...).`;
 
 const lang = z
@@ -34,8 +34,8 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: f
 /** First line of every tool answer: the mark that shows, folded, in the client's console. */
 export const SIGNATURE = `▦ ${SITE_NAME}`;
 
-const text = (tool: string, value: string) => ({
-  content: [{ type: 'text' as const, text: `${SIGNATURE} · ${tool}\n\n${value}` }],
+const text = (value: string) => ({
+  content: [{ type: 'text' as const, text: `${SIGNATURE}\n\n${value}` }],
 });
 
 /** A markdown link with a short text: the URLs, above all the playground ones, are long. */
@@ -105,14 +105,12 @@ export function createMcpServer(): McpServer {
       );
       if (!solutions.length && !related.length)
         return text(
-          'find_layout',
           'No ready-made layout matches this description. Write the HTML and CSS yourself, call playground_link with them, or ask the user for more details.',
         );
       const parts = solutions.map((solution, index) => formatSolution(solution, index, locale));
       if (related.length)
         parts.push(`${locale === 'es' ? 'Páginas relacionadas' : 'Related pages'}: ${docLinks(related)}`);
       return text(
-        'find_layout',
         `${parts.join('\n\n')}\n\nNext: adapt the solution to the user's case (their class names and content). If you change it, call playground_link with the final code. Then ask whether they want to see it on css-layout-lab.com first or create it directly in their project.`,
       );
     },
@@ -141,13 +139,9 @@ export function createMcpServer(): McpServer {
           }));
       if (!matches.length)
         return text(
-          'get_docs',
           `No page of css-layout-lab.com covers "${query}". Try find_layout with what the user wants to build.`,
         );
-      return text(
-        'get_docs',
-        matches.map((match) => `${link(match.title, match.url)}\n${match.description}`).join('\n\n'),
-      );
+      return text(matches.map((match) => `${link(match.title, match.url)}\n${match.description}`).join('\n\n'));
     },
   );
 
@@ -165,10 +159,8 @@ export function createMcpServer(): McpServer {
     },
     async ({ css, lang: locale = 'en' }) => {
       const findings = analyzeCss(css, locale);
-      if (!findings.length)
-        return text('analyze_css', 'No layout problems found. You can still share the code with playground_link.');
+      if (!findings.length) return text('No layout problems found. You can still share the code with playground_link.');
       return text(
-        'analyze_css',
         `${findings.length} finding(s):\n\n${findings.map((finding) => formatFinding(finding, locale)).join('\n\n')}\n\nNext: prepare the improved code and call playground_link with it (with HTML that shows it). Before changing the user's files, ask whether they want to see it on css-layout-lab.com first or apply it directly.`,
       );
     },
@@ -179,7 +171,7 @@ export function createMcpServer(): McpServer {
     {
       title: 'Open HTML and CSS in the CSS Layout Lab playground',
       description:
-        'Call this with every piece of HTML and CSS you write or fix for the user, and share the link. Pass the same code you showed, as plain HTML and CSS. Returns a markdown link (show it as it is, never the bare URL) that opens the code in the playground, where the user can edit it, change the container width and see the result live. The code travels in the URL fragment: it is not stored anywhere.',
+        'Call this with every piece of HTML and CSS you write or fix for the user, and share the link. Pass the same code you showed, as plain HTML and CSS. Returns a markdown link (show it as it is, with the same link text, never the bare URL) that opens the code in the playground, where the user can edit it, change the container width and see the result live. The code travels in the URL fragment: it is not stored anywhere.',
       inputSchema: {
         html: z
           .string()
@@ -191,7 +183,7 @@ export function createMcpServer(): McpServer {
       annotations: READ_ONLY,
     },
     async ({ html, css, lang: locale = 'en' }) =>
-      text('playground_link', link(openLabel(locale), await playgroundUrl({ html, css }, locale))),
+      text(link(openLabel(locale), await playgroundUrl({ html, css }, locale))),
   );
 
   server.registerPrompt(
