@@ -2,9 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { USER_STYLE_ID } from '@/lib/preview-doc';
+import { blockNavigation, safeCss, setSafeBody } from '@/lib/preview-safety';
 import styles from './Playground.module.css';
 
 const MAX_HEIGHT = 640;
+
+/** The HTML each preview document last received, as typed: its body holds the cleaned copy. */
+const shown = new WeakMap<Document, string>();
 
 type Props = {
   html: string;
@@ -64,8 +68,11 @@ export function Preview({ html, css, initialDoc, minHeight, floor = 0, title }: 
       const doc = iframe.contentDocument;
       const style = doc?.getElementById(USER_STYLE_ID);
       if (!doc || !style) return;
-      style.textContent = css;
-      if (doc.body.innerHTML !== html) doc.body.innerHTML = html;
+      style.textContent = safeCss(css);
+      // The server render already holds the site's own example: it is only replaced once edited.
+      if (shown.get(doc) !== html && doc.body.innerHTML !== html) setSafeBody(doc, html);
+      shown.set(doc, html);
+      blockNavigation(doc);
       fit();
       growth.disconnect();
       growth.observe(doc.body);

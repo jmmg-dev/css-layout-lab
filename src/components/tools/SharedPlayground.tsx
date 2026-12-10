@@ -77,7 +77,10 @@ export function SharedPlayground({ locale, defaultCode, labels, texts, pages }: 
         key={loaded.version}
         example={{ html: loaded.code.html, css: loaded.code.css, height: 240 }}
         controlLabels={[]}
-        initialDoc={buildPreviewDoc(loaded.code.html, loaded.code.css)}
+        // Code from a link is never written into the document as it is: the preview cleans it first.
+        initialDoc={
+          loaded.status === 'default' ? buildPreviewDoc(defaultCode.html, defaultCode.css) : buildPreviewDoc('', '')
+        }
         labels={labels}
         onCodeChange={onCodeChange}
         minPreviewHeight={480}

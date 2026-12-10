@@ -18,7 +18,7 @@ async function call(name: string, args: Record<string, unknown>) {
   const result = await client.callTool({ name, arguments: args });
   const text = (result.content as { type: string; text: string }[])[0].text;
   // Every answer opens with the site's mark, so its use shows in the console.
-  const mark = `${SIGNATURE}\n\n`;
+  const mark = `${SIGNATURE}\n`;
   expect(text.startsWith(mark)).toBe(true);
   return text.slice(mark.length);
 }

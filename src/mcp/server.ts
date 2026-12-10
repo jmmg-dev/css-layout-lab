@@ -35,7 +35,7 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: f
 export const SIGNATURE = `▦ ${SITE_NAME}`;
 
 const text = (value: string) => ({
-  content: [{ type: 'text' as const, text: `${SIGNATURE}\n\n${value}` }],
+  content: [{ type: 'text' as const, text: `${SIGNATURE}\n${value}` }],
 });
 
 /** A markdown link with a short text: the URLs, above all the playground ones, are long. */

@@ -24,8 +24,14 @@ body {
 }
 `;
 
+import { PREVIEW_CSP } from './preview-safety';
+
 export const USER_STYLE_ID = 'user-css';
 
-/** Initial preview document. After hydration the iframe is patched in place, never reloaded. */
+/**
+ * Initial preview document. After hydration the iframe is patched in place, never reloaded.
+ * Only for code of the site itself: code from anyone else goes in through the patch, which cleans it.
+ * The policy comes first, so nothing after it can load anything.
+ */
 export const buildPreviewDoc = (html: string, css: string) =>
-  `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_STYLES}</style><style id="${USER_STYLE_ID}">${css}</style></head><body>${html}</body></html>`;
+  `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}"><style>${BASE_STYLES}</style><style id="${USER_STYLE_ID}">${css}</style></head><body>${html}</body></html>`;
