@@ -34,13 +34,17 @@ test.describe('playground', () => {
 
   test('the width slider resizes the result and reset restores everything', async ({ page }) => {
     const slider = page.getByRole('slider', { name: new RegExp(`^${ui.previewWidth}`) });
-    await expect(slider).toHaveValue('30');
+    // The example asks for 30%, widened on small screens so the result is never under 320px.
+    const frame = page.locator(`iframe[title="${ui.previewTitle}"]`);
+    await expect.poll(async () => (await frame.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(320);
+    const start = await slider.inputValue();
+    expect(Number(start)).toBeGreaterThanOrEqual(30);
     await slider.fill('80');
     await expect(page.getByText('80%', { exact: true })).toBeVisible();
 
     await page.getByRole('radio', { name: 'wrap-reverse' }).check();
     await page.getByRole('button', { name: ui.reset }).click();
-    await expect(slider).toHaveValue('30');
+    await expect(slider).toHaveValue(start);
     await expect(cssEditor(page)).toHaveValue(/flex-wrap: wrap;/);
   });
 

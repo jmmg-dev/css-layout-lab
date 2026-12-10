@@ -126,7 +126,7 @@ export const examples: Record<string, Example> = {
   border: 6px solid #1b1e26;
   margin-bottom: 0.75rem;
   padding: 1.5rem;
-  width: 14rem;
+  width: 12rem;
 }
 
 .item {
@@ -271,7 +271,7 @@ export const examples: Record<string, Example> = {
         labelKey: 'flex.alignSelf.select',
         selector: '.item',
         property: 'align-self',
-        options: ['auto', 'flex-start', 'center', 'flex-end', 'stretch'],
+        options: ['auto', 'flex-start', 'center', 'flex-end', 'stretch', 'baseline'],
       },
     ],
   },
@@ -383,8 +383,8 @@ export const examples: Record<string, Example> = {
   <div class="child">max-content</div>
   <div class="child span">span</div>`),
     css: gridCss(
-      ['display: grid;', 'gap: 1rem;', 'grid-template-columns: 1fr 20% auto min-content max-content;'],
-      `.span {\n  grid-column: span 2;\n}\n\n${childRule}`,
+      ['display: grid;', 'gap: 0.5rem;', 'grid-template-columns: 1fr 20% auto min-content max-content;'],
+      `.span {\n  grid-column: span 2;\n}\n\n.child {\n  padding: 1rem 0.25rem;\n}`,
     ),
   },
   'explicit-grid': {

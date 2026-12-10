@@ -100,7 +100,7 @@
       "relatives": {
         "title": "Relative Units",
         "description": "These <b>change</b> depending on context, such as screen size or font size.",
-        "item1": "<b>% (percentage)</b>: Relative to the parent element. Very useful for fluid layouts.",
+        "item1": "<b>% (percentage)</b>: Relative to the containing block, which is usually the parent element. Very useful for fluid layouts.",
         "item2": "<b>em</b>: Relative to the element’s own font size. 2em = 2 times that size. When used in <code>font-size</code>, it is relative to the parent’s.",
         "item3": "<b>rem</b>: Relative to the root font size (usually html). More predictable than em.",
         "item4": "<b>vw (viewport width)</b>: 1vw = 1% of the viewport width. Useful for responsive designs.",
@@ -131,11 +131,11 @@
       "description": "<b>inline</b> elements flow in the same line as text:",
       "item1": "They <b>do not</b> start on a new line and only occupy the necessary width.",
       "item2": "They can be nested inside <b>block</b> or <b>inline</b> elements.",
-      "item3": "They <b>do not</b> allow box properties like width, height, margin-top, margin-bottom. Generally, you cannot set width or height, nor vertical margins. You can apply padding and horizontal margin.",
-      "item4": "They can contain only text or other <b>inline</b> elements.",
+      "item3": "They <b>do not</b> respond to width or height, and their vertical margins take up no space. You can apply padding and horizontal margins; vertical padding is painted, but it does not push the surrounding lines away.",
+      "item4": "They usually contain text or other <b>inline</b> elements. The exception is the link <code>a</code>, which in HTML5 can wrap blocks.",
       "item5": "They are <b>ideal</b> when you want content to flow inside a paragraph.",
       "defaultElements": "HTML elements that are <brick>inline</brick> by <moss>default</moss>:",
-      "example": "<p>In this example we have a container that contains three children with the class <b>child</b> set as display <brick>inline</brick>, where each child only occupies the necessary width of the container. We can see how the container’s padding does not adjust to the height of its children when they are <brick>inline</brick> elements.</p><p>The class child would not need to be explicitly set as display <brick>inline</brick> since by default, <b>span</b> elements are <brick>inline</brick> (this is done for teaching purposes).</p>"
+      "example": "<p>In this example we have a container that contains three children with the class <b>child</b> set as display <brick>inline</brick>, where each child only occupies the necessary width of the container. We can see how the vertical padding of the children does not push the container: as <brick>inline</brick> elements, it sticks out above and below without changing its height.</p><p>The class child would not need to be explicitly set as display <brick>inline</brick> since by default, <b>span</b> elements are <brick>inline</brick> (this is done for teaching purposes).</p>"
     },
     "inlineBlock": {
       "title": "inline-block",
@@ -189,7 +189,7 @@
       },
       "align": {
         "title": "align-items <moss>(row)</moss>",
-        "description": "<b>align-items</b> in a container with flex-direction: row, aligns the child elements vertically. <b>align-content</b> does the same as align-items but only when there are multiple rows (flex-wrap: wrap) and they have wrapped.",
+        "description": "<b>align-items</b> in a container with flex-direction: row, aligns the child elements vertically. <b>align-content</b>, instead, distributes the space between the lines when there are several (flex-wrap: wrap).",
         "item1": "<b>stretch</b> (default): Stretches elements to fill the container height.",
         "item2": "<b>flex-start</b>: Aligns all elements at the top.",
         "item3": "<b>center</b>: Centers elements vertically.",
@@ -316,7 +316,7 @@
       "item2": "No additional rows or columns are created unless <b>items</b> force them (in which case the implicit grid comes into play).",
       "item3": "Ideal for <b>predictable layouts</b>, where the exact number of rows and columns is known in advance.",
       "select": "Select <b>example</b>:",
-      "example": "<p>In this dynamic example, since we do not handle the sizes of rows and <b>columns</b> that are created implicitly, these will take the height and width of the child.</p>"
+      "example": "<p>The explicit grid defines three columns and a single row (grid-template-rows: 4rem), so with 6 children the second row is created implicitly. As there is no <b>grid-auto-rows</b> or grid-auto-columns, implicit rows and columns are auto and fit their content. With 7 children, the last one goes into column 4 and creates an implicit column too.</p>"
     },
     "implicit": {
       "title": "Implicit grid",
@@ -699,7 +699,7 @@
       "item5": "<b>break-inside: avoid</b>: stops an element from being split between two columns.",
       "example": "<p>Change <b>columns</b> on the container. A number sets how many columns there are; a width such as 10rem lets the browser create as many as fit. Try that last option while moving the width control.</p>",
       "select": "Select <b>columns</b>:",
-      "tip": "Content fills each column from top to bottom before moving to the next. If you want cards ordered in rows, use grid; native masonry for grid is still being developed."
+      "tip": "Content fills each column from top to bottom before moving to the next. If you want cards ordered in rows, use grid. Native masonry comes with <code>display: grid-lanes</code>, which only Safari ships for now."
     },
     "anchorPositioning": {
       "title": "Anchor positioning",
@@ -710,7 +710,7 @@
       "item4": "<b>position-try-fallbacks</b>: defines alternative positions for when the element does not fit.",
       "example": "<p>The element with the tooltip class is anchored to the element with the anchor class. Change <b>position-area</b> to move it around.</p>",
       "select": "Select <b>position-area</b>:",
-      "tip": "Chrome and Edge already support it, and it is reaching the other browsers. Where it does not work, the tooltip stays in its normal position, so treat it as a progressive enhancement."
+      "tip": "Chrome, Edge, Safari (since version 26) and Firefox (since 147) already support it, although some parts still have partial support. Where it does not work, the tooltip stays in its normal position, so treat it as a progressive enhancement."
     }
   },
   "tools": {

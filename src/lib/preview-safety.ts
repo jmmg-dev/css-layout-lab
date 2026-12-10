@@ -25,10 +25,14 @@ export function imagePlaceholder(width?: number, height?: number): string {
 
 const isInline = (url: string) => /^\s*data:/i.test(url);
 
-/** Every url() becomes the placeholder and @import is dropped: CSS reaches nothing outside. */
+/**
+ * Every url() becomes the placeholder and @import is dropped: CSS reaches nothing outside.
+ * A font cannot be a picture, so the sources of @font-face are dropped instead.
+ */
 export function safeCss(css: string): string {
   return css
     .replace(/@import[^;]*;?/gi, '')
+    .replace(/@font-face\s*\{[^}]*\}/gi, (rule) => rule.replace(/\bsrc\s*:[^;}]*;?/gi, ''))
     .replace(/url\(\s*(['"]?)(.*?)\1\s*\)/gi, (match, _quote: string, url: string) =>
       isInline(url) ? match : `url("${imagePlaceholder()}")`,
     );
@@ -44,6 +48,11 @@ const size = (element: Element, name: string) => {
 
 function clean(root: DocumentFragment) {
   root.querySelectorAll(REMOVED).forEach((element) => element.remove());
+
+  // The sandbox already stops them; removing them also keeps the console free of blocked scripts.
+  root.querySelectorAll('*').forEach((element) => {
+    for (const { name } of [...element.attributes]) if (/^on/i.test(name)) element.removeAttribute(name);
+  });
 
   root.querySelectorAll('img, input[type="image" i]').forEach((element) => {
     element.removeAttribute('srcset');
@@ -110,8 +119,10 @@ export function blockNavigation(doc: Document) {
 }
 
 export function setSafeBody(doc: Document, html: string) {
-  const template = doc.createElement('template');
+  // Parsed in a document of the page, without a window: in the sandboxed frame Chrome already
+  // reports the event handlers it blocks while parsing, before clean() can remove them.
+  const template = document.implementation.createHTMLDocument('').createElement('template');
   template.innerHTML = html;
   clean(template.content);
-  doc.body.replaceChildren(template.content);
+  doc.body.replaceChildren(doc.importNode(template.content, true));
 }

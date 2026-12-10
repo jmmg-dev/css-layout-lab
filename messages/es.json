@@ -100,7 +100,7 @@
       "relatives": {
         "title": "Unidades Relativas",
         "description": "Estas <b>cambian</b> según el contexto, como el tamaño de la pantalla o la fuente.",
-        "item1": "<b>% (porcentaje)</b>: Relativo al elemento padre. Muy útil para layouts fluidos.",
+        "item1": "<b>% (porcentaje)</b>: Relativo al bloque contenedor, que normalmente es el elemento padre. Muy útil para layouts fluidos.",
         "item2": "<b>em</b>: Relativo al tamaño de fuente del propio elemento. 2em = 2 veces ese tamaño. Usado en <code>font-size</code>, es relativo al del padre.",
         "item3": "<b>rem</b>: Relativo al tamaño de fuente raíz (normalmente el del html). Más predecible que em.",
         "item4": "<b>vw (viewport width)</b>: 1vw = 1% del ancho de la ventana gráfica. Útil para diseños responsivos.",
@@ -131,11 +131,11 @@
       "description": "Los elementos <b>inline</b> fluyen en la misma línea que el texto:",
       "item1": "<b>No</b> inician en una nueva línea y solo ocupan el ancho necesario.",
       "item2": "Se pueden anidar dentro de elementos <b>block</b> o <b>inline</b>.",
-      "item3": "<b>No</b> permiten propiedades de caja como width, height, margin-top, margin-bottom. Generalmente, no puedes establecer width o height, ni márgenes verticales. Sí puedes aplicar padding y margin horizontal.",
-      "item4": "Pueden contener solo texto u otros elementos <b>inline</b>.",
+      "item3": "<b>No</b> responden a width ni height, y sus márgenes verticales no ocupan espacio. Sí puedes aplicar padding y márgenes horizontales; el padding vertical se pinta, pero no aparta las líneas de alrededor.",
+      "item4": "Suelen contener texto u otros elementos <b>inline</b>. La excepción es el enlace <code>a</code>, que en HTML5 puede envolver bloques.",
       "item5": "Son <b>ideales</b> cuando quieres que el contenido fluya dentro de un párrafo.",
       "defaultElements": "Elementos HTML que son <brick>inline</brick> por <moss>defecto</moss>:",
-      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>inline</brick>, donde cada hijo solo ocupa el ancho necesario del contenedor. Podemos comprobar cómo el padding del contenedor no se ajusta a la altura de sus hijos, si estos elementos son <brick>inline</brick>.</p><p>No sería necesario configurar la clase child como display <brick>inline</brick> ya que por defecto, los <b>span</b> son <brick>inline</brick> (se hace con fines didácticos).</p>"
+      "example": "<p>En este ejemplo tenemos un contenedor que contiene tres hijos con la clase <b>child</b> configurados como display <brick>inline</brick>, donde cada hijo solo ocupa el ancho necesario del contenedor. Podemos comprobar cómo el padding vertical de los hijos no empuja al contenedor: al ser elementos <brick>inline</brick>, sobresale por encima y por debajo sin cambiar su altura.</p><p>No sería necesario configurar la clase child como display <brick>inline</brick> ya que por defecto, los <b>span</b> son <brick>inline</brick> (se hace con fines didácticos).</p>"
     },
     "inlineBlock": {
       "title": "inline-block",
@@ -189,7 +189,7 @@
       },
       "align": {
         "title": "align-items <moss>(row)</moss>",
-        "description": "<b>align-items</b> en un contenedor con flex-direction: row, alinea los elementos hijos verticalmente. <b>align-content</b> hace lo mismo que align-items pero cuando hay varias filas (flex-wrap:wrap) y estas se han envuelto.",
+        "description": "<b>align-items</b> en un contenedor con flex-direction: row, alinea los elementos hijos verticalmente. <b>align-content</b>, en cambio, reparte el espacio entre las líneas cuando hay varias (flex-wrap: wrap).",
         "item1": "<b>stretch</b> (predeterminado): Estira los elementos para que llenen el alto del contenedor.",
         "item2": "<b>flex-start</b>: Alinea todos los elementos en la parte superior.",
         "item3": "<b>center</b>: Centra los elementos verticalmente.",
@@ -316,7 +316,7 @@
       "item2": "No se crean filas o columnas adicionales a menos que los <b>items</b> las fuercen (en cuyo caso entra en juego la cuadrícula implícita).",
       "item3": "Ideal para <b>diseños predecibles</b>, donde conocemos de antemano el número exacto de filas y columnas.",
       "select": "Selecciona <b>ejemplo</b>:",
-      "example": "<p>En este ejemplo dinámico, al <b>no</b> tratar implícitamente los tamaños de las filas y columnas que se crean adicionalmente, estas cogen el alto y ancho del hijo. </p>"
+      "example": "<p>La cuadrícula explícita define tres columnas y una sola fila (grid-template-rows: 4rem), así que con 6 hijos la segunda fila se crea de forma implícita. Como no hay <b>grid-auto-rows</b> ni grid-auto-columns, las filas y columnas implícitas miden auto y se ajustan al contenido. Con 7 hijos, el último se coloca en la columna 4 y crea también una columna implícita.</p>"
     },
     "implicit": {
       "title": "Implicit grid",
@@ -699,7 +699,7 @@
       "item5": "<b>break-inside: avoid</b>: evita que un elemento quede partido entre dos columnas.",
       "example": "<p>Cambia <b>columns</b> en el contenedor. Con un número fijas cuántas columnas hay; con un ancho como 10rem, el navegador crea las que quepan. Prueba esta última opción moviendo el control de ancho.</p>",
       "select": "Selecciona <b>columns</b>:",
-      "tip": "El contenido llena cada columna de arriba abajo antes de pasar a la siguiente. Si quieres tarjetas ordenadas por filas, usa grid; el masonry nativo de grid todavía está en desarrollo."
+      "tip": "El contenido llena cada columna de arriba abajo antes de pasar a la siguiente. Si quieres tarjetas ordenadas por filas, usa grid. Para el masonry nativo existe <code>display: grid-lanes</code>, que de momento solo incluye Safari."
     },
     "anchorPositioning": {
       "title": "Anchor positioning",
@@ -710,7 +710,7 @@
       "item4": "<b>position-try-fallbacks</b>: define posiciones alternativas para cuando el elemento no cabe.",
       "example": "<p>El elemento con la clase tooltip está anclado al elemento con la clase anchor. Cambia <b>position-area</b> para moverlo a su alrededor.</p>",
       "select": "Selecciona <b>position-area</b>:",
-      "tip": "Ya lo soportan Chrome y Edge, y está llegando al resto de navegadores. Donde no funciona, el tooltip se queda en su posición normal, así que conviene usarlo como mejora progresiva."
+      "tip": "Ya lo soportan Chrome, Edge, Safari (desde la versión 26) y Firefox (desde la 147), aunque algunas partes todavía tienen soporte parcial. Donde no funciona, el tooltip se queda en su posición normal, así que conviene usarlo como mejora progresiva."
     }
   },
   "tools": {

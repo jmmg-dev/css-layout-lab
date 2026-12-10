@@ -46,6 +46,14 @@ type Props = {
   actions?: ReactNode;
 };
 
+const MIN_START_PX = 320;
+
+/** The starting width in %, widened when the canvas is too small for it. */
+function startWidth(initialWidth: number, canvasWidth: number | null) {
+  if (!canvasWidth || initialWidth >= 100) return initialWidth;
+  return Math.min(100, Math.max(initialWidth, Math.ceil((MIN_START_PX / canvasWidth) * 100)));
+}
+
 function currentValue(control: Control, html: string, css: string) {
   if (control.kind === 'property') return readDeclaration(css, control.selector, control.property);
   return control.options.find((option) => option.html === html && option.css === css)?.value ?? null;
@@ -64,7 +72,21 @@ export function Playground({
   const [html, setHtml] = useState(example.html);
   const [css, setCss] = useState(example.css);
   const initialWidth = example.initialWidth ?? 100;
-  const [width, setWidth] = useState(initialWidth);
+  // Until the slider is moved the width follows the room available: a narrow starting width
+  // is widened so the example is never narrower than MIN_START_PX (on a phone it would hide
+  // what the text explains).
+  const [picked, setPicked] = useState<number | null>(null);
+  const [canvasWidth, setCanvasWidth] = useState<number | null>(null);
+  const canvas = useRef<HTMLDivElement>(null);
+  const width = picked ?? startWidth(initialWidth, canvasWidth);
+
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element || initialWidth >= 100) return;
+    const observer = new ResizeObserver(([entry]) => setCanvasWidth(entry.contentRect.width));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [initialWidth]);
 
   useEffect(() => {
     onCodeChange?.({ html, css });
@@ -149,7 +171,7 @@ export function Playground({
   const reset = () => {
     setHtml(example.html);
     setCss(example.css);
-    setWidth(initialWidth);
+    setPicked(null);
   };
 
   return (
@@ -246,12 +268,12 @@ export function Playground({
               max={100}
               step={1}
               value={width}
-              onChange={(event) => setWidth(Math.max(MIN_WIDTH, Number(event.target.value)))}
+              onChange={(event) => setPicked(Math.max(MIN_WIDTH, Number(event.target.value)))}
             />
             <output>{width}%</output>
           </label>
         </div>
-        <div className={styles.canvas}>
+        <div ref={canvas} className={styles.canvas}>
           <div className={styles.canvasInner} style={{ width: `${width}%` }}>
             <Preview
               html={html}

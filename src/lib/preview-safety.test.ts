@@ -30,6 +30,22 @@ describe('preview safety', () => {
     expect(css).toContain('url("data:image/png;base64,AA")');
   });
 
+  it('drops the sources of @font-face and keeps the rest of the rule', () => {
+    const css = safeCss(
+      '@font-face { font-family: X; src: url(https://a.test/f.woff2) format("woff2"); }\n.a { font-family: X; }',
+    );
+    expect(css).not.toContain('a.test');
+    expect(css).not.toContain('src');
+    expect(css).toContain('font-family: X;');
+    expect(css).toContain('.a { font-family: X; }');
+  });
+
+  it('removes event handler attributes', () => {
+    const result = body('<img src="x" onerror="alert(1)"><p onclick="x()" ONMOUSEOVER="x()" title="kept">p</p>');
+    expect(result.querySelector('[onerror], [onclick], [onmouseover]')).toBeNull();
+    expect(result.querySelector('p')!.getAttribute('title')).toBe('kept');
+  });
+
   it('shows the placeholder for images, sized from their attributes', () => {
     const result = body(
       '<img src="https://a.test/p.jpg" srcset="https://a.test/p2.jpg 2x" width="400" height="abc"><img src="data:image/png;base64,AA"><picture><source srcset="https://a.test/p.webp"><img src="https://a.test/p.jpg"></picture><input type="image" src="https://a.test/i.png">',
