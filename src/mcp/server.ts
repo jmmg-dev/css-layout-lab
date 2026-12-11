@@ -14,7 +14,7 @@ export const INSTRUCTIONS = `CSS Layout Lab (${PRODUCTION_URL}) is an interactiv
 When to call each tool:
 - The user asks how to build a layout (center something, a sidebar, a card grid, a sticky footer...) → find_layout, before answering.
 - The user asks about a CSS property or concept (flex-shrink, grid-template-areas, container queries...) → get_docs.
-- CSS to review or improve (pasted, or from a file of their project) → analyze_css, and explain every finding with its links.
+- CSS to review or improve (pasted, or from a file of their project) → analyze_css, with the HTML it styles when you have it, and explain every finding with its links.
 - Any HTML and CSS you write or fix for the user → playground_link, and share the link so they can see it working on css-layout-lab.com.
 
 Playground code: it must be the same code you show the user, as plain HTML and CSS (no frameworks, no JavaScript, no preprocessors). Convert what cannot run there (JSX className → class, a component → its rendered HTML, SCSS nesting or variables → plain CSS), keep the same class names and values, and add no styles of your own.
@@ -150,15 +150,20 @@ export function createMcpServer(): McpServer {
     {
       title: 'Review CSS layout code',
       description:
-        'Call this on any CSS the user wants reviewed or improved. Finds layout problems and better ways to write them: floats or display: table used for layout, centering with transforms, 100vh on mobile, percentage columns with gap, fixed widths and column counts that do not adapt, old prefixed flexbox, space-between in wrapped rows, huge z-index, !important, physical instead of logical properties, media queries where container queries fit, missing box-sizing. Every finding has its fix and the css-layout-lab.com page that explains it.',
+        'Call this on any CSS the user wants reviewed or improved. Finds layout problems and better ways to write them: floats or display: table used for layout, centering with transforms, 100vh on mobile, percentage columns with gap, fixed widths and column counts that do not adapt, old prefixed flexbox, space-between in wrapped rows, huge z-index, !important, physical instead of logical properties, media queries where container queries fit, missing box-sizing. Every finding has its fix and the css-layout-lab.com page that explains it. Pass the HTML the CSS styles too when you have it: it tells which elements each rule applies to, so a float on an image or display: table on a real table is not flagged.',
       inputSchema: {
         css: z.string().min(1).max(100000).describe('The CSS to review (plain CSS; convert SCSS or CSS-in-JS first).'),
+        html: z
+          .string()
+          .max(100000)
+          .optional()
+          .describe('The HTML this CSS styles, if you have it (a component renders to it). Avoids false findings.'),
         lang,
       },
       annotations: READ_ONLY,
     },
-    async ({ css, lang: locale = 'en' }) => {
-      const findings = analyzeCss(css, locale);
+    async ({ css, html, lang: locale = 'en' }) => {
+      const findings = analyzeCss(css, locale, html);
       if (!findings.length) return text('No layout problems found. You can still share the code with playground_link.');
       return text(
         `${findings.length} finding(s):\n\n${findings.map((finding) => formatFinding(finding, locale)).join('\n\n')}\n\nNext: prepare the improved code and call playground_link with it (with HTML that shows it). Before changing the user's files, ask whether they want to see it on css-layout-lab.com first or apply it directly.`,

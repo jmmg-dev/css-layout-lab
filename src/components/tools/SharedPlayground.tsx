@@ -54,7 +54,8 @@ export function SharedPlayground({ locale, defaultCode, labels, texts, pages }: 
   }, []);
 
   const onCodeChange = useCallback((code: SharedCode) => setCurrent(code), []);
-  const findings = useMemo(() => analyzeCss(current.css, locale), [current.css, locale]);
+  // With the HTML the review knows which elements each rule styles (a float on an image is fine).
+  const findings = useMemo(() => analyzeCss(current.css, locale, current.html), [current, locale]);
 
   const copyLink = async () => {
     const url = `${window.location.origin}${window.location.pathname}#${await codeFragment(current)}`;

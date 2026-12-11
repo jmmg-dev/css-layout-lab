@@ -91,6 +91,26 @@ describe('analyzeCss', () => {
     expect(rules('table.data { display: table; }')).toEqual([]);
   });
 
+  it('uses the HTML to tell which elements a rule styles', () => {
+    const withHtml = (css: string, html: string) => analyzeCss(css, 'en', html).map((finding) => finding.rule);
+    const html =
+      '<!-- <div class="photo"></div> -->\n<img class="photo" src="a.png"><figure id="fig"></figure>\n<table class=\'data\'><tr><td class=cell>1</td></tr></table>\n<div class="col">a</div><div class="col wide">b</div><img class="col">';
+    // Images and real tables are fine, whatever their class or id.
+    expect(withHtml('.photo { float: inline-start; }\n#fig, .gallery .photo:hover { float: right; }', html)).toEqual(
+      [],
+    );
+    expect(withHtml('.data { display: table; }\n.cell { display: table-cell; }', html)).toEqual([]);
+    // Blocks are still flagged, also when the class is shared with an image.
+    expect(withHtml('.col { float: left; }\n.wide { display: table; }', html)).toEqual([
+      'float-layout',
+      'table-layout',
+    ]);
+    // Without knowing the elements (no HTML, unknown class, complex selector) it keeps flagging.
+    expect(rules('.photo { float: left; }')).toEqual(['float-layout']);
+    expect(withHtml('.missing { float: left; }\n* { float: left; }', html)).toEqual(['float-layout', 'float-layout']);
+    expect(withHtml(':is(.photo) { float: left; }', html)).toEqual(['float-layout']);
+  });
+
   it('flags old prefixed flexbox once per rule', () => {
     expect(rules('.a { display: -webkit-box; display: -ms-flexbox; -webkit-box-orient: vertical; }')).toEqual([
       'legacy-prefixes',

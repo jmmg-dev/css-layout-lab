@@ -89,10 +89,70 @@ type Check = {
   fix: Text;
   docs: string[];
   /** Lines of the code where the problem shows, one finding each. */
-  find: (rule: Rule, all: Rule[]) => number[];
+  find: (rule: Rule, all: Rule[], markup: Markup | null) => number[];
   /** Reported once for the whole stylesheet, at its first occurrence. */
   once?: boolean;
 };
+
+/** An element of the HTML, reduced to what a simple selector can match. */
+type MarkupElement = { tag: string; classes: Set<string>; id: string | null };
+type Markup = MarkupElement[];
+
+const attribute = (attributes: string, name: string) =>
+  new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i')
+    .exec(attributes)
+    ?.slice(1)
+    .find((value) => value !== undefined) ?? null;
+
+/** Reads the elements of some HTML with their tag, classes and id. No DOM needed: it runs on the server too. */
+export function readMarkup(html: string): Markup {
+  const source = html.replace(/<!--[\s\S]*?-->/g, '');
+  return [...source.matchAll(/<([a-zA-Z][\w-]*)([^<>]*)>/g)].map(([, tag, attributes]) => ({
+    tag: tag.toLowerCase(),
+    classes: new Set((attribute(attributes, 'class') ?? '').split(/\s+/).filter(Boolean)),
+    id: attribute(attributes, 'id'),
+  }));
+}
+
+/**
+ * Tags of the elements each selector of the rule points at (its last compound: `.gallery .photo` → `.photo`).
+ * null when that cannot be known: no HTML, a selector too complex to read, or one that matches nothing in it.
+ */
+function targetTags(selectorList: string, markup: Markup | null): string[] | null {
+  if (!markup || /[()]/.test(selectorList)) return null;
+  const tags: string[] = [];
+  for (const selector of selectorList.split(',')) {
+    const compound = (
+      selector
+        .trim()
+        .split(/\s*[\s>+~]\s*/)
+        .at(-1) ?? ''
+    )
+      .replace(/\[[^\]]*\]/g, '')
+      .replace(/::?[\w-]+/g, '');
+    const type = /^[a-zA-Z][\w-]*/.exec(compound)?.[0].toLowerCase();
+    const classes = [...compound.matchAll(/\.([\w-]+)/g)].map((match) => match[1]);
+    const id = /#([\w-]+)/.exec(compound)?.[1];
+    if (!type && !classes.length && !id) return null;
+    const matched = markup.filter(
+      (element) =>
+        (!type || element.tag === type) &&
+        classes.every((name) => element.classes.has(name)) &&
+        (!id || element.id === id),
+    );
+    if (!matched.length) return null;
+    tags.push(...matched.map((element) => element.tag));
+  }
+  return tags;
+}
+
+/** Whether, according to the HTML, the rule only styles elements with these tags. */
+const onlyStyles = (rule: Rule, markup: Markup | null, allowed: Set<string>) =>
+  targetTags(rule.selector, markup)?.every((tag) => allowed.has(tag)) ?? false;
+
+/** Elements a float is meant for: text wraps around them. */
+const MEDIA = new Set(['img', 'picture', 'figure', 'svg', 'video', 'canvas']);
+const TABLE_PARTS = new Set(['table', 'caption', 'colgroup', 'col', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th']);
 
 const get = (rule: Rule, property: string) => rule.declarations.findLast((d) => d.property === property);
 const lineOf = (rule: Rule, property: string) => get(rule, property)?.line ?? rule.line;
@@ -135,8 +195,10 @@ const CHECKS: Check[] = [
       es: 'Coloca las columnas con display: flex o display: grid en el padre. Deja float solo para texto que rodea una imagen.',
     },
     docs: ['float', 'flex-vs-grid'],
-    find: (rule) =>
-      has(rule, 'float', /^(left|right|inline-start|inline-end)$/i) && !/\bimg\b/i.test(rule.selector)
+    find: (rule, _all, markup) =>
+      has(rule, 'float', /^(left|right|inline-start|inline-end)$/i) &&
+      !/\bimg\b/i.test(rule.selector) &&
+      !onlyStyles(rule, markup, MEDIA)
         ? [lineOf(rule, 'float')]
         : [],
   },
@@ -264,10 +326,11 @@ const CHECKS: Check[] = [
       es: 'Usa display: grid para filas y columnas, o display: flex para una sola fila.',
     },
     docs: ['flex-vs-grid'],
-    find: (rule) =>
+    find: (rule, _all, markup) =>
       has(rule, 'display', /^table(-cell|-row)?$/i) &&
       !/\btable\b|\btd\b|\bth\b|\btr\b/i.test(rule.selector) &&
-      !/::?after|::?before/.test(rule.selector)
+      !/::?after|::?before/.test(rule.selector) &&
+      !onlyStyles(rule, markup, TABLE_PARTS)
         ? [lineOf(rule, 'display')]
         : [],
   },
@@ -413,13 +476,17 @@ const CHECKS: Check[] = [
   },
 ];
 
-/** Reviews a stylesheet for layout problems and more modern ways to write it. */
-export function analyzeCss(css: string, locale: Locale): Finding[] {
+/**
+ * Reviews a stylesheet for layout problems and more modern ways to write it.
+ * With the HTML it styles, it also knows which elements each rule applies to (a float on an image is fine).
+ */
+export function analyzeCss(css: string, locale: Locale, html?: string): Finding[] {
   const rules = parseCss(css);
+  const markup = html ? readMarkup(html) : null;
   const lines = css.split('\n');
   const findings: Finding[] = [];
   for (const check of CHECKS) {
-    const found = rules.flatMap((rule) => check.find(rule, rules));
+    const found = rules.flatMap((rule) => check.find(rule, rules, markup));
     for (const line of check.once ? found.slice(0, 1) : [...new Set(found)]) {
       findings.push({
         rule: check.id,

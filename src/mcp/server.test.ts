@@ -65,6 +65,10 @@ describe('MCP server', () => {
     expect(text).toMatch(/→ Lay out columns/);
     expect(text).toMatch(/\[float and clear\]\(\S+\/en\/float\?ref=mcp\)/);
     expect(await call('analyze_css', { css: '.a { display: grid; }' })).toMatch(/^No layout problems found/);
+    // With the HTML, a float on an image is not a layout problem.
+    expect(await call('analyze_css', { css: '.photo { float: left; }', html: '<img class="photo">' })).toMatch(
+      /^No layout problems found/,
+    );
   });
 
   it('playground_link returns a markdown link that holds the code', async () => {
