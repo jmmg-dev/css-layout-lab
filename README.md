@@ -70,27 +70,30 @@ Tests use accessible locators (`getByRole`, `getByLabel`) and texts read from `m
 
 ## CI/CD
 
-`.github/workflows/ci-cd.yml` runs on every push and pull request to `main` and `master`:
+`.github/workflows/ci-cd.yml` runs on every push and pull request to `main` and `master`. Its single job, **`checks`**, runs in order and stops at the first failure:
 
-1. **`checks`**: `npm ci`, `npm run lint`, `npm run format:check` and `npm run test:coverage`. Fails on any lint or formatting error, a failing unit test, or coverage below 90 %, and keeps the coverage report as an artifact.
-2. **`e2e`**, only if `checks` passes: installs Chromium and runs `npm run test:e2e`, keeping the Playwright report as an artifact.
+1. `npm ci`, `npm run lint` and `npm run format:check`: any lint or formatting error.
+2. `npm run test:coverage`: a failing unit test or coverage below 90 %. Keeps the coverage report as an artifact.
+3. Installs Chromium and runs `npm run test:e2e`: a failing end-to-end test. Keeps the Playwright report as an artifact.
 
-Vercel waits for both checks (Deployment Checks) before promoting a deployment to production, so code that fails either of them never goes live.
+Vercel waits for `checks` (Deployment Checks) before promoting a deployment to production, so code that fails any step never goes live.
 
 ## MCP server
 
 The site is also a remote MCP server at `https://css-layout-lab.com/mcp` (Streamable HTTP, stateless, JSON responses, open CORS), so AI assistants such as Claude, Cursor or VS Code can use it. The `/en/mcp` and `/es/mcp` pages explain how to install it in each client.
 
-| Tool              | What it does                                                                                               |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| `find_layout`     | Ready-made HTML and CSS for a layout described in English or Spanish, with its pages and a playground link |
-| `analyze_css`     | Reviews CSS for layout problems (floats, transform centering, 100vh, fixed widths…) with fixes and pages   |
-| `get_docs`        | The pages of the site about a property or concept                                                          |
-| `playground_link` | A link that opens HTML and CSS in the playground                                                           |
+| Tool              | What it does                                                                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `find_layout`     | Ready-made HTML and CSS for a layout described in English or Spanish, with its pages and a playground link                                    |
+| `analyze_css`     | Reviews CSS for layout problems (floats, transform centering, 100vh, fixed widths…) with fixes and pages, using the HTML it styles when given |
+| `get_docs`        | The pages of the site about a property or concept                                                                                             |
+| `playground_link` | A link that opens HTML and CSS in the playground                                                                                              |
 
-It also has two prompts, `review` and `layout`. Its instructions ask the assistant to offer the playground link before creating or changing files in the user's project.
+It also has two prompts, `review` and `layout`. Its instructions ask the assistant to send the HTML along with the CSS to review, and to offer the playground link before creating or changing files in the user's project.
 
-- Playground links carry the code compressed after the `#` (`/{lang}/playground#code=…`), which browsers never send to the server. The playground page is not indexed and reviews the CSS live with the same analyzer.
+- The analyzer judges by elements, never by class names. With the HTML, it checks which elements each rule styles, so a float on an image or `display: table` on a real table is not flagged. Without it, it only trusts the element type a selector names (`.card img`, `table td`). When it cannot tell (a class missing from the HTML, `*`, `:is()`), it keeps the finding.
+
+- Playground links carry the code compressed after the `#` (`/{lang}/playground#code=…`), which browsers never send to the server. The playground page is not indexed and reviews the CSS live with the same analyzer, using the HTML in its editor.
 - Every link from the server has `?ref=mcp`. A browser opening `/mcp` is redirected to the MCP page in its language.
 - Code: `src/mcp/` (server, analyzer, recipes and search), `src/app/mcp/route.ts` (endpoint) and `src/lib/share.ts` (link encoding).
 
