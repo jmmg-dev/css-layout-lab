@@ -114,13 +114,16 @@ export function readMarkup(html: string): Markup {
   }));
 }
 
+/** The compound of a selector that picks the styled element. */
+type Target = { type: string | null; classes: string[]; id: string | null };
+
 /**
- * Tags of the elements each selector of the rule points at (its last compound: `.gallery .photo` → `.photo`).
- * null when that cannot be known: no HTML, a selector too complex to read, or one that matches nothing in it.
+ * What each selector of the rule points at: its last compound (`.gallery .photo` → `.photo`).
+ * null when a selector is too complex to read (:is(), :not()...) or picks nothing specific (`*`).
  */
-function targetTags(selectorList: string, markup: Markup | null): string[] | null {
-  if (!markup || /[()]/.test(selectorList)) return null;
-  const tags: string[] = [];
+function targets(selectorList: string): Target[] | null {
+  if (/[()]/.test(selectorList)) return null;
+  const list: Target[] = [];
   for (const selector of selectorList.split(',')) {
     const compound = (
       selector
@@ -130,10 +133,19 @@ function targetTags(selectorList: string, markup: Markup | null): string[] | nul
     )
       .replace(/\[[^\]]*\]/g, '')
       .replace(/::?[\w-]+/g, '');
-    const type = /^[a-zA-Z][\w-]*/.exec(compound)?.[0].toLowerCase();
+    const type = /^[a-zA-Z][\w-]*/.exec(compound)?.[0].toLowerCase() ?? null;
     const classes = [...compound.matchAll(/\.([\w-]+)/g)].map((match) => match[1]);
-    const id = /#([\w-]+)/.exec(compound)?.[1];
+    const id = /#([\w-]+)/.exec(compound)?.[1] ?? null;
     if (!type && !classes.length && !id) return null;
+    list.push({ type, classes, id });
+  }
+  return list;
+}
+
+/** Tags of the HTML elements the targets match. null if one of them matches nothing. */
+function matchedTags(list: Target[], markup: Markup): string[] | null {
+  const tags: string[] = [];
+  for (const { type, classes, id } of list) {
     const matched = markup.filter(
       (element) =>
         (!type || element.tag === type) &&
@@ -146,9 +158,16 @@ function targetTags(selectorList: string, markup: Markup | null): string[] | nul
   return tags;
 }
 
-/** Whether, according to the HTML, the rule only styles elements with these tags. */
-const onlyStyles = (rule: Rule, markup: Markup | null, allowed: Set<string>) =>
-  targetTags(rule.selector, markup)?.every((tag) => allowed.has(tag)) ?? false;
+/**
+ * Whether the rule only styles elements with these tags. Decided by the real elements in the HTML,
+ * or, without it, by the element type each selector names (`.card img`, `table td`); never by class names.
+ */
+function onlyStyles(rule: Rule, markup: Markup | null, allowed: Set<string>) {
+  const list = targets(rule.selector);
+  if (!list) return false;
+  const tags = (markup && matchedTags(list, markup)) ?? list.map(({ type }) => type);
+  return tags.every((tag) => tag !== null && allowed.has(tag));
+}
 
 /** Elements a float is meant for: text wraps around them. */
 const MEDIA = new Set(['img', 'picture', 'figure', 'svg', 'video', 'canvas']);
@@ -196,9 +215,7 @@ const CHECKS: Check[] = [
     },
     docs: ['float', 'flex-vs-grid'],
     find: (rule, _all, markup) =>
-      has(rule, 'float', /^(left|right|inline-start|inline-end)$/i) &&
-      !/\bimg\b/i.test(rule.selector) &&
-      !onlyStyles(rule, markup, MEDIA)
+      has(rule, 'float', /^(left|right|inline-start|inline-end)$/i) && !onlyStyles(rule, markup, MEDIA)
         ? [lineOf(rule, 'float')]
         : [],
   },
@@ -328,7 +345,6 @@ const CHECKS: Check[] = [
     docs: ['flex-vs-grid'],
     find: (rule, _all, markup) =>
       has(rule, 'display', /^table(-cell|-row)?$/i) &&
-      !/\btable\b|\btd\b|\bth\b|\btr\b/i.test(rule.selector) &&
       !/::?after|::?before/.test(rule.selector) &&
       !onlyStyles(rule, markup, TABLE_PARTS)
         ? [lineOf(rule, 'display')]

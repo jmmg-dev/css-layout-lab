@@ -89,6 +89,24 @@ describe('analyzeCss', () => {
   it('flags table layouts, but not real tables or clearfixes', () => {
     expect(rules('.row { display: table; }\n.cell { display: table-cell; }')).toEqual(['table-layout', 'table-layout']);
     expect(rules('table.data { display: table; }')).toEqual([]);
+    expect(rules('.prices td, .prices th { display: table-cell; }')).toEqual([]);
+  });
+
+  it('judges by the element, never by the class name', () => {
+    // Class names that contain table, td, tr or img do not make an element a table or an image.
+    expect(
+      rules('.fake-table { display: table; }\n.table-row { display: table-row; }\n.td-item { display: table-cell; }'),
+    ).toEqual(['table-layout', 'table-layout', 'table-layout']);
+    expect(rules('.img-box { float: left; }')).toEqual(['float-layout']);
+    // A table or image as ancestor does not make the styled element one.
+    expect(rules('table .badge { display: table-cell; }\n.card img .caption { float: left; }')).toEqual([
+      'table-layout',
+      'float-layout',
+    ]);
+    // With the HTML, a div with a table-like class is still a div.
+    expect(
+      analyzeCss('.fake-table { display: table; }', 'en', '<div class="fake-table"></div>').map(({ rule }) => rule),
+    ).toEqual(['table-layout']);
   });
 
   it('uses the HTML to tell which elements a rule styles', () => {
