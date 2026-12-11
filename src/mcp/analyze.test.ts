@@ -67,6 +67,12 @@ describe('analyzeCss', () => {
   it('flags percentage columns with gap, and fixed column counts outside queries', () => {
     expect(rules('.g { grid-template-columns: 25% 75%; column-gap: 1rem; }')).toEqual(['percent-with-gap']);
     expect(rules('.g { grid-template-columns: 25% 75%; }')).toEqual([]);
+    // A percentage capped by min(), max() or clamp() cannot overflow; a bare one in minmax() can.
+    expect(rules('.g { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }')).toEqual(
+      [],
+    );
+    expect(rules('.g { gap: 1rem; grid-template-columns: clamp(8rem, 30%, 20rem) max(50%, 10rem) 1fr; }')).toEqual([]);
+    expect(rules('.g { gap: 1rem; grid-template-columns: minmax(20%, 1fr) 1fr; }')).toEqual(['percent-with-gap']);
     expect(rules('.g { grid-template-columns: repeat(4, 1fr); }')).toEqual(['fixed-columns']);
     expect(rules('@media (min-width: 60rem) { .g { grid-template-columns: repeat(4, 1fr); } }')).not.toContain(
       'fixed-columns',

@@ -98,6 +98,28 @@ const get = (rule: Rule, property: string) => rule.declarations.findLast((d) => 
 const lineOf = (rule: Rule, property: string) => get(rule, property)?.line ?? rule.line;
 const has = (rule: Rule, property: string, value: RegExp) => value.test(get(rule, property)?.value ?? '');
 
+/**
+ * Drops min(), max() and clamp() calls, nested ones included: a percentage inside them is capped
+ * by the other values, as in the recommended minmax(min(12rem, 100%), 1fr), so it never overflows.
+ */
+function withoutClamps(value: string) {
+  let output = '';
+  let depth = 0;
+  for (let i = 0; i < value.length; i++) {
+    if (depth === 0) {
+      const call = /^(min|max|clamp)\(/i.exec(value.slice(i));
+      if (call && !/[\w-]/.test(value[i - 1] ?? '')) {
+        depth = 1;
+        i += call[0].length - 1;
+        continue;
+      }
+      output += value[i];
+    } else if (value[i] === '(') depth++;
+    else if (value[i] === ')') depth--;
+  }
+  return output;
+}
+
 const PHYSICAL = /^(margin|padding|border)-(left|right)$|^(left|right)$/;
 
 const CHECKS: Check[] = [
@@ -187,7 +209,7 @@ const CHECKS: Check[] = [
     },
     docs: ['grid/units'],
     find: (rule) =>
-      has(rule, 'grid-template-columns', /\d%/) &&
+      /\d%/.test(withoutClamps(get(rule, 'grid-template-columns')?.value ?? '')) &&
       rule.declarations.some((d) => /^(column-)?gap$|^grid-(column-)?gap$/.test(d.property))
         ? [lineOf(rule, 'grid-template-columns')]
         : [],
