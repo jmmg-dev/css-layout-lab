@@ -113,6 +113,8 @@ NEXT_PUBLIC_SITE_URL=https://example.com
 
 ## Project structure
 
+New to the project or to Next.js? [How the application works](doc/app-flow.en.md) ([en español](doc/app-flow.es.md)) follows a page through the code, from the URL to the playground.
+
 - `messages/`: Spanish and English texts. Only tags from `src/lib/rich.tsx` are allowed.
 - `src/content/pages.ts`: page registry. It drives routes, navigation, the sitemap and pagination.
 - `src/content/examples.ts`: playground code and selectors.
