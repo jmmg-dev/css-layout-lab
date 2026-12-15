@@ -1,7 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { routing, type Locale } from '@/i18n/routing';
 import { localePath } from '@/lib/seo';
-import { createMcpServer } from '@/mcp/server';
+import { createMcpServer, MAX_KB } from '@/mcp/server';
 
 /**
  * Remote MCP server (Streamable HTTP, stateless): one server and transport per request.
@@ -22,7 +22,25 @@ function withCors(response: Response): Response {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
+const MAX_BYTES = MAX_KB * 1024;
+
+/** A JSON-RPC error for a body over the limit, so MCP clients can show why. */
+const tooLarge = () =>
+  Response.json(
+    { jsonrpc: '2.0', id: null, error: { code: -32600, message: `Request too large (max ${MAX_KB} KB)` } },
+    { status: 413, headers: CORS },
+  );
+
+/** The body, or null when it is over the limit. Reads it whole: Content-Length can be missing or wrong. */
+async function readBody(request: Request): Promise<string | null> {
+  if (Number(request.headers.get('content-length')) > MAX_BYTES) return null;
+  const bytes = await request.arrayBuffer();
+  return bytes.byteLength > MAX_BYTES ? null : new TextDecoder().decode(bytes);
+}
+
 export async function POST(request: Request) {
+  const body = await readBody(request);
+  if (body === null) return tooLarge();
   const server = createMcpServer();
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
@@ -30,7 +48,9 @@ export async function POST(request: Request) {
   });
   await server.connect(transport);
   try {
-    return withCors(await transport.handleRequest(request));
+    return withCors(
+      await transport.handleRequest(new Request(request.url, { method: 'POST', headers: request.headers, body })),
+    );
   } finally {
     await server.close();
   }

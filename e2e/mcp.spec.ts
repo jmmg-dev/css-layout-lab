@@ -19,6 +19,29 @@ test.describe('MCP server', () => {
     ]);
   });
 
+  test('answers a request over the size limit with a JSON-RPC error', async ({ request }) => {
+    const response = await request.post(
+      '/mcp',
+      rpc('tools/call', { name: 'analyze_css', arguments: { css: 'a{}'.repeat(40_000) } }),
+    );
+    expect(response.status()).toBe(413);
+    expect(response.headers()['content-type']).toContain('application/json');
+    expect(await response.json()).toEqual({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32600, message: 'Request too large (max 100 KB)' },
+    });
+  });
+
+  test('shows the server URL on one line on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/es/mcp');
+    const url = page.getByText('https://css-layout-lab.com/mcp', { exact: true }).first();
+    const { height } = (await url.boundingBox())!;
+    const lineHeight = await url.evaluate((element) => Number.parseFloat(getComputedStyle(element).lineHeight) || 24);
+    expect(height).toBeLessThan(lineHeight * 1.5);
+  });
+
   test('sends a browser to the page that explains it, in its language', async ({ request }) => {
     const response = await request.get('/mcp', {
       headers: { Accept: 'text/html', 'Accept-Language': 'es-ES,es;q=0.9' },

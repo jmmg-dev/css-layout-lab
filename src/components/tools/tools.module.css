@@ -200,10 +200,13 @@
   font-size: 0.875rem;
 }
 
+/* The URL is copied by hand: on one line, never broken at its hyphen. */
 .endpoint code {
   flex: 1 1 14rem;
-  font-size: 1rem;
-  overflow-wrap: anywhere;
+  font-size: clamp(0.8125rem, 3.6vw, 1rem);
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 .features {

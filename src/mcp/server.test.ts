@@ -2,7 +2,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { codeFromFragment } from '@/lib/share';
-import { createMcpServer, INSTRUCTIONS, MCP_VERSION, SIGNATURE } from './server';
+import { createMcpServer, INSTRUCTIONS, MAX_KB, MCP_VERSION, SIGNATURE } from './server';
 
 let client: Client;
 
@@ -34,6 +34,16 @@ describe('MCP server', () => {
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name)).toEqual(['find_layout', 'get_docs', 'analyze_css', 'playground_link']);
     for (const tool of tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);
+    // Neutral wording: the tools are offered, not imposed.
+    expect(INSTRUCTIONS).not.toMatch(/ALWAYS|even when you already know the answer/);
+    for (const tool of tools) expect(tool.description, tool.name).not.toMatch(/^Call this/);
+    // The code fields declare the same size limit the route enforces.
+    for (const name of ['analyze_css', 'playground_link']) {
+      const { properties } = tools.find((tool) => tool.name === name)!.inputSchema as {
+        properties: Record<string, { maxLength?: number }>;
+      };
+      expect([properties.css.maxLength, properties.html.maxLength], name).toEqual([MAX_KB * 1000, MAX_KB * 1000]);
+    }
   });
 
   it('find_layout answers with code, pages, a playground link and the next step', async () => {
@@ -60,7 +70,7 @@ describe('MCP server', () => {
 
   it('analyze_css lists each finding with its fix and pages, or says the code is fine', async () => {
     const text = await call('analyze_css', { css: '.col { float: left; }\n.btn { color: red !important; }' });
-    expect(text).toMatch(/^2 finding\(s\):/);
+    expect(text).toMatch(/^2 findings:/);
     expect(text).toContain('- [warning] line 1: .col { float: left; }');
     expect(text).toMatch(/→ Lay out columns/);
     expect(text).toMatch(/\[float and clear\]\(\S+\/en\/float\?ref=mcp\)/);
@@ -69,6 +79,18 @@ describe('MCP server', () => {
     expect(await call('analyze_css', { css: '.photo { float: left; }', html: '<img class="photo">' })).toMatch(
       /^No layout problems found/,
     );
+  });
+
+  it('answers in Spanish with lang: "es", except the Next: lines meant for the model', async () => {
+    const text = await call('analyze_css', { css: '.col { float: left; }', lang: 'es' });
+    expect(text).toMatch(/^1 hallazgo:\n\n- \[aviso\] línea 1: \.col \{ float: left; \}/);
+    expect(await call('analyze_css', { css: '.a { display: grid; }', lang: 'es' })).toMatch(
+      /^No se han encontrado problemas de maquetación\.\n\nNext:/,
+    );
+    expect(await call('get_docs', { query: 'zzz qqq', lang: 'es' })).toMatch(
+      /^Ninguna página de css-layout-lab\.com trata/,
+    );
+    expect(await call('find_layout', { goal: 'zzz qqq', lang: 'es' })).toMatch(/^Ninguna solución preparada/);
   });
 
   it('playground_link returns a markdown link that holds the code', async () => {

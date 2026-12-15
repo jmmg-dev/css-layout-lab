@@ -245,12 +245,12 @@ Escribir en un editor hace lo mismo desde el paso 2.
 
 Es la URL que usan los asistentes de IA. No es una página, sino un `route.ts`: sus funciones se llaman como el método HTTP que atienden.
 
-| Fichero                                   | Función           | Qué hace                                                                                |
-| ----------------------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
-| [`mcp/route.ts`](../src/app/mcp/route.ts) | `POST`            | Crea un servidor por petición y devuelve su respuesta en JSON                           |
-| [`mcp/route.ts`](../src/app/mcp/route.ts) | `GET`             | Si lo abre un navegador, lo lleva a `/es/mcp` o `/en/mcp`                               |
-| [`server.ts`](../src/mcp/server.ts)       | `createMcpServer` | Registra las herramientas: `find_layout`, `get_docs`, `analyze_css` y `playground_link` |
-| [`find.ts`](../src/mcp/find.ts)           | `findLayouts`     | Busca en las recetas la que mejor encaja con lo que se pide                             |
+| Fichero                                   | Función           | Qué hace                                                                                                                 |
+| ----------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`mcp/route.ts`](../src/app/mcp/route.ts) | `POST`            | Rechaza con un 413 las peticiones de más de 100 KB; si no, crea un servidor por petición y devuelve su respuesta en JSON |
+| [`mcp/route.ts`](../src/app/mcp/route.ts) | `GET`             | Si lo abre un navegador, lo lleva a `/es/mcp` o `/en/mcp`                                                                |
+| [`server.ts`](../src/mcp/server.ts)       | `createMcpServer` | Registra las herramientas: `find_layout`, `get_docs`, `analyze_css` y `playground_link`                                  |
+| [`find.ts`](../src/mcp/find.ts)           | `findLayouts`     | Busca en las recetas la que mejor encaja con lo que se pide                                                              |
 
 `analyze_css` llama a la misma función `analyzeCss` que el playground compartido: un cambio en las reglas afecta a los dos.
 

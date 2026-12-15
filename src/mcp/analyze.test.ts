@@ -169,6 +169,28 @@ describe('analyzeCss', () => {
     expect(rules('.box { width: 20rem; padding: 1rem; box-sizing: border-box; }')).toEqual([]);
   });
 
+  it('flags flex items whose percentages fill a row when their container has a gap, across rules', () => {
+    expect(rules('.cols { display: flex; gap: 20px; } .cols > div { width: 50%; }')).toEqual([
+      'percent-items-with-gap',
+    ]);
+    expect(rules('.cols { display: flex; gap: 1rem; } .cols > .item { flex: 0 0 33.33%; }')).toEqual([
+      'percent-items-with-gap',
+    ]);
+    expect(rules('.cols { display: flex; column-gap: 1rem; }\n.cols .item { flex-basis: 25%; }')).toEqual([
+      'percent-items-with-gap',
+    ]);
+    // No gap, items that share the row, room left over, a column or a row gap only: nothing overflows.
+    expect(rules('.cols { display: flex; } .cols > div { width: 50%; }')).toEqual([]);
+    expect(rules('.cols { display: flex; gap: 20px; } .cols > div { flex: 1; }')).toEqual([]);
+    expect(rules('.cols { display: flex; gap: 1rem; } .cols > * { width: 30%; }')).toEqual([]);
+    expect(rules('.cols { display: flex; flex-direction: column; gap: 1rem; } .cols > * { width: 50%; }')).toEqual([]);
+    expect(rules('.cols { display: flex; gap: 1rem 0; } .cols > * { width: 50%; }')).toEqual([]);
+    // The same in grid columns is the percent-with-gap check.
+    expect(rules('.grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 50%); }')).toEqual([
+      'percent-with-gap',
+    ]);
+  });
+
   it('gives each finding its line, snippet, texts in the language and existing pages, warnings first', () => {
     const [first, second] = analyzeCss('.hero { height: 100vh; }\n.col { float: right; }', 'es');
     expect(first).toMatchObject({
@@ -197,9 +219,10 @@ describe('analyzeCss', () => {
       '.l { z-index: 1000; }',
       '.m { left: 0 !important; }',
       '@media (min-width: 1px) { .n { order: 1; } }',
+      '.o { display: flex; gap: 1rem; } .o > * { width: 50%; }',
     ].join('\n');
     const found = analyzeCss(css, 'en');
-    expect(new Set(found.map((finding) => finding.rule)).size).toBe(16);
+    expect(new Set(found.map((finding) => finding.rule)).size).toBe(17);
     for (const path of found.flatMap((finding) => finding.docs)) expect(getPage(path), path).toBeDefined();
   });
 });

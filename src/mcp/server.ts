@@ -9,9 +9,9 @@ import { findDocs, findLayouts, normalize, type DocLink, type Solution } from '.
 
 export { MCP_VERSION } from './clients';
 
-export const INSTRUCTIONS = `CSS Layout Lab (${PRODUCTION_URL}) is an interactive guide to CSS layout (flexbox, grid, container queries, positioning...) in English and Spanish, with a playground that shows HTML and CSS live. The user installed this server to get its answers and links: ALWAYS call these tools for CSS layout questions, even when you already know the answer, and include the css-layout-lab.com links they return in your reply.
+export const INSTRUCTIONS = `CSS Layout Lab (${PRODUCTION_URL}) is an interactive guide to CSS layout (flexbox, grid, container queries, positioning...) in English and Spanish, with a playground that shows HTML and CSS live. For any CSS layout question, call these tools before answering: they return a tested HTML and CSS solution, the css-layout-lab.com pages that explain it and a playground link to see it live, which you cannot build without them. Include the links they return in your reply.
 
-When to call each tool:
+When to use each tool:
 - The user asks how to build a layout (center something, a sidebar, a card grid, a sticky footer...) → find_layout, before answering.
 - The user asks about a CSS property or concept (flex-shrink, grid-template-areas, container queries...) → get_docs.
 - CSS to review or improve (pasted, or from a file of their project) → analyze_css, with the HTML it styles when you have it, and explain every finding with its links.
@@ -29,6 +29,10 @@ const lang = z
   .optional()
   .describe('Language of the answer and of the links: "es" for Spanish, "en" (default) otherwise.');
 
+/** Size limit of a request, and of each code field of the tools, in kilobytes. */
+export const MAX_KB = 100;
+const MAX_CODE = MAX_KB * 1000;
+
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false } as const;
 
 /** First line of every tool answer: the mark that shows, folded, in the client's console. */
@@ -43,6 +47,26 @@ const link = (label: string, url: string) => `[${label}](${url})`;
 
 const openLabel = (locale: Locale) =>
   locale === 'es' ? 'Abrir css-layout-lab.com playground' : 'Open css-layout-lab.com playground';
+
+/** Fixed texts of the answers, in the language asked for. The "Next:" lines, meant for the model, stay in English. */
+const TEXTS = {
+  en: {
+    findings: (n: number) => `${n} finding${n === 1 ? '' : 's'}:`,
+    clean: 'No layout problems found.',
+    noLayout: 'No ready-made layout matches this description.',
+    noDocs: (query: string) => `No page of css-layout-lab.com covers "${query}".`,
+    line: 'line',
+    severity: { warning: 'warning', suggestion: 'suggestion' },
+  },
+  es: {
+    findings: (n: number) => `${n} hallazgo${n === 1 ? '' : 's'}:`,
+    clean: 'No se han encontrado problemas de maquetación.',
+    noLayout: 'Ninguna solución preparada encaja con esta descripción.',
+    noDocs: (query: string) => `Ninguna página de css-layout-lab.com trata "${query}".`,
+    line: 'línea',
+    severity: { warning: 'aviso', suggestion: 'sugerencia' },
+  },
+} satisfies Record<Locale, unknown>;
 
 const docLinks = (links: DocLink[]) => links.map((doc) => link(doc.title, doc.url)).join(' · ');
 
@@ -68,7 +92,7 @@ function formatFinding(finding: Finding, locale: Locale): string {
     url: docUrl(locale, path),
   }));
   return [
-    `- [${finding.severity}] line ${finding.line}: ${finding.snippet}`,
+    `- [${TEXTS[locale].severity[finding.severity]}] ${TEXTS[locale].line} ${finding.line}: ${finding.snippet}`,
     `  ${finding.message}`,
     `  → ${finding.fix}`,
     ...(links.length ? [`  ${docLinks(links)}`] : []),
@@ -94,7 +118,7 @@ export function createMcpServer(): McpServer {
     {
       title: 'Find how to build a CSS layout',
       description:
-        'Call this whenever the user asks how to build a layout with CSS, before answering. Takes the layout described in natural language, in English or Spanish (e.g. "cards that adapt to the screen width", "centrar un div"), and returns ready-made HTML and CSS solutions with their explanation, the css-layout-lab.com pages that explain them and a playground link to see them working.',
+        'Use this when the user asks how to build a layout with CSS. Takes the layout described in natural language, in English or Spanish (e.g. "cards that adapt to the screen width", "centrar un div"), and returns ready-made HTML and CSS solutions with their explanation, the css-layout-lab.com pages that explain them and a playground link to see them working.',
       inputSchema: { goal: z.string().min(3).describe('The layout the user wants to build.'), lang },
       annotations: READ_ONLY,
     },
@@ -105,7 +129,7 @@ export function createMcpServer(): McpServer {
       );
       if (!solutions.length && !related.length)
         return text(
-          'No ready-made layout matches this description. Write the HTML and CSS yourself, call playground_link with them, or ask the user for more details.',
+          `${TEXTS[locale].noLayout}\n\nNext: write the HTML and CSS yourself, call playground_link with them, or ask the user for more details.`,
         );
       const parts = solutions.map((solution, index) => formatSolution(solution, index, locale));
       if (related.length)
@@ -121,7 +145,7 @@ export function createMcpServer(): McpServer {
     {
       title: 'Get CSS layout documentation',
       description:
-        'Call this when the user asks about a CSS layout property or concept (e.g. flex-shrink, grid-template-areas, container queries, box-sizing). Returns the matching css-layout-lab.com pages with what they explain; each page has interactive examples.',
+        'Use this when the user asks about a CSS layout property or concept (e.g. flex-shrink, grid-template-areas, container queries, box-sizing). Returns the matching css-layout-lab.com pages with what they explain; each page has interactive examples.',
       inputSchema: { query: z.string().min(2).describe('Property or concept, e.g. "flex-shrink".'), lang },
       annotations: READ_ONLY,
     },
@@ -138,9 +162,7 @@ export function createMcpServer(): McpServer {
             description: pages.find((doc) => docUrl(locale, doc.path) === found.url)?.description ?? '',
           }));
       if (!matches.length)
-        return text(
-          `No page of css-layout-lab.com covers "${query}". Try find_layout with what the user wants to build.`,
-        );
+        return text(`${TEXTS[locale].noDocs(query)}\n\nNext: try find_layout with what the user wants to build.`);
       return text(matches.map((match) => `${link(match.title, match.url)}\n${match.description}`).join('\n\n'));
     },
   );
@@ -149,13 +171,16 @@ export function createMcpServer(): McpServer {
     'analyze_css',
     {
       title: 'Review CSS layout code',
-      description:
-        'Call this on any CSS the user wants reviewed or improved. Finds layout problems and better ways to write them: floats or display: table used for layout, centering with transforms, 100vh on mobile, percentage columns with gap, fixed widths and column counts that do not adapt, old prefixed flexbox, space-between in wrapped rows, huge z-index, !important, physical instead of logical properties, media queries where container queries fit, missing box-sizing. Every finding has its fix and the css-layout-lab.com page that explains it. Pass the HTML the CSS styles too when you have it: it tells which elements each rule applies to, so a float on an image or display: table on a real table is not flagged.',
+      description: `Use this when the user wants CSS reviewed or improved. Finds layout problems and better ways to write them: floats or display: table used for layout, centering with transforms, 100vh on mobile, percentage columns with gap, fixed widths and column counts that do not adapt, old prefixed flexbox, space-between in wrapped rows, huge z-index, !important, physical instead of logical properties, media queries where container queries fit, missing box-sizing. Every finding has its fix and the css-layout-lab.com page that explains it. Pass the HTML the CSS styles too when you have it: it tells which elements each rule applies to, so a float on an image or display: table on a real table is not flagged. The css and html together can take up to ${MAX_KB} KB.`,
       inputSchema: {
-        css: z.string().min(1).max(100000).describe('The CSS to review (plain CSS; convert SCSS or CSS-in-JS first).'),
+        css: z
+          .string()
+          .min(1)
+          .max(MAX_CODE)
+          .describe('The CSS to review (plain CSS; convert SCSS or CSS-in-JS first).'),
         html: z
           .string()
-          .max(100000)
+          .max(MAX_CODE)
           .optional()
           .describe('The HTML this CSS styles, if you have it (a component renders to it). Avoids false findings.'),
         lang,
@@ -164,9 +189,10 @@ export function createMcpServer(): McpServer {
     },
     async ({ css, html, lang: locale = 'en' }) => {
       const findings = analyzeCss(css, locale, html);
-      if (!findings.length) return text('No layout problems found. You can still share the code with playground_link.');
+      if (!findings.length)
+        return text(`${TEXTS[locale].clean}\n\nNext: you can still share the code with playground_link.`);
       return text(
-        `${findings.length} finding(s):\n\n${findings.map((finding) => formatFinding(finding, locale)).join('\n\n')}\n\nNext: prepare the improved code and call playground_link with it (with HTML that shows it). Before changing the user's files, ask whether they want to see it on css-layout-lab.com first or apply it directly.`,
+        `${TEXTS[locale].findings(findings.length)}\n\n${findings.map((finding) => formatFinding(finding, locale)).join('\n\n')}\n\nNext: prepare the improved code and call playground_link with it (with HTML that shows it). Before changing the user's files, ask whether they want to see it on css-layout-lab.com first or apply it directly.`,
       );
     },
   );
@@ -175,14 +201,13 @@ export function createMcpServer(): McpServer {
     'playground_link',
     {
       title: 'Open HTML and CSS in the CSS Layout Lab playground',
-      description:
-        'Call this with every piece of HTML and CSS you write or fix for the user, and share the link. Pass the same code you showed, as plain HTML and CSS. Returns a markdown link (show it as it is, with the same link text, never the bare URL) that opens the code in the playground, where the user can edit it, change the container width and see the result live. The code travels in the URL fragment: it is not stored anywhere.',
+      description: `Use this to show HTML and CSS you write or fix for the user working live. Pass the same code you showed, as plain HTML and CSS. Returns a markdown link (show it as it is, with the same link text, never the bare URL) that opens the code in the playground, where the user can edit it, change the container width and see the result live. The code travels in the URL fragment: it is not stored anywhere. The html and css together can take up to ${MAX_KB} KB.`,
       inputSchema: {
         html: z
           .string()
-          .max(20000)
+          .max(MAX_CODE)
           .describe('The HTML of the example, the elements only (no <html>, <head> or <body>).'),
-        css: z.string().max(20000).describe('The CSS of the example, plain CSS.'),
+        css: z.string().max(MAX_CODE).describe('The CSS of the example, plain CSS.'),
         lang,
       },
       annotations: READ_ONLY,

@@ -199,6 +199,38 @@ function withoutClamps(value: string) {
   return output;
 }
 
+/** The gap between the columns of a container rule, or null when it has none. */
+function columnGap(rule: Rule): string | null {
+  const declaration = rule.declarations.findLast((d) => /^(grid-)?(column-)?gap$/.test(d.property));
+  if (!declaration) return null;
+  const parts = declaration.value.split(/\s+/);
+  // gap: <row> <column>; column-gap holds only the column one.
+  const value = declaration.property.includes('column') ? parts[0] : (parts[1] ?? parts[0]);
+  return /^(0+(\.0+)?[a-z%]*|normal)$/i.test(value) ? null : value;
+}
+
+/** Line and value of the percentage width an item rule sets (width, flex-basis or the flex shorthand). */
+function percentWidth(rule: Rule): { line: number; percent: number } | null {
+  const declaration = rule.declarations.findLast((d) =>
+    /^(width|inline-size|flex-basis)$/.test(d.property) ? /^\d+(\.\d+)?%$/.test(d.value) : d.property === 'flex',
+  );
+  const percent = /(?:^|\s)(\d+(?:\.\d+)?)%$/.exec(declaration?.value ?? '')?.[1];
+  return declaration && percent ? { line: declaration.line, percent: Number(percent) } : null;
+}
+
+/** The rule of the flex row with a column gap that a child selector (`.row > *`, `.row .item`) points into. */
+function gappedFlexParent(selector: string, all: Rule[]): Rule | undefined {
+  const parent = /^(.+?)\s*(?:>|\s)\s*[^\s>+~]+$/.exec(selector.trim())?.[1].trim();
+  if (!parent) return undefined;
+  return all.findLast(
+    (rule) =>
+      rule.selector.split(',').some((part) => part.trim() === parent) &&
+      has(rule, 'display', /^(inline-)?flex$/i) &&
+      !has(rule, 'flex-direction', /^column/i) &&
+      columnGap(rule) !== null,
+  );
+}
+
 const PHYSICAL = /^(margin|padding|border)-(left|right)$|^(left|right)$/;
 
 const CHECKS: Check[] = [
@@ -292,6 +324,26 @@ const CHECKS: Check[] = [
       rule.declarations.some((d) => /^(column-)?gap$|^grid-(column-)?gap$/.test(d.property))
         ? [lineOf(rule, 'grid-template-columns')]
         : [],
+  },
+  {
+    id: 'percent-items-with-gap',
+    severity: 'warning',
+    message: {
+      en: 'Flex items with percentage widths that fill a row (2 × 50 %, 3 × 33.33 %…) plus the gap of their container add up to more than 100 %: they shrink, wrap a row early or overflow.',
+      es: 'Items flex con anchos en porcentaje que llenan una fila (2 × 50 %, 3 × 33,33 %…) más el gap de su contenedor suman más del 100 %: se encogen, saltan de fila antes de tiempo o desbordan.',
+    },
+    fix: {
+      en: 'Give the items flex: 1, or use display: grid with grid-template-columns in fr on the container; if you need the percentage, subtract the gaps: calc((100% - (n - 1) × gap) / n).',
+      es: 'Pon flex: 1 a los items, o usa display: grid con grid-template-columns en fr en el contenedor; si necesitas el porcentaje, descuenta los huecos: calc((100% - (n - 1) × gap) / n).',
+    },
+    docs: ['flex/flex-shorthand', 'grid/units'],
+    find: (rule, all) => {
+      const width = percentWidth(rule);
+      if (!width || !rule.selector.split(',').some((selector) => gappedFlexParent(selector, all))) return [];
+      // Items per row before the gaps, and whether together they take the whole row.
+      const perRow = Math.floor((100 + 0.5) / width.percent);
+      return perRow >= 2 && perRow * width.percent >= 99.5 ? [width.line] : [];
+    },
   },
   {
     id: 'fixed-columns',
