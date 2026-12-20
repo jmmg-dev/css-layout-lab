@@ -245,12 +245,13 @@ Typing in an editor does the same from step 2.
 
 This is the URL AI assistants use. It is not a page but a `route.ts`: its functions are named after the HTTP method they answer.
 
-| File                                      | Function          | What it does                                                                                                   |
-| ----------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| [`mcp/route.ts`](../src/app/mcp/route.ts) | `POST`            | Rejects requests over 100 KB with a 413; otherwise creates a server per request and returns its answer as JSON |
-| [`mcp/route.ts`](../src/app/mcp/route.ts) | `GET`             | If a browser opens it, sends it to `/es/mcp` or `/en/mcp`                                                      |
-| [`server.ts`](../src/mcp/server.ts)       | `createMcpServer` | Registers the tools: `find_layout`, `get_docs`, `analyze_css` and `playground_link`                            |
-| [`find.ts`](../src/mcp/find.ts)           | `findLayouts`     | Finds the recipe that best fits what is asked                                                                  |
+| File                                      | Function          | What it does                                                                                                            |
+| ----------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [`mcp/route.ts`](../src/app/mcp/route.ts) | `POST`            | Rejects requests over 100 KB with a 413; otherwise creates a server per request and returns its answer as JSON          |
+| [`mcp/route.ts`](../src/app/mcp/route.ts) | `GET`             | Leads to `/es/mcp` or `/en/mcp`. Only MCP clients asking for an event stream get a 405                                  |
+| [`server.ts`](../src/mcp/server.ts)       | `createMcpServer` | Registers the tools: `find_layout`, `get_docs`, `analyze_css` and `playground_link`                                     |
+| [`find.ts`](../src/mcp/find.ts)           | `findLayouts`     | Finds the recipe that best matches what is asked                                                                        |
+| [`find.ts`](../src/mcp/find.ts)           | `findDocs`        | Finds the pages about a subject, by their texts in both languages and the synonyms in [`terms.ts`](../src/mcp/terms.ts) |
 
 `analyze_css` calls the same `analyzeCss` function as the shared playground: a change in the rules affects both.
 

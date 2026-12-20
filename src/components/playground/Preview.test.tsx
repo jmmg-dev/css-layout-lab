@@ -70,6 +70,24 @@ describe('Preview', () => {
     expect(iframe.style.height).toBe('184px');
   });
 
+  it('drops the padding of the document only when it is what makes the result scroll', () => {
+    const { container } = render(<Preview html="" css="" {...props} floor={480} />);
+    const iframe = frameOf(container);
+    const root = iframe.contentDocument!.documentElement;
+    const filled = () => 'fill' in root.dataset;
+    vi.spyOn(root, 'clientHeight', 'get').mockReturnValue(480);
+
+    // height: 100dvh: as tall as the frame, plus the padding.
+    const scrollHeight = vi.spyOn(root, 'scrollHeight', 'get').mockImplementation(() => (filled() ? 480 : 504));
+    loadFrame(iframe);
+    expect(filled()).toBe(true);
+
+    // Content that is taller on its own keeps it.
+    scrollHeight.mockReturnValue(2000);
+    loadFrame(iframe);
+    expect(filled()).toBe(false);
+  });
+
   it('measures again only when the frame width changes', () => {
     let notify = () => {};
     vi.stubGlobal(

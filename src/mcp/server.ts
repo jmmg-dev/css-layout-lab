@@ -153,7 +153,7 @@ export function createMcpServer(): McpServer {
       const wanted = normalize(query);
       const pages = docs(locale);
       const exact = pages.filter(
-        (doc) => normalize(doc.title) === wanted || normalize(doc.path).endsWith(wanted.replace(/ /g, '-')),
+        (doc) => normalize(doc.title) === wanted || doc.path.split('/').at(-1) === wanted.replace(/ /g, '-'),
       );
       const matches = exact.length
         ? exact.map((doc) => ({ title: doc.title, url: docUrl(locale, doc.path), description: doc.description }))

@@ -51,6 +51,14 @@ test.describe('MCP server', () => {
     expect(response.headers().location).toBe('/es/mcp');
   });
 
+  test('sends any other GET to that page too, except MCP clients asking for an event stream', async ({ request }) => {
+    const get = (accept: string) => request.get('/mcp', { headers: { Accept: accept }, maxRedirects: 0 });
+    const plain = await get('*/*');
+    expect(plain.status()).toBe(302);
+    expect(plain.headers().location).toMatch(/^\/(en|es)\/mcp$/);
+    expect((await get('text/event-stream')).status()).toBe(405);
+  });
+
   test('a playground link opens its code on the site, with the review of its CSS', async ({
     page,
     request,

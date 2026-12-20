@@ -10,6 +10,8 @@ body {
   margin: 0;
   padding: 12px;
 }
+/* Layouts as tall as the frame (100dvh) go edge to edge: the padding would make them scroll. */
+:where(:root[data-fill]) body { padding: 0; }
 ::-webkit-scrollbar { height: 0.25rem; width: 0.25rem; }
 ::-webkit-scrollbar-thumb { background: #2b7de0; border-radius: 999px; }
 @supports not selector(::-webkit-scrollbar) {

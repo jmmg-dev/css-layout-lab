@@ -72,9 +72,13 @@ function preferredLocale(request: Request): Locale {
   return first?.locale ?? routing.defaultLocale;
 }
 
-/** A browser opening /mcp lands on the page that explains how to install the server. */
+/**
+ * Anyone opening /mcp lands on the page that explains how to install the server. Only MCP clients
+ * asking for an event stream get a 405, which tells them that this server has none.
+ */
 export function GET(request: Request) {
-  if ((request.headers.get('accept') ?? '').includes('text/html')) {
+  const accept = request.headers.get('accept') ?? '';
+  if (accept.includes('text/html') || !accept.includes('text/event-stream')) {
     return new Response(null, {
       status: 302,
       headers: { Location: localePath(preferredLocale(request), 'mcp'), Vary: 'Accept, Accept-Language, Cookie' },

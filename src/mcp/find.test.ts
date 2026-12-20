@@ -51,6 +51,22 @@ describe('find', () => {
     ['quiero centrar un elemento', 'center'],
     ['cards that adapt to the screen width', 'card-grid'],
     ['una barra lateral y el contenido', 'sidebar'],
+    ['two columns with a sidebar', 'sidebar'],
+    ['menú lateral', 'sidebar'],
+    ['holy grail with header, nav, aside and footer', 'holy-grail'],
+    ['header, footer and three columns', 'holy-grail'],
+    [
+      'Layout de página con header, menú lateral, contenido que ocupa el 100% del alto disponible y footer',
+      'page-sidebar',
+    ],
+    [
+      'header, menú lateral a la izquierda del 20%, contenido y footer a pantalla completa, sin columna derecha',
+      'page-sidebar',
+    ],
+    ['page layout with header, sidebar, full height content and footer', 'page-sidebar'],
+    ['header, sidebar and footer where only the content scrolls', 'app-shell'],
+    ['cabecera, menú lateral y pie con scroll solo en el contenido', 'app-shell'],
+    ['header that stays on top when scrolling', 'sticky-header'],
     ['footer at the bottom of the page', 'sticky-footer'],
     ['texto encima de una imagen', 'overlay'],
     ['carrusel horizontal', 'carousel'],
@@ -79,6 +95,19 @@ describe('find', () => {
 
   it('only adds a second recipe when it matches nearly as well', async () => {
     expect((await findLayouts('carrusel horizontal', 'es')).map((s) => s.id)).toEqual(['carousel']);
+  });
+
+  it('offers the full pages only when the goal names a menu and the page around it', async () => {
+    for (const goal of [
+      'sidebar',
+      'hero a pantalla completa con texto centrado',
+      'tabla con scroll',
+      'header and footer',
+    ]) {
+      const ids = (await findLayouts(goal, 'es')).map((s) => s.id);
+      expect(ids, goal).not.toContain('page-sidebar');
+      expect(ids, goal).not.toContain('app-shell');
+    }
   });
 
   it('finds nothing for unrelated text', async () => {

@@ -35,6 +35,9 @@ export function Preview({ html, css, initialDoc, minHeight, floor = 0, title }: 
     const fit = () => {
       const doc = iframe.contentDocument;
       if (!doc?.body) return;
+      const root = doc.documentElement;
+      const overflows = () => root.scrollHeight > root.clientHeight;
+      delete root.dataset.fill;
       const previous = iframe.style.height;
       iframe.style.height = '0px';
       // The frame only lays out again once the page has.
@@ -48,8 +51,16 @@ export function Preview({ html, css, initialDoc, minHeight, floor = 0, title }: 
       iframe.style.height = `${content}px`;
       iframe.getBoundingClientRect();
       const scrollbar = (iframe.contentWindow?.innerHeight ?? content) - doc.documentElement.clientHeight;
+      const fitted = Math.max(Math.min(content + Math.max(scrollbar, 0), MAX_HEIGHT), floor);
+      // A layout of 100dvh grows with the frame, so a taller one never fits it plus the padding
+      // of the document: that padding is dropped when it is all that makes the result scroll.
+      iframe.style.height = `${fitted}px`;
+      if (overflows()) {
+        root.dataset.fill = '';
+        if (overflows()) delete root.dataset.fill;
+      }
       iframe.style.height = previous;
-      setHeight(Math.max(Math.min(content + Math.max(scrollbar, 0), MAX_HEIGHT), floor));
+      setHeight(fitted);
     };
 
     // allow-same-origin without allow-scripts: the page can patch the document,
