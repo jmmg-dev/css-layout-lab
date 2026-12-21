@@ -28,7 +28,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               ),
             })}
           </p>
-          <p className={styles.copyright}>© 2026 JMMG.dev</p>
+          <p className={styles.copyright}>© 2027 JMMG.dev</p>
         </div>
       </div>
       <nav className={styles.sections} aria-labelledby="footer-sections">

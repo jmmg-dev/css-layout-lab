@@ -1,6 +1,27 @@
-# CSS Layout Lab
+<p align="center">
+  <img src="src/app/icon.png" alt="CSS Layout Lab logo" width="96" height="96">
+</p>
+
+<h1 align="center">CSS Layout Lab</h1>
+
+<p align="center">
+  <a href="https://github.com/jmmg-dev/css-layout-lab/actions/workflows/ci-cd.yml"><img src="https://github.com/jmmg-dev/css-layout-lab/actions/workflows/ci-cd.yml/badge.svg" alt="CI/CD"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+</p>
 
 Interactive documentation to learn CSS layouts: block, inline, flexbox, grid and more. Every example is a live playground available in Spanish and English.
+
+**Live site: [css-layout-lab.com](https://css-layout-lab.com)**
+
+## What you'll find
+
+- **Fundamentals**: the box model, `box-sizing`, block and inline, `position`, intrinsic sizing, margin collapsing, floats, `display: contents` and alignment in normal flow.
+- **Flexbox**: every property, from `flex-direction` and `flex-wrap` to `flex-grow`, `flex-shrink`, `flex-basis` and `order`.
+- **Grid**: units, explicit and implicit grids, `grid-auto-flow`, item placement, named lines, `grid-template-areas`, overlapping items and functions such as `repeat()` and `minmax()`.
+- **Beyond**: container queries, logical properties, multi-column, anchor positioning and ready-made layout recipes.
+- **A live playground on every page**: pick values with the selectors or edit the HTML and CSS, and the result updates instantly at any container width.
+- **Spanish and English**, light and dark themes, and search across the whole site.
+- **An MCP server** so AI assistants can answer CSS layout questions with tested code and links to the site (see [MCP server](#mcp-server)).
 
 ## Tech stack
 
@@ -13,9 +34,11 @@ Interactive documentation to learn CSS layouts: block, inline, flexbox, grid and
 - ESLint and Prettier (lint and formatting)
 - GitHub Actions (lint, format, unit and end-to-end tests on `main` and `master`), required by Vercel before production
 
+![A CSS Layout Lab page: the justify-content and align-items selectors, the live result and its HTML and CSS code](.github/screenshot.png)
+
 ## Getting started
 
-Requires Node 24.
+Requires Node 24 (`.nvmrc`, so `nvm use` picks it).
 
 ```bash
 npm install
@@ -129,4 +152,10 @@ New to the project or to Next.js? [How the application works](doc-app/app-flow.e
 
 ## Author
 
-Juan Manuel Muñoz González
+Juan Manuel Muñoz González · [jmmg.dev](https://jmmg.dev) · [GitHub](https://github.com/jmmg-dev)
+
+## License
+
+CSS Layout Lab is open source under the [MIT License](LICENSE). © 2027 Juan Manuel Muñoz González.
+
+You can use, copy, modify and share the code, including in commercial projects, as long as you keep the copyright notice and the license text in your copies. The software comes with no warranty.
