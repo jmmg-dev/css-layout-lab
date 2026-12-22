@@ -257,6 +257,8 @@ This is the URL AI assistants use. It is not a page but a `route.ts`: its functi
 
 The page that explains how to install it is [`(docs)/mcp/page.tsx`](<../src/app/[locale]/(docs)/mcp/page.tsx>), a different URL: `/en/mcp`.
 
+How it works inside, tool by tool, is in [How the MCP server works](mcp.en.md).
+
 ### The 404
 
 When `Page` calls `notFound()`, Next.js goes up the folders to the first `not-found.tsx`, which is [`[locale]/not-found.tsx`](../src/app/[locale]/not-found.tsx). It is rendered inside the root layout, with header and footer but no side menu.

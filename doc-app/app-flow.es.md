@@ -257,6 +257,8 @@ Es la URL que usan los asistentes de IA. No es una página, sino un `route.ts`: 
 
 La página que explica cómo instalarlo es [`(docs)/mcp/page.tsx`](<../src/app/[locale]/(docs)/mcp/page.tsx>), otra URL distinta: `/es/mcp`.
 
+Cómo funciona por dentro, herramienta a herramienta, está en [Cómo funciona el servidor MCP](mcp.es.md).
+
 ### El 404
 
 Cuando `Page` llama a `notFound()`, Next.js sube por las carpetas hasta el primer `not-found.tsx`, que es [`[locale]/not-found.tsx`](../src/app/[locale]/not-found.tsx). Se pinta dentro del layout raíz, con cabecera y pie, pero sin menú lateral.

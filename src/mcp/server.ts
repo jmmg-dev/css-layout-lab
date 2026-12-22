@@ -31,7 +31,7 @@ const lang = z
 
 /** Size limit of a request, and of each code field of the tools, in kilobytes. */
 export const MAX_KB = 100;
-const MAX_CODE = MAX_KB * 1000;
+const MAX_CODE = MAX_KB * 1024;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false } as const;
 

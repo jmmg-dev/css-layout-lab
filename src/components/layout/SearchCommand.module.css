@@ -81,6 +81,9 @@
   max-height: min(24rem, 56dvh);
   overflow-y: auto;
   padding: 0.5rem;
+  /* Contains the absolute visually hidden texts of the titles: without it they escape
+     the list's clipping and make the dialog scroll as well. */
+  position: relative;
 }
 
 .results a {

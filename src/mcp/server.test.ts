@@ -42,7 +42,7 @@ describe('MCP server', () => {
       const { properties } = tools.find((tool) => tool.name === name)!.inputSchema as {
         properties: Record<string, { maxLength?: number }>;
       };
-      expect([properties.css.maxLength, properties.html.maxLength], name).toEqual([MAX_KB * 1000, MAX_KB * 1000]);
+      expect([properties.css.maxLength, properties.html.maxLength], name).toEqual([MAX_KB * 1024, MAX_KB * 1024]);
     }
   });
 

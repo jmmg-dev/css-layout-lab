@@ -119,6 +119,7 @@ It also has two prompts, `review` and `layout`. Its instructions ask the assista
 - Playground links carry the code compressed after the `#` (`/{lang}/playground#code=…`), which browsers never send to the server. The playground page is not indexed and reviews the CSS live with the same analyzer, using the HTML in its editor.
 - Every link from the server has `?ref=mcp`. A browser opening `/mcp` is redirected to the MCP page in its language.
 - Code: `src/mcp/` (server, analyzer, recipes and search), `src/app/mcp/route.ts` (endpoint) and `src/lib/share.ts` (link encoding).
+- [How the MCP server works](doc-app/mcp.en.md) ([en español](doc-app/mcp.es.md)) follows a request through the code, tool by tool.
 
 Try it locally:
 

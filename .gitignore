@@ -48,3 +48,6 @@ next-env.d.ts
 
 # claude code
 /.claude/
+
+# REST Client requests for local testing
+/rest-client/
